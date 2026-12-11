@@ -42,10 +42,18 @@ object WidgetRenderer {
         val colors = Colors(context, settings.theme)
         val root = RemoteViews(context.packageName, R.layout.widget_root)
 
+        // Launchers may *re-apply* these views onto the ones already on screen (same root layout,
+        // e.g. when resizing between size-mapped layouts or after a settings change) instead of
+        // inflating afresh. So every root-level property is set explicitly and the tile container
+        // is cleared before tiles are added, otherwise tiles from the previous layout would remain.
+        root.removeAllViews(R.id.widget_container)
+        root.setViewVisibility(R.id.widget_empty, View.GONE)
+
         // Widget background.
         if (settings.background == WidgetBackground.NONE) {
             root.setViewVisibility(R.id.widget_bg, View.GONE)
         } else {
+            root.setViewVisibility(R.id.widget_bg, View.VISIBLE)
             root.setImageViewResource(R.id.widget_bg, shapeFor(settings.corners.outerDp))
             root.setInt(R.id.widget_bg, "setImageAlpha", settings.background.backgroundAlpha)
             colors.apply(root, R.id.widget_bg, "setColorFilter") { it.background }

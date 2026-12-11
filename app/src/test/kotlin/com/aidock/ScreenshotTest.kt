@@ -62,6 +62,7 @@ class ScreenshotTest {
             shoot("compact_$t", s, WidgetLayout.COMPACT, 190, 90, wp)
             shoot("compact_4x1_$t", s, WidgetLayout.COMPACT, 380, 90, wp)
             shoot("large_$t", s, WidgetLayout.LARGE, 380, 230, wp)
+            shoot("large_short_$t", s, WidgetLayout.LARGE, 336, 160, wp)
         }
         val custom = DockSettings(
             providerConfigs = listOf(

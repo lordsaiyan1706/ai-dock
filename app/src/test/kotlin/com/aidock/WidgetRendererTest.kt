@@ -102,6 +102,27 @@ class WidgetRendererTest {
         assertEquals(View.GONE, root.findViewById<View>(R.id.widget_bg).visibility)
     }
 
+    /**
+     * Launchers re-apply new RemoteViews onto the existing views when the root layout id matches
+     * (resizing between size-mapped layouts, or any settings update). Tiles must be replaced, not
+     * appended to the previous ones.
+     */
+    @Test fun reapplyReplacesTilesInsteadOfAppending() {
+        val root = inflate(DockSettings.DEFAULT, WidgetLayout.STANDARD)
+        WidgetRenderer.build(context, DockSettings.DEFAULT, WidgetLayout.LARGE).reapply(context, root)
+        assertEquals(4, root.cells().size)
+        assertEquals(2, root.all().count { it.id == R.id.widget_row })
+        WidgetRenderer.build(context, DockSettings.DEFAULT, WidgetLayout.COMPACT).reapply(context, root)
+        assertEquals(4, root.cells().size)
+        assertEquals(1, root.all().count { it.id == R.id.widget_row })
+        WidgetRenderer.build(context, DockSettings(ProviderConfigsAllDisabled), WidgetLayout.STANDARD).reapply(context, root)
+        assertTrue(root.cells().isEmpty())
+        assertEquals(View.VISIBLE, root.findViewById<View>(R.id.widget_empty).visibility)
+        WidgetRenderer.build(context, DockSettings.DEFAULT, WidgetLayout.STANDARD).reapply(context, root)
+        assertEquals(View.GONE, root.findViewById<View>(R.id.widget_empty).visibility)
+        assertEquals(4, root.cells().size)
+    }
+
     @Test fun responsiveViewsBuildForAllSizes() {
         // Size-mapped RemoteViews (Android 12+) must construct without throwing.
         WidgetRenderer.buildResponsive(context, DockSettings.DEFAULT)
