@@ -77,7 +77,7 @@ fun SettingsScreen(settings: DockSettings, vm: MainViewModel, onBack: () -> Unit
             Group {
                 ChoiceRow("Style", WidgetStyle.entries, settings.style, { it.label() }, vm::setStyle)
                 ChoiceRow("Background", WidgetBackground.entries, settings.background, { it.label() }, vm::setBackground)
-                // Arcade buttons have fixed pixel corners.
+                // Gel buttons have their own sculpted corners.
                 if (settings.style == WidgetStyle.MINIMAL) {
                     ChoiceRow("Corners", CornerStyle.entries, settings.corners, { it.label() }, vm::setCorners)
                 }
@@ -164,7 +164,7 @@ private fun Group(spacing: androidx.compose.ui.unit.Dp = 20.dp, content: @Compos
 }
 
 private fun WidgetStyle.label() = when (this) {
-    WidgetStyle.ARCADE -> "Arcade"
+    WidgetStyle.GEL -> "Gel"
     WidgetStyle.MINIMAL -> "Minimal"
 }
 

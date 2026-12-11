@@ -7,12 +7,12 @@ It isn't a chatbot or an aggregator. It opens the provider's own app, or the pro
 the app isn't installed.
 
 <p>
-  <img src="docs/screenshots/arcade_2x2.png" width="200" alt="Arcade 2×2 widget">
-  <img src="docs/screenshots/arcade_2x2_pressed.png" width="200" alt="Arcade widget, Claude pressed">
-  <img src="docs/screenshots/arcade_4x2.png" width="350" alt="Arcade 4×2 widget">
+  <img src="docs/screenshots/gel_2x2.png" width="200" alt="Gel 2×2 widget">
+  <img src="docs/screenshots/gel_2x2_pressed.png" width="200" alt="Gel widget, Claude pressed">
+  <img src="docs/screenshots/gel_4x2.png" width="350" alt="Gel 4×2 widget">
 </p>
 <p>
-  <img src="docs/screenshots/arcade_4x1.png" width="380" alt="Arcade compact widget">
+  <img src="docs/screenshots/gel_4x1.png" width="380" alt="Gel compact widget">
   <img src="docs/screenshots/standard_dark.png" width="200" alt="Minimal style">
 </p>
 <p><img src="docs/screenshots/app_home_dark.png" width="300" alt="Companion app"></p>
@@ -22,16 +22,17 @@ the app isn't installed.
 ## Features
 
 - **Two widget styles:**
-  - **Arcade (default):** four pixel-art arcade buttons, one colour identity per assistant.
-    ChatGPT is mint and emerald, Claude is coral and burnt orange, Gemini is blue, purple and pink
-    with a gold sparkle, and Grok is icy cyan and navy. Each button has stepped pixel corners, a
-    pixel border, an inner highlight and a darker bottom edge. Pressing it drops the face onto its
-    edge, flashes it and bursts the corner sparkle, then it springs back.
+  - **Gel (default):** four glossy, inflated 3D buttons, like translucent resin keycaps or arcade
+    controls. ChatGPT is emerald, Claude is coral, Gemini runs from purple to pink, and Grok runs
+    from cyan to blue. Each button has a convex face with bevelled edges, a gloss cap and specular
+    rim, a darker side wall and a soft shadow underneath. Logos and names are white and slightly
+    embossed. A press compresses the button: the face sinks, the highlights dim, the side wall and
+    shadow shrink, and the button squashes slightly before springing back.
   - **Minimal:** quiet tiles that follow the light or dark palette.
 - **Real home-screen widget** (`AppWidgetProvider` + RemoteViews) with four responsive layouts:
   - **Compact (2×1, 4×1):** one row of buttons, icons only.
   - **Standard (short 2×2):** 2×2 grid, icon over name.
-  - **Tall (2×2):** as Standard, plus the company tag in the Arcade style.
+  - **Tall (2×2):** as Standard, plus the company tag in the Gel style.
   - **Large (4×2 and wider):** 2×2 grid, icon beside name and company.
 - Each tile launches its own provider. AI Dock checks whether the app is installed **at tap time**, so
   installing or removing an app later is picked up without refreshing the widget.
@@ -42,7 +43,7 @@ the app isn't installed.
   widget rendered in the app, so it matches the home screen exactly, press effect included, and
   tapping a tile opens that assistant just as the widget does. It also has an *Add widget to home screen*
   button where the launcher supports pinning.
-- **Settings:** widget style (Arcade or Minimal); System, Light or Dark theme; Solid, Translucent or
+- **Settings:** widget style (Gel or Minimal); System, Light or Dark theme; Solid, Translucent or
   no widget background; corner radius (Minimal style: Square, Small, Medium, Large); icon size; label
   visibility; provider order; reset to defaults.
 - **Private and light:** no permissions, no network access, no account, no analytics, no background
@@ -131,14 +132,16 @@ app/src/main/kotlin/com/aidock/
 - **Runtime customisation (Minimal).** Each surface is a white shape `ImageView` tinted with
   `setColorFilter`, so colour, opacity and corner radius can all change without a separate layout per
   combination.
-- **Arcade buttons.** Each button is a nine-patch drawn on a 2dp pixel grid by
-  `tools/generate_arcade_tiles.py`, so the stepped corners and borders stay crisp at any size and the
-  gradient sits in the stretchable area. Edit the colours there and rerun the script, which needs
-  Pillow.
-- **Press effect without code.** The button is a `state_pressed` selector. Its content uses
-  `duplicateParentState` and a state-list animator (`res/animator/arcade_press.xml`) to sink by the
-  edge height. The framework runs the effect only while a finger is down, so nothing animates or
-  wakes the app at rest.
+- **Gel buttons.** `tools/generate_gel_tiles.py` shades each button from a signed-distance model
+  of a rounded keycap: shadow, side wall, bevel lighting, dome falloff, a resin glow inside the lower
+  edge, gloss cap, specular rim and hotspot. It also renders a compressed pressed variant. Both are
+  nine-patches whose stretch area is the smooth middle, so the corners stay exact at any tile size.
+  Edit the colours there and rerun the script, which needs numpy and Pillow.
+- **Press effect without code.** The button is a `state_pressed` selector, so the face swaps to the
+  compressed render and the highlights fade back on release. State-list animators squash the button
+  (`res/animator/gel_squash.xml`) and sink and compress the content (`res/animator/gel_press.xml`),
+  with an overshoot spring on release. The framework runs them only while a finger is down, so
+  nothing animates or wakes the app at rest.
 - **Re-apply safety.** Launchers may re-apply new RemoteViews onto the views already on screen. The
   renderer clears the tile container and sets every root property explicitly, so tiles are replaced,
   never stacked.
@@ -167,8 +170,8 @@ app/src/main/kotlin/com/aidock/
 ### Adding a provider (e.g. Perplexity, DeepSeek, Copilot)
 
 1. Add a `ProviderSpec` to `ProviderRegistry.all`.
-2. Add its icon as `res/drawable/ic_provider_<id>.xml`. For the Arcade style, add its colours to
-   `tools/generate_arcade_tiles.py`, run the script and add an `arcade_tile_<id>.xml` selector.
+2. Add its icon as `res/drawable/ic_provider_<id>.xml`. For the Gel style, add its colours to
+   `tools/generate_gel_tiles.py`, run the script and add a `gel_tile_<id>.xml` selector.
 3. Add its package to `<queries>` in `AndroidManifest.xml`.
 
 Persistence, ordering, the companion UI and the widget pick it up automatically. Existing users get
@@ -186,8 +189,9 @@ The suite has 26 JVM and Robolectric tests:
 - **`WidgetRendererTest`:** inflates the real RemoteViews the way a launcher does. It checks the
   2×2 order, the compact row, the company line where it fits, disabled providers, renames, hidden
   labels, the empty state, theme colours, the transparent background, and size-mapped construction.
-  For the Arcade style it also checks each provider's skin and the press wiring (face swap, sinking
-  content, sparkle), and it confirms that re-applying a different layout or style replaces the tiles.
+  For the Gel style it also checks each provider's skin, the press wiring (face swap, squash, sinking
+  content) and the embossed logo, and it confirms that re-applying a different layout or style
+  replaces the tiles.
 - **`LauncherTest`:** installed app, web fallback, Play Store fallback, web only, the trampoline, and
   DataStore persistence and reset.
 

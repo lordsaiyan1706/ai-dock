@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gel button. cell_touch is the clickable button; its children mirror its pressed state so the
+     face (selector + squash) and content (sink + compress) react to the press with no app code running. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/cell_touch"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_margin="@dimen/gel_cell_margin"
+    android:layout_weight="1"
+    android:clickable="true"
+    android:focusable="true">
+
+    <ImageView
+        android:id="@+id/cell_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:duplicateParentState="true"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:stateListAnimator="@animator/gel_squash" />
+
+    <LinearLayout
+        android:id="@+id/cell_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:duplicateParentState="true"
+        android:baselineAligned="false"
+        android:gravity="center_vertical|start"
+        android:orientation="horizontal"
+        android:paddingStart="14dp"
+        android:paddingTop="@dimen/gel_pad_top"
+        android:paddingEnd="14dp"
+        android:paddingBottom="@dimen/gel_pad_bottom"
+        android:stateListAnimator="@animator/gel_press">
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <!-- Emboss: the same glyph, nudged down and darkened, so the logo reads as raised. -->
+            <ImageView
+                android:id="@+id/cell_icon_shadow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1.5dp"
+                android:adjustViewBounds="true"
+                android:importantForAccessibility="no"
+                android:maxWidth="@dimen/gel_icon_box_large"
+                android:maxHeight="@dimen/gel_icon_box_large"
+                android:scaleType="fitCenter" />
+
+            <ImageView
+                android:id="@+id/cell_icon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="1.5dp"
+                android:adjustViewBounds="true"
+                android:importantForAccessibility="no"
+                android:maxWidth="@dimen/gel_icon_box_large"
+                android:maxHeight="@dimen/gel_icon_box_large"
+                android:scaleType="fitCenter" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:id="@+id/cell_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/cell_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif"
+                android:includeFontPadding="false"
+                android:letterSpacing="0.01"
+                android:maxLines="1"
+                android:shadowColor="#5C000000"
+                android:shadowDx="0"
+                android:shadowDy="3"
+                android:shadowRadius="4"
+                android:textColor="#FFFFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/cell_publisher"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:ellipsize="end"
+                android:fontFamily="monospace"
+                android:includeFontPadding="false"
+                android:letterSpacing="0.08"
+                android:maxLines="1"
+                android:shadowColor="#4D000000"
+                android:shadowDx="0"
+                android:shadowDy="2"
+                android:shadowRadius="3"
+                android:textAllCaps="true"
+                android:textColor="#E6FFFFFF"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+</FrameLayout>

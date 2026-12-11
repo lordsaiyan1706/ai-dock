@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gel button: pressed swaps to the compressed render (see tools/generate_gel_tiles.py);
+     the highlights ease back over the release. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:exitFadeDuration="140">
+    <item android:drawable="@drawable/gel_face_claude_pressed" android:state_pressed="true" />
+    <item android:drawable="@drawable/gel_face_claude" />
+</selector>

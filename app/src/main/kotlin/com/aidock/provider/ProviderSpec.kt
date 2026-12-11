@@ -18,10 +18,8 @@ data class ProviderSpec(
     @DrawableRes val icon: Int,
     /** How the brand mark is coloured when the "Brand" icon style is selected. */
     val brandColoring: BrandColoring,
-    /** Arcade style: the provider's button (selector of normal/pressed nine-patches). */
-    @DrawableRes val arcadeTile: Int,
-    /** Arcade style: the pixel sparkle in the button's corner. */
-    @DrawableRes val arcadeSparkle: Int,
+    /** Gel style: the provider's glossy button (selector of normal/pressed nine-patches). */
+    @DrawableRes val gelTile: Int,
 )
 
 enum class BrandColoring {

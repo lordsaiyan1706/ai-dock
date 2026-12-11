@@ -19,7 +19,7 @@
             <FrameLayout
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_margin="@dimen/widget_cell_margin"
+                android:layout_margin="@dimen/gel_cell_margin"
                 android:layout_weight="1">
 
                 <ImageView
@@ -27,14 +27,14 @@
                     android:layout_height="match_parent"
                     android:importantForAccessibility="no"
                     android:scaleType="fitXY"
-                    android:src="@drawable/arcade_face_chatgpt" />
+                    android:src="@drawable/gel_face_chatgpt" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:paddingBottom="@dimen/arcade_content_bottom">
+                    android:paddingBottom="@dimen/gel_pad_bottom">
 
                     <ImageView
                         android:layout_width="32dp"
@@ -49,8 +49,8 @@
                         android:layout_marginTop="6dp"
                         android:fontFamily="sans-serif"
                         android:shadowColor="#66000000"
-                        android:shadowDy="4"
-                        android:shadowRadius="0.01"
+                        android:shadowDy="3"
+                        android:shadowRadius="4"
                         android:text="ChatGPT"
                         android:textColor="#FFFFFFFF"
                         android:textSize="14sp"
@@ -60,7 +60,7 @@
             <FrameLayout
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_margin="@dimen/widget_cell_margin"
+                android:layout_margin="@dimen/gel_cell_margin"
                 android:layout_weight="1">
 
                 <ImageView
@@ -68,14 +68,14 @@
                     android:layout_height="match_parent"
                     android:importantForAccessibility="no"
                     android:scaleType="fitXY"
-                    android:src="@drawable/arcade_face_claude" />
+                    android:src="@drawable/gel_face_claude" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:paddingBottom="@dimen/arcade_content_bottom">
+                    android:paddingBottom="@dimen/gel_pad_bottom">
 
                     <ImageView
                         android:layout_width="32dp"
@@ -90,8 +90,8 @@
                         android:layout_marginTop="6dp"
                         android:fontFamily="sans-serif"
                         android:shadowColor="#66000000"
-                        android:shadowDy="4"
-                        android:shadowRadius="0.01"
+                        android:shadowDy="3"
+                        android:shadowRadius="4"
                         android:text="Claude"
                         android:textColor="#FFFFFFFF"
                         android:textSize="14sp"
@@ -109,7 +109,7 @@
             <FrameLayout
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_margin="@dimen/widget_cell_margin"
+                android:layout_margin="@dimen/gel_cell_margin"
                 android:layout_weight="1">
 
                 <ImageView
@@ -117,14 +117,14 @@
                     android:layout_height="match_parent"
                     android:importantForAccessibility="no"
                     android:scaleType="fitXY"
-                    android:src="@drawable/arcade_face_gemini" />
+                    android:src="@drawable/gel_face_gemini" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:paddingBottom="@dimen/arcade_content_bottom">
+                    android:paddingBottom="@dimen/gel_pad_bottom">
 
                     <ImageView
                         android:layout_width="32dp"
@@ -139,8 +139,8 @@
                         android:layout_marginTop="6dp"
                         android:fontFamily="sans-serif"
                         android:shadowColor="#66000000"
-                        android:shadowDy="4"
-                        android:shadowRadius="0.01"
+                        android:shadowDy="3"
+                        android:shadowRadius="4"
                         android:text="Gemini"
                         android:textColor="#FFFFFFFF"
                         android:textSize="14sp"
@@ -150,7 +150,7 @@
             <FrameLayout
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_margin="@dimen/widget_cell_margin"
+                android:layout_margin="@dimen/gel_cell_margin"
                 android:layout_weight="1">
 
                 <ImageView
@@ -158,14 +158,14 @@
                     android:layout_height="match_parent"
                     android:importantForAccessibility="no"
                     android:scaleType="fitXY"
-                    android:src="@drawable/arcade_face_grok" />
+                    android:src="@drawable/gel_face_grok" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:paddingBottom="@dimen/arcade_content_bottom">
+                    android:paddingBottom="@dimen/gel_pad_bottom">
 
                     <ImageView
                         android:layout_width="32dp"
@@ -180,8 +180,8 @@
                         android:layout_marginTop="6dp"
                         android:fontFamily="sans-serif"
                         android:shadowColor="#66000000"
-                        android:shadowDy="4"
-                        android:shadowRadius="0.01"
+                        android:shadowDy="3"
+                        android:shadowRadius="4"
                         android:text="Grok"
                         android:textColor="#FFFFFFFF"
                         android:textSize="14sp"

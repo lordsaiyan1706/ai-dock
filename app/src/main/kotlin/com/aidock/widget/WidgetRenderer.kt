@@ -87,7 +87,7 @@ object WidgetRenderer {
         colors: Colors,
     ): RemoteViews {
         val cell = when (settings.style) {
-            WidgetStyle.ARCADE -> arcadeCell(context, settings, layout, provider)
+            WidgetStyle.GEL -> gelCell(context, settings, layout, provider)
             WidgetStyle.MINIMAL -> minimalCell(context, settings, layout, provider, colors)
         }
         cell.setContentDescription(R.id.cell_touch, context.getString(R.string.widget_open, provider.name))
@@ -134,29 +134,29 @@ object WidgetRenderer {
     }
 
     /**
-     * Arcade button. Its look is fixed per provider (brand-coloured nine-patch, white glyph with a
-     * hard pixel shadow), so it reads the same on any wallpaper and in either theme. The press
-     * effect (face drops onto its edge, content sinks, sparkle bursts) is declared in XML and
-     * driven by the framework's pressed state, so no app code or animation runs at rest.
+     * Glossy gel button. Its look is fixed per provider (shaded nine-patch with its own shadow,
+     * white embossed glyph), so it reads the same on any wallpaper and in either theme. The press
+     * (face compresses and sinks, highlights dim, content sinks and squashes, spring-back on
+     * release) is declared in XML and driven by the framework's pressed state, so no app code or
+     * animation runs at rest.
      */
-    private fun arcadeCell(
+    private fun gelCell(
         context: Context,
         settings: DockSettings,
         layout: WidgetLayout,
         provider: Provider,
     ): RemoteViews {
-        val cell = RemoteViews(context.packageName, arcadeLayout(layout))
-        cell.setImageViewResource(R.id.cell_bg, provider.spec.arcadeTile)
+        val cell = RemoteViews(context.packageName, gelLayout(layout))
+        cell.setImageViewResource(R.id.cell_bg, provider.spec.gelTile)
 
         cell.setImageViewResource(R.id.cell_icon, provider.icon)
         cell.setInt(R.id.cell_icon, "setColorFilter", Color.WHITE)
         cell.setImageViewResource(R.id.cell_icon_shadow, provider.icon)
         cell.setInt(R.id.cell_icon_shadow, "setColorFilter", Color.BLACK)
-        cell.setInt(R.id.cell_icon_shadow, "setImageAlpha", ARCADE_SHADOW_ALPHA)
-        padIcon(context, cell, settings, arcadeIconBox(layout), R.id.cell_icon, R.id.cell_icon_shadow)
+        cell.setInt(R.id.cell_icon_shadow, "setImageAlpha", GEL_EMBOSS_ALPHA)
+        padIcon(context, cell, settings, gelIconBox(layout), R.id.cell_icon, R.id.cell_icon_shadow)
 
         if (layout != WidgetLayout.COMPACT) {
-            cell.setImageViewResource(R.id.cell_sparkle, provider.spec.arcadeSparkle)
             if (settings.showLabels) {
                 cell.setTextViewText(R.id.cell_label, provider.name)
                 // The company line only where the tile has room for it.
@@ -202,11 +202,11 @@ object WidgetRenderer {
     }
 
     @LayoutRes
-    private fun arcadeLayout(layout: WidgetLayout) = when (layout) {
-        WidgetLayout.COMPACT -> R.layout.widget_cell_arcade_compact
-        WidgetLayout.STANDARD -> R.layout.widget_cell_arcade_short
-        WidgetLayout.TALL -> R.layout.widget_cell_arcade_standard
-        WidgetLayout.LARGE -> R.layout.widget_cell_arcade_large
+    private fun gelLayout(layout: WidgetLayout) = when (layout) {
+        WidgetLayout.COMPACT -> R.layout.widget_cell_gel_compact
+        WidgetLayout.STANDARD -> R.layout.widget_cell_gel_short
+        WidgetLayout.TALL -> R.layout.widget_cell_gel_standard
+        WidgetLayout.LARGE -> R.layout.widget_cell_gel_large
     }
 
     @DimenRes
@@ -217,14 +217,14 @@ object WidgetRenderer {
     }
 
     @DimenRes
-    private fun arcadeIconBox(layout: WidgetLayout) = when (layout) {
-        WidgetLayout.COMPACT -> R.dimen.arcade_icon_box_compact
-        WidgetLayout.STANDARD -> R.dimen.arcade_icon_box_short
-        WidgetLayout.TALL -> R.dimen.arcade_icon_box_standard
-        WidgetLayout.LARGE -> R.dimen.arcade_icon_box_large
+    private fun gelIconBox(layout: WidgetLayout) = when (layout) {
+        WidgetLayout.COMPACT -> R.dimen.gel_icon_box_compact
+        WidgetLayout.STANDARD -> R.dimen.gel_icon_box_short
+        WidgetLayout.TALL -> R.dimen.gel_icon_box_standard
+        WidgetLayout.LARGE -> R.dimen.gel_icon_box_large
     }
 
-    private const val ARCADE_SHADOW_ALPHA = 80
+    private const val GEL_EMBOSS_ALPHA = 90
 
     @DrawableRes
     private fun shapeFor(radiusDp: Int) = when (radiusDp) {

@@ -78,7 +78,7 @@ class SettingsRepository private constructor(private val context: Context) {
         }
         return DockSettings(
             providerConfigs = configs,
-            style = enumOr(p[Keys.STYLE], WidgetStyle.ARCADE),
+            style = enumOr(p[Keys.STYLE], WidgetStyle.GEL),
             theme = enumOr(p[Keys.THEME], ThemeMode.SYSTEM),
             background = enumOr(p[Keys.BACKGROUND], WidgetBackground.SOLID),
             corners = enumOr(p[Keys.CORNERS], CornerStyle.MEDIUM),

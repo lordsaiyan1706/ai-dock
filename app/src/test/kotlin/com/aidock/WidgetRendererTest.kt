@@ -80,13 +80,13 @@ class WidgetRendererTest {
         }
     }
 
-    @Test fun arcadeShowsPublisherOnlyWhereThereIsRoom() {
+    @Test fun gelShowsPublisherOnlyWhereThereIsRoom() {
         assertEquals(listOf("OpenAI", "Anthropic", "Google", "xAI"), inflate(DockSettings.DEFAULT, WidgetLayout.TALL).publishers())
         assertTrue(inflate(DockSettings.DEFAULT, WidgetLayout.STANDARD).publishers().isEmpty())
         assertEquals(listOf("ChatGPT", "Claude", "Gemini", "Grok"), inflate(DockSettings.DEFAULT, WidgetLayout.STANDARD).labels())
     }
 
-    @Test fun arcadeTilesCarryProviderSkinAndPressBehaviour() {
+    @Test fun gelTilesCarryProviderSkinAndPressBehaviour() {
         val root = inflate(DockSettings.DEFAULT, WidgetLayout.TALL)
         val tiles = root.all().filter { it.id == R.id.cell_bg }.map { it as ImageView }
         assertEquals(4, tiles.size)
@@ -97,17 +97,22 @@ class WidgetRendererTest {
         cell.isPressed = true
         assertTrue(face.isPressed)
         assertNotSame(normal, face.drawable.current)
-        // Content and sparkle follow the press; content sinks via its state-list animator.
+        // The button squashes and its content sinks via state-list animators driven by the press.
+        assertNotNull(face.stateListAnimator)
         val content = cell.findViewById<View>(R.id.cell_content)
         assertTrue(content.isPressed)
         assertNotNull(content.stateListAnimator)
-        assertTrue(cell.findViewById<View>(R.id.cell_sparkle).isPressed)
+        // Embossed logo: a darkened copy of the glyph sits under the white one.
+        val emboss = cell.findViewById<ImageView>(R.id.cell_icon_shadow)
+        assertNotNull(emboss.drawable)
+        assertTrue(emboss.imageAlpha in 1..254)
+        assertNotNull(emboss.colorFilter)
     }
 
     @Test fun minimalStyleStillRenders() {
         val root = inflate(minimal, WidgetLayout.STANDARD)
         assertEquals(listOf("ChatGPT", "Claude", "Gemini", "Grok"), root.labels())
-        assertTrue(root.all().none { it.id == R.id.cell_sparkle })
+        assertTrue(root.all().none { it.id == R.id.cell_icon_shadow })
     }
 
     @Test fun disabledProvidersAreOmittedAndRenamesApply() {
@@ -164,7 +169,7 @@ class WidgetRendererTest {
         val switched = inflate(minimal, WidgetLayout.STANDARD)
         WidgetRenderer.build(context, DockSettings.DEFAULT, WidgetLayout.STANDARD).reapply(context, switched)
         assertEquals(4, switched.cells().size)
-        assertEquals(4, switched.all().count { it.id == R.id.cell_sparkle })
+        assertEquals(4, switched.all().count { it.id == R.id.cell_icon_shadow })
 
         val root = inflate(DockSettings.DEFAULT, WidgetLayout.STANDARD)
         WidgetRenderer.build(context, DockSettings.DEFAULT, WidgetLayout.LARGE).reapply(context, root)
