@@ -72,6 +72,11 @@ object WidgetRenderer {
             }
         }
 
+        // The roaming spider: one animated overlay per layout geometry; all others stay gone so
+        // that only the visible one animates.
+        val spider = spiderFor(layout).takeIf { settings.showSpider && settings.enabledProviders.isNotEmpty() }
+        for (id in SPIDERS) root.setViewVisibility(id, if (id == spider) View.VISIBLE else View.GONE)
+
         val providers = settings.enabledProviders
         if (providers.isEmpty()) {
             root.setViewVisibility(R.id.widget_empty, View.VISIBLE)
@@ -229,6 +234,16 @@ object WidgetRenderer {
         WidgetLayout.STANDARD -> R.dimen.hw_icon_box_short
         WidgetLayout.TALL -> R.dimen.hw_icon_box_standard
         WidgetLayout.LARGE -> R.dimen.hw_icon_box_large
+    }
+
+    private val SPIDERS = intArrayOf(R.id.spider_standard, R.id.spider_tall, R.id.spider_large)
+
+    /** Spider overlay for a layout; the compact row is too short for it to roam. */
+    private fun spiderFor(layout: WidgetLayout): Int? = when (layout) {
+        WidgetLayout.COMPACT -> null
+        WidgetLayout.STANDARD -> R.id.spider_standard
+        WidgetLayout.TALL -> R.id.spider_tall
+        WidgetLayout.LARGE -> R.id.spider_large
     }
 
     /** Charcoal print on the silver caps (matches the label colour in the hw layouts). */

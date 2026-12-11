@@ -30,4 +30,55 @@
         android:text="@string/widget_empty"
         android:textSize="13sp"
         android:visibility="gone" />
+
+    <!-- Pixel spider (standard layout): an animated vector played by the launcher via an indeterminate
+         ProgressBar. Not clickable or focusable, so every touch reaches the buttons below. -->
+    <ProgressBar
+        android:id="@+id/spider_standard"
+        style="@android:style/Widget.ProgressBar"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clickable="false"
+        android:focusable="false"
+        android:importantForAccessibility="no"
+        android:indeterminate="true"
+        android:indeterminateDrawable="@drawable/spider_standard"
+        android:indeterminateOnly="true"
+        android:maxWidth="2000dp"
+        android:maxHeight="2000dp"
+        android:visibility="gone" />
+
+    <!-- Pixel spider (tall layout): an animated vector played by the launcher via an indeterminate
+         ProgressBar. Not clickable or focusable, so every touch reaches the buttons below. -->
+    <ProgressBar
+        android:id="@+id/spider_tall"
+        style="@android:style/Widget.ProgressBar"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clickable="false"
+        android:focusable="false"
+        android:importantForAccessibility="no"
+        android:indeterminate="true"
+        android:indeterminateDrawable="@drawable/spider_tall"
+        android:indeterminateOnly="true"
+        android:maxWidth="2000dp"
+        android:maxHeight="2000dp"
+        android:visibility="gone" />
+
+    <!-- Pixel spider (large layout): an animated vector played by the launcher via an indeterminate
+         ProgressBar. Not clickable or focusable, so every touch reaches the buttons below. -->
+    <ProgressBar
+        android:id="@+id/spider_large"
+        style="@android:style/Widget.ProgressBar"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clickable="false"
+        android:focusable="false"
+        android:importantForAccessibility="no"
+        android:indeterminate="true"
+        android:indeterminateDrawable="@drawable/spider_large"
+        android:indeterminateOnly="true"
+        android:maxWidth="2000dp"
+        android:maxHeight="2000dp"
+        android:visibility="gone" />
 </FrameLayout>

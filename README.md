@@ -12,6 +12,10 @@ the app isn't installed.
   <img src="docs/screenshots/hw_4x2.png" width="350" alt="Hardware 4×2 widget">
 </p>
 <p>
+  <img src="docs/screenshots/hw_spider_web.png" width="200" alt="Pixel spider hanging on its web">
+  <img src="docs/screenshots/hw_spider_perch.png" width="200" alt="Pixel spider perched on a button">
+</p>
+<p>
   <img src="docs/screenshots/hw_4x1.png" width="380" alt="Hardware compact widget">
   <img src="docs/screenshots/standard_dark.png" width="200" alt="Minimal style">
 </p>
@@ -30,6 +34,12 @@ the app isn't installed.
     cap travels 2.5dp into its well, its side and shadow disappear, its top edge falls into the
     well's shadow, and the LED lights. On release it springs back in about 140ms.
   - **Minimal:** quiet tiles that follow the light or dark palette.
+- **Pixel spider:** a tiny original 8-bit red and blue spider roams the 2×2 and 4×2 widget.
+  It climbs in over the top edge and walks the rim, hesitating and turning back. It stops to look
+  around, drops on a white web thread between the buttons and swings, then walks the gap. It perches
+  on a corner of a button, clear of the logo, before crawling out over the edge and reappearing.
+  Eight legs walk in a 4-frame cycle, and it has look-around and hanging frames. Everything steps at
+  12 fps like an arcade sprite. It never takes touches, and it can be turned off in Settings.
 - **Real home-screen widget** (`AppWidgetProvider` + RemoteViews) with four responsive layouts:
   - **Compact (2×1, 4×1):** one row of buttons, icons only.
   - **Standard (short 2×2):** 2×2 grid, icon over name.
@@ -46,9 +56,10 @@ the app isn't installed.
   button where the launcher supports pinning.
 - **Settings:** widget style (Hardware or Minimal); System, Light or Dark theme; Solid, Translucent or
   no widget background; corner radius (Minimal style: Square, Small, Medium, Large); icon size; label
-  visibility; provider order; reset to defaults.
+  visibility; pixel spider on or off; provider order; reset to defaults.
 - **Private and light:** no permissions, no network access, no account, no analytics, no background
-  work, and `updatePeriodMillis = 0`.
+  work, and `updatePeriodMillis = 0`. The spider is the only animation, and it runs only while the
+  widget is on screen.
 
 ## Build
 
@@ -143,6 +154,15 @@ app/src/main/kotlin/com/aidock/
   pressed render. The printed content moves down with it through a state-list animator
   (`res/animator/hw_press.xml`) and springs back on release. There's no scaling, just travel. The
   framework runs this only while a finger is down, so nothing animates or wakes the app at rest.
+- **The spider.** `tools/generate_spider.py` defines the 15×13 sprite (walk, look-around and
+  hanging frames) and the crawl route. It emits one `AnimatedVectorDrawable` per layout geometry
+  (`res/drawable/spider_*.xml`), with frame-stepped keyframes for position, facing, frame visibility,
+  web length and swing. A widget can't run app code per frame, so each drawable sits in an
+  indeterminate, non-clickable `ProgressBar` over the buttons. The launcher plays the animation on
+  its render thread only while the widget is visible and stops it when it isn't. Touches pass
+  straight through to the buttons. Only the overlay for the current layout is visible, so only one
+  animates. The spider can't react to presses live, because widget code only runs when a tap
+  launches an assistant.
 - **Re-apply safety.** Launchers may re-apply new RemoteViews onto the views already on screen. The
   renderer clears the tile container and sets every root property explicitly, so tiles are replaced,
   never stacked.
@@ -184,7 +204,7 @@ the new provider at the end of their order.
 ./gradlew testDebugUnitTest
 ```
 
-The suite has 26 JVM and Robolectric tests:
+The suite has 27 JVM and Robolectric tests:
 
 - **`LogicTest`:** ordering, layout breakpoints, row split, provider resolution.
 - **`WidgetRendererTest`:** inflates the real RemoteViews the way a launcher does. It checks the
@@ -192,7 +212,9 @@ The suite has 26 JVM and Robolectric tests:
   labels, the empty state, theme colours, the transparent background, and size-mapped construction.
   For the Hardware style it also checks each module's art, the press wiring (cap swap, travelling
   print), the printed logo and the plate inset, and it confirms that re-applying a different layout
-  or style replaces the tiles.
+  or style replaces the tiles. A spider test confirms that only one spider shows per layout, drawn
+  above the buttons and never clickable or focusable, that it's an animated vector, and that it
+  hides when switched off.
 - **`LauncherTest`:** installed app, web fallback, Play Store fallback, web only, the trampoline, and
   DataStore persistence and reset.
 

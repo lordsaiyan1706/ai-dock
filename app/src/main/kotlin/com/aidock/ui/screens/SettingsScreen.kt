@@ -85,6 +85,12 @@ fun SettingsScreen(settings: DockSettings, vm: MainViewModel, onBack: () -> Unit
                 SettingRow(title = "Show labels", subtitle = "Names under or beside each icon") {
                     Switch(checked = settings.showLabels, onCheckedChange = vm::setShowLabels)
                 }
+                SettingRow(
+                    title = "Pixel spider",
+                    subtitle = "A tiny 8-bit spider that roams the 2×2 and 4×2 widget. It animates only while the widget is on screen.",
+                ) {
+                    Switch(checked = settings.showSpider, onCheckedChange = vm::setShowSpider)
+                }
             }
         }
 

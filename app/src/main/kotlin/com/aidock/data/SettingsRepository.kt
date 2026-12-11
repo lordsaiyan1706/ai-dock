@@ -42,6 +42,7 @@ class SettingsRepository private constructor(private val context: Context) {
     suspend fun setCorners(value: CornerStyle) = write { it[Keys.CORNERS] = value.name }
     suspend fun setIconSize(value: IconSize) = write { it[Keys.ICON_SIZE] = value.name }
     suspend fun setShowLabels(value: Boolean) = write { it[Keys.LABELS] = value }
+    suspend fun setShowSpider(value: Boolean) = write { it[Keys.SPIDER] = value }
 
     suspend fun setEnabled(id: String, value: Boolean) = write { it[Keys.enabled(id)] = value }
     suspend fun setLaunchMode(id: String, value: LaunchMode) = write { it[Keys.launch(id)] = value.name }
@@ -84,6 +85,7 @@ class SettingsRepository private constructor(private val context: Context) {
             corners = enumOr(p[Keys.CORNERS], CornerStyle.MEDIUM),
             iconSize = enumOr(p[Keys.ICON_SIZE], IconSize.MEDIUM),
             showLabels = p[Keys.LABELS] ?: true,
+            showSpider = p[Keys.SPIDER] ?: true,
         )
     }
 
@@ -102,6 +104,7 @@ class SettingsRepository private constructor(private val context: Context) {
         val CORNERS = stringPreferencesKey("corner_style")
         val ICON_SIZE = stringPreferencesKey("icon_size")
         val LABELS = booleanPreferencesKey("show_labels")
+        val SPIDER = booleanPreferencesKey("show_spider")
         val ORDER = stringPreferencesKey("provider_order")
         fun enabled(id: String) = booleanPreferencesKey("provider.$id.enabled")
         fun name(id: String) = stringPreferencesKey("provider.$id.name")

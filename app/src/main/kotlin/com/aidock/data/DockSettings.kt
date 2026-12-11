@@ -65,6 +65,8 @@ data class DockSettings(
     val corners: CornerStyle = CornerStyle.MEDIUM,
     val iconSize: IconSize = IconSize.MEDIUM,
     val showLabels: Boolean = true,
+    /** The little pixel spider that roams the widget (2×2 and 4×2 layouts). */
+    val showSpider: Boolean = true,
 ) {
     /** All registered providers, merged with their config, in the user's order. */
     val providers: List<Provider> by lazy {

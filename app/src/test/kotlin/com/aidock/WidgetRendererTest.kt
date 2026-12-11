@@ -3,7 +3,9 @@ package com.aidock
 import android.content.Context
 import android.view.View
 import android.view.ViewGroup
+import android.graphics.drawable.AnimatedVectorDrawable
 import android.widget.FrameLayout
+import android.widget.ProgressBar
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.test.core.app.ApplicationProvider
@@ -16,6 +18,7 @@ import com.aidock.design.DockPalette
 import com.aidock.widget.WidgetLayout
 import com.aidock.widget.WidgetRenderer
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertTrue
@@ -108,6 +111,35 @@ class WidgetRendererTest {
         val plateInset = context.resources.getDimensionPixelSize(R.dimen.hw_plate_padding)
         assertEquals(plateInset, root.findViewById<View>(R.id.widget_container).paddingTop)
         assertEquals(View.VISIBLE, root.findViewById<View>(R.id.widget_bg).visibility)
+    }
+
+    @Test fun spiderRoamsOnlyWhereItFitsAndNeverTakesTouches() {
+        val spiders = mapOf(
+            WidgetLayout.STANDARD to R.id.spider_standard,
+            WidgetLayout.TALL to R.id.spider_tall,
+            WidgetLayout.LARGE to R.id.spider_large,
+        )
+        for (layout in WidgetLayout.entries) {
+            val root = inflate(DockSettings.DEFAULT, layout)
+            for ((l, id) in spiders) {
+                val v = root.findViewById<ProgressBar>(id)
+                assertEquals("$layout/$l", if (l == layout) View.VISIBLE else View.GONE, v.visibility)
+                assertFalse(v.isClickable)
+                assertFalse(v.isFocusable)
+            }
+            // Drawn above the buttons (last child), so it crawls over them.
+            if (layout != WidgetLayout.COMPACT) {
+                val g = root as ViewGroup
+                assertTrue(g.indexOfChild(root.findViewById(spiders.getValue(layout))) > g.indexOfChild(root.findViewById(R.id.widget_container)))
+                assertTrue(root.findViewById<ProgressBar>(spiders.getValue(layout)).indeterminateDrawable is AnimatedVectorDrawable)
+            }
+        }
+        val off = inflate(DockSettings.DEFAULT.copy(showSpider = false), WidgetLayout.TALL)
+        assertTrue(spiders.values.all { off.findViewById<View>(it).visibility == View.GONE })
+        // Re-applying with the spider switched off hides it again.
+        val root = inflate(DockSettings.DEFAULT, WidgetLayout.TALL)
+        WidgetRenderer.build(context, DockSettings.DEFAULT.copy(showSpider = false), WidgetLayout.TALL).reapply(context, root)
+        assertEquals(View.GONE, root.findViewById<View>(R.id.spider_tall).visibility)
     }
 
     @Test fun minimalStyleStillRenders() {
