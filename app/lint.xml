@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!-- Adaptive icons must stay in a -v26 folder for aapt2 to link them. -->
+    <issue id="ObsoleteSdkInt" severity="ignore" />
+    <!-- Dependency freshness is managed by hand in gradle/libs.versions.toml. -->
+    <issue id="GradleDependency" severity="ignore" />
+    <issue id="AndroidGradlePluginVersion" severity="ignore" />
+    <issue id="NewerVersionAvailable" severity="ignore" />
+    <!-- Brand marks are kept at source precision to preserve their proportions. -->
+    <issue id="VectorPath" severity="ignore" />
+    <!-- Holds the application context only. -->
+    <issue id="StaticFieldLeak" severity="ignore" />
+</lint>

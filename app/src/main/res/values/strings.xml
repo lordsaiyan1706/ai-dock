@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AI Dock</string>
+    <string name="widget_label">AI Dock</string>
+    <string name="widget_description">ChatGPT, Claude, Gemini and Grok, one tap away.</string>
+    <string name="widget_open">Open %1$s</string>
+    <string name="widget_empty">No assistants enabled.\nTap to choose.</string>
+    <string name="launch_failed">Couldn\'t open %1$s</string>
+</resources>

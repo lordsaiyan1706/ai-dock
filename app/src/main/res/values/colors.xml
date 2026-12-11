@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widget_ripple">#29808080</color>
+    <color name="widget_preview_bg">#FFEDECE8</color>
+    <color name="widget_preview_cell">#FFFFFFFF</color>
+    <color name="widget_preview_text">#FF121212</color>
+    <color name="launcher_background">#FF0B0B0C</color>
+    <color name="launcher_foreground">#FFF2F1EE</color>
+    <color name="splash_background">#FFEDECE8</color>
+</resources>

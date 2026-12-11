@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- container padding + cell margin = 8dp edge inset, 6dp gutters between tiles. -->
+    <dimen name="widget_container_padding">5dp</dimen>
+    <dimen name="widget_cell_margin">3dp</dimen>
+    <dimen name="widget_icon_box_compact">34dp</dimen>
+    <dimen name="widget_icon_box_standard">42dp</dimen>
+    <dimen name="widget_icon_box_large">44dp</dimen>
+</resources>
