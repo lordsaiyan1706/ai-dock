@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Push-button module. cell_touch is the clickable control; the module art (selector) and the
+     printed content mirror its pressed state, so the press needs no app code. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cell_touch"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_margin="@dimen/hw_cell_margin"
+    android:layout_weight="1"
+    android:clickable="true"
+    android:focusable="true">
+
+    <ImageView
+        android:id="@+id/cell_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:duplicateParentState="true"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY" />
+
+    <LinearLayout
+        android:id="@+id/cell_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:duplicateParentState="true"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingStart="8dp"
+        android:paddingTop="@dimen/hw_pad_top"
+        android:paddingEnd="8dp"
+        android:paddingBottom="@dimen/hw_pad_bottom"
+        android:stateListAnimator="@animator/hw_press">
+
+        <ImageView
+            android:id="@+id/cell_icon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:adjustViewBounds="true"
+            android:importantForAccessibility="no"
+            android:maxWidth="@dimen/hw_icon_box_short"
+            android:maxHeight="@dimen/hw_icon_box_short"
+            android:scaleType="fitCenter" />
+
+        <LinearLayout
+            android:id="@+id/cell_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/cell_label"
+                android:layout_width="match_parent"
+                android:layout_height="17dp"
+                android:autoSizeMaxTextSize="13sp"
+                android:autoSizeMinTextSize="10sp"
+                android:autoSizeTextType="uniform"
+                android:gravity="center"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-condensed"
+                android:includeFontPadding="false"
+                android:letterSpacing="0.02"
+                android:maxLines="1"
+                android:textColor="#FF1E1F22"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/cell_publisher"
+                android:layout_width="match_parent"
+                android:layout_height="12dp"
+                android:autoSizeMaxTextSize="10sp"
+                android:autoSizeMinTextSize="8sp"
+                android:autoSizeTextType="uniform"
+                android:gravity="center"
+                android:layout_marginTop="3dp"
+                android:ellipsize="end"
+                android:fontFamily="monospace"
+                android:includeFontPadding="false"
+                android:letterSpacing="0.08"
+                android:maxLines="1"
+                android:textAllCaps="true"
+                android:textColor="#FF5C5F66"
+                android:textSize="10sp"
+                tools:ignore="SmallSp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+</FrameLayout>

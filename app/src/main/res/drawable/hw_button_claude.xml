@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Push-button module: the pressed render has the cap sunk into its well, no side wall or
+     shadow, a dimmer top edge and the LED lit (see tools/generate_hw_tiles.py). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:exitFadeDuration="90">
+    <item android:drawable="@drawable/hw_module_claude_pressed" android:state_pressed="true" />
+    <item android:drawable="@drawable/hw_module_claude" />
+</selector>

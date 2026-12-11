@@ -5,10 +5,10 @@
     android:id="@android:id/background"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/widget_preview_bg"
+    android:background="@drawable/hw_plate"
     android:orientation="vertical"
-    android:padding="@dimen/widget_container_padding"
-    tools:ignore="HardcodedText,NestedWeights,UseAppTint,UseCompoundDrawables">
+    android:padding="@dimen/hw_plate_padding"
+    tools:ignore="HardcodedText,NestedWeights,UseAppTint,UseCompoundDrawables,Overdraw">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -19,7 +19,7 @@
             <FrameLayout
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_margin="@dimen/gel_cell_margin"
+                android:layout_margin="@dimen/hw_cell_margin"
                 android:layout_weight="1">
 
                 <ImageView
@@ -27,32 +27,30 @@
                     android:layout_height="match_parent"
                     android:importantForAccessibility="no"
                     android:scaleType="fitXY"
-                    android:src="@drawable/gel_face_chatgpt" />
+                    android:src="@drawable/hw_module_chatgpt" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:paddingBottom="@dimen/gel_pad_bottom">
+                    android:paddingTop="@dimen/hw_pad_top"
+                    android:paddingBottom="@dimen/hw_pad_bottom">
 
                     <ImageView
                         android:layout_width="32dp"
                         android:layout_height="32dp"
                         android:importantForAccessibility="no"
                         android:src="@drawable/ic_provider_chatgpt"
-                        android:tint="#FFFFFFFF" />
+                        android:tint="#FF1E1F22" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:fontFamily="sans-serif"
-                        android:shadowColor="#66000000"
-                        android:shadowDy="3"
-                        android:shadowRadius="4"
+                        android:fontFamily="sans-serif-condensed"
                         android:text="ChatGPT"
-                        android:textColor="#FFFFFFFF"
+                        android:textColor="#FF1E1F22"
                         android:textSize="14sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -60,7 +58,7 @@
             <FrameLayout
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_margin="@dimen/gel_cell_margin"
+                android:layout_margin="@dimen/hw_cell_margin"
                 android:layout_weight="1">
 
                 <ImageView
@@ -68,32 +66,30 @@
                     android:layout_height="match_parent"
                     android:importantForAccessibility="no"
                     android:scaleType="fitXY"
-                    android:src="@drawable/gel_face_claude" />
+                    android:src="@drawable/hw_module_claude" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:paddingBottom="@dimen/gel_pad_bottom">
+                    android:paddingTop="@dimen/hw_pad_top"
+                    android:paddingBottom="@dimen/hw_pad_bottom">
 
                     <ImageView
                         android:layout_width="32dp"
                         android:layout_height="32dp"
                         android:importantForAccessibility="no"
                         android:src="@drawable/ic_provider_claude"
-                        android:tint="#FFFFFFFF" />
+                        android:tint="#FF1E1F22" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:fontFamily="sans-serif"
-                        android:shadowColor="#66000000"
-                        android:shadowDy="3"
-                        android:shadowRadius="4"
+                        android:fontFamily="sans-serif-condensed"
                         android:text="Claude"
-                        android:textColor="#FFFFFFFF"
+                        android:textColor="#FF1E1F22"
                         android:textSize="14sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -109,7 +105,7 @@
             <FrameLayout
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_margin="@dimen/gel_cell_margin"
+                android:layout_margin="@dimen/hw_cell_margin"
                 android:layout_weight="1">
 
                 <ImageView
@@ -117,32 +113,30 @@
                     android:layout_height="match_parent"
                     android:importantForAccessibility="no"
                     android:scaleType="fitXY"
-                    android:src="@drawable/gel_face_gemini" />
+                    android:src="@drawable/hw_module_gemini" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:paddingBottom="@dimen/gel_pad_bottom">
+                    android:paddingTop="@dimen/hw_pad_top"
+                    android:paddingBottom="@dimen/hw_pad_bottom">
 
                     <ImageView
                         android:layout_width="32dp"
                         android:layout_height="32dp"
                         android:importantForAccessibility="no"
                         android:src="@drawable/ic_provider_gemini"
-                        android:tint="#FFFFFFFF" />
+                        android:tint="#FF1E1F22" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:fontFamily="sans-serif"
-                        android:shadowColor="#66000000"
-                        android:shadowDy="3"
-                        android:shadowRadius="4"
+                        android:fontFamily="sans-serif-condensed"
                         android:text="Gemini"
-                        android:textColor="#FFFFFFFF"
+                        android:textColor="#FF1E1F22"
                         android:textSize="14sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -150,7 +144,7 @@
             <FrameLayout
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_margin="@dimen/gel_cell_margin"
+                android:layout_margin="@dimen/hw_cell_margin"
                 android:layout_weight="1">
 
                 <ImageView
@@ -158,32 +152,30 @@
                     android:layout_height="match_parent"
                     android:importantForAccessibility="no"
                     android:scaleType="fitXY"
-                    android:src="@drawable/gel_face_grok" />
+                    android:src="@drawable/hw_module_grok" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:paddingBottom="@dimen/gel_pad_bottom">
+                    android:paddingTop="@dimen/hw_pad_top"
+                    android:paddingBottom="@dimen/hw_pad_bottom">
 
                     <ImageView
                         android:layout_width="32dp"
                         android:layout_height="32dp"
                         android:importantForAccessibility="no"
                         android:src="@drawable/ic_provider_grok"
-                        android:tint="#FFFFFFFF" />
+                        android:tint="#FF1E1F22" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:fontFamily="sans-serif"
-                        android:shadowColor="#66000000"
-                        android:shadowDy="3"
-                        android:shadowRadius="4"
+                        android:fontFamily="sans-serif-condensed"
                         android:text="Grok"
-                        android:textColor="#FFFFFFFF"
+                        android:textColor="#FF1E1F22"
                         android:textSize="14sp"
                         android:textStyle="bold" />
                 </LinearLayout>

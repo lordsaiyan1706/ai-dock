@@ -18,7 +18,7 @@ object ProviderRegistry {
         packageName = "com.openai.chatgpt",
         fallbackUrl = "https://chatgpt.com/",
         icon = R.drawable.ic_provider_chatgpt,
-        gelTile = R.drawable.gel_tile_chatgpt,
+        hwButton = R.drawable.hw_button_chatgpt,
         brandColoring = BrandColoring.FOREGROUND,
     )
 
@@ -29,7 +29,7 @@ object ProviderRegistry {
         packageName = "com.anthropic.claude",
         fallbackUrl = "https://claude.ai/",
         icon = R.drawable.ic_provider_claude,
-        gelTile = R.drawable.gel_tile_claude,
+        hwButton = R.drawable.hw_button_claude,
         brandColoring = BrandColoring.OWN_COLORS,
     )
 
@@ -40,7 +40,7 @@ object ProviderRegistry {
         packageName = "com.google.android.apps.bard",
         fallbackUrl = "https://gemini.google.com/",
         icon = R.drawable.ic_provider_gemini,
-        gelTile = R.drawable.gel_tile_gemini,
+        hwButton = R.drawable.hw_button_gemini,
         brandColoring = BrandColoring.OWN_COLORS,
     )
 
@@ -51,12 +51,12 @@ object ProviderRegistry {
         packageName = "ai.x.grok",
         fallbackUrl = "https://grok.com/",
         icon = R.drawable.ic_provider_grok,
-        gelTile = R.drawable.gel_tile_grok,
+        hwButton = R.drawable.hw_button_grok,
         brandColoring = BrandColoring.FOREGROUND,
     )
 
-    // Gel colours (see tools/generate_gel_tiles.py): ChatGPT emerald, Claude coral,
-    // Gemini purple to pink, Grok cyan to blue.
+    // Hardware LEDs (see tools/generate_hw_tiles.py): ChatGPT lime, Claude orange,
+    // Gemini magenta, Grok cyan. The caps themselves are all silver.
 
     /** Default order: top-left, top-right, bottom-left, bottom-right. */
     val all: List<ProviderSpec> = listOf(CHATGPT, CLAUDE, GEMINI, GROK)

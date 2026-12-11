@@ -56,7 +56,7 @@ class ScreenshotTest {
             cell.jumpDrawablesToCurrentState()
             // Animators don't advance in a still render; apply the press offset directly.
             cell.findViewById<View>(R.id.cell_content)?.apply {
-                translationY = context.resources.getDimension(R.dimen.gel_press_depth); scaleX = 0.96f; scaleY = 0.96f
+                translationY = context.resources.getDimension(R.dimen.hw_press_depth)
             }
         }
         val bmp = Bitmap.createBitmap(w + 2 * pad, h + 2 * pad, Bitmap.Config.ARGB_8888)
@@ -71,16 +71,16 @@ class ScreenshotTest {
         assumeTrue(System.getProperty("aidock.screenshots") == "true")
         val wpDark = Color.rgb(58, 72, 88); val wpLight = Color.rgb(170, 186, 200)
         val black = Color.BLACK
-        val gel = DockSettings.DEFAULT.copy(theme = ThemeMode.DARK)
-        shoot("gel_2x2", gel, WidgetLayout.TALL, 190, 230, black)
-        shoot("gel_2x2_pressed", gel, WidgetLayout.TALL, 190, 230, black, pressIndex = 1)
-        shoot("gel_2x2_short", gel, WidgetLayout.STANDARD, 190, 160, black)
-        shoot("gel_4x2", gel, WidgetLayout.LARGE, 336, 185, black)
-        shoot("gel_4x2_light", gel.copy(theme = ThemeMode.LIGHT), WidgetLayout.LARGE, 336, 185, wpLight)
-        shoot("gel_compact", gel, WidgetLayout.COMPACT, 190, 80, black)
-        shoot("gel_4x1", gel, WidgetLayout.COMPACT, 380, 80, black)
-        shoot("gel_nolabels", gel.copy(showLabels = false, background = WidgetBackground.NONE), WidgetLayout.TALL, 190, 230, black)
-        shoot("gel_tall_narrow", gel, WidgetLayout.TALL, 150, 210, black)
+        val hw = DockSettings.DEFAULT.copy(theme = ThemeMode.DARK)
+        shoot("hw_2x2", hw, WidgetLayout.TALL, 190, 230, black)
+        shoot("hw_2x2_pressed", hw, WidgetLayout.TALL, 190, 230, black, pressIndex = 1)
+        shoot("hw_2x2_short", hw, WidgetLayout.STANDARD, 190, 160, black)
+        shoot("hw_4x2", hw, WidgetLayout.LARGE, 336, 185, black)
+        shoot("hw_4x2_light", hw.copy(theme = ThemeMode.LIGHT), WidgetLayout.LARGE, 336, 185, wpLight)
+        shoot("hw_compact", hw, WidgetLayout.COMPACT, 190, 80, black)
+        shoot("hw_4x1", hw, WidgetLayout.COMPACT, 380, 80, black)
+        shoot("hw_nolabels", hw.copy(showLabels = false, background = WidgetBackground.NONE), WidgetLayout.TALL, 190, 230, black)
+        shoot("hw_tall_narrow", hw, WidgetLayout.TALL, 150, 210, black)
 
         for (theme in listOf(ThemeMode.LIGHT, ThemeMode.DARK)) {
             val s = DockSettings.DEFAULT.copy(theme = theme, style = WidgetStyle.MINIMAL)

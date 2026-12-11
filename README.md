@@ -7,12 +7,12 @@ It isn't a chatbot or an aggregator. It opens the provider's own app, or the pro
 the app isn't installed.
 
 <p>
-  <img src="docs/screenshots/gel_2x2.png" width="200" alt="Gel 2×2 widget">
-  <img src="docs/screenshots/gel_2x2_pressed.png" width="200" alt="Gel widget, Claude pressed">
-  <img src="docs/screenshots/gel_4x2.png" width="350" alt="Gel 4×2 widget">
+  <img src="docs/screenshots/hw_2x2.png" width="200" alt="Hardware 2×2 widget">
+  <img src="docs/screenshots/hw_2x2_pressed.png" width="200" alt="Hardware widget, Claude pressed">
+  <img src="docs/screenshots/hw_4x2.png" width="350" alt="Hardware 4×2 widget">
 </p>
 <p>
-  <img src="docs/screenshots/gel_4x1.png" width="380" alt="Gel compact widget">
+  <img src="docs/screenshots/hw_4x1.png" width="380" alt="Hardware compact widget">
   <img src="docs/screenshots/standard_dark.png" width="200" alt="Minimal style">
 </p>
 <p><img src="docs/screenshots/app_home_dark.png" width="300" alt="Companion app"></p>
@@ -22,17 +22,18 @@ the app isn't installed.
 ## Features
 
 - **Two widget styles:**
-  - **Gel (default):** four glossy, inflated 3D buttons, like translucent resin keycaps or arcade
-    controls. ChatGPT is emerald, Claude is coral, Gemini runs from purple to pink, and Grok runs
-    from cyan to blue. Each button has a convex face with bevelled edges, a gloss cap and specular
-    rim, a darker side wall and a soft shadow underneath. Logos and names are white and slightly
-    embossed. A press compresses the button: the face sinks, the highlights dim, the side wall and
-    shadow shrink, and the button squashes slightly before springing back.
+  - **Hardware (default):** a four-button control module, inspired by compact synth hardware. Four
+    identical matte silver push buttons sit in recessed wells in a charcoal mounting plate with
+    corner screws. Logos, condensed names and small monospace brand tags are printed on the caps
+    in charcoal. The only colour is a tiny indicator LED above each button: lime for ChatGPT,
+    orange for Claude, magenta for Gemini, cyan for Grok. A press works like a real switch. The
+    cap travels 2.5dp into its well, its side and shadow disappear, its top edge falls into the
+    well's shadow, and the LED lights. On release it springs back in about 140ms.
   - **Minimal:** quiet tiles that follow the light or dark palette.
 - **Real home-screen widget** (`AppWidgetProvider` + RemoteViews) with four responsive layouts:
   - **Compact (2×1, 4×1):** one row of buttons, icons only.
   - **Standard (short 2×2):** 2×2 grid, icon over name.
-  - **Tall (2×2):** as Standard, plus the company tag in the Gel style.
+  - **Tall (2×2):** as Standard, plus the brand tag in the Hardware style.
   - **Large (4×2 and wider):** 2×2 grid, icon beside name and company.
 - Each tile launches its own provider. AI Dock checks whether the app is installed **at tap time**, so
   installing or removing an app later is picked up without refreshing the widget.
@@ -43,7 +44,7 @@ the app isn't installed.
   widget rendered in the app, so it matches the home screen exactly, press effect included, and
   tapping a tile opens that assistant just as the widget does. It also has an *Add widget to home screen*
   button where the launcher supports pinning.
-- **Settings:** widget style (Gel or Minimal); System, Light or Dark theme; Solid, Translucent or
+- **Settings:** widget style (Hardware or Minimal); System, Light or Dark theme; Solid, Translucent or
   no widget background; corner radius (Minimal style: Square, Small, Medium, Large); icon size; label
   visibility; provider order; reset to defaults.
 - **Private and light:** no permissions, no network access, no account, no analytics, no background
@@ -132,16 +133,16 @@ app/src/main/kotlin/com/aidock/
 - **Runtime customisation (Minimal).** Each surface is a white shape `ImageView` tinted with
   `setColorFilter`, so colour, opacity and corner radius can all change without a separate layout per
   combination.
-- **Gel buttons.** `tools/generate_gel_tiles.py` shades each button from a signed-distance model
-  of a rounded keycap: shadow, side wall, bevel lighting, dome falloff, a resin glow inside the lower
-  edge, gloss cap, specular rim and hotspot. It also renders a compressed pressed variant. Both are
-  nine-patches whose stretch area is the smooth middle, so the corners stay exact at any tile size.
-  Edit the colours there and rerun the script, which needs numpy and Pillow.
-- **Press effect without code.** The button is a `state_pressed` selector, so the face swaps to the
-  compressed render and the highlights fade back on release. State-list animators squash the button
-  (`res/animator/gel_squash.xml`) and sink and compress the content (`res/animator/gel_press.xml`),
-  with an overshoot spring on release. The framework runs them only while a finger is down, so
-  nothing animates or wakes the app at rest.
+- **Hardware art.** `tools/generate_hw_tiles.py` shades the mounting plate (bevel, grain, screws)
+  and each push-button module from signed-distance models with one light from the upper left. A
+  module has the LED, a recessed well with ambient occlusion, a cap shadow, the cap side, a rolled
+  cap edge, a barely raised centre and matte grain. The script also renders a pressed variant. All
+  are nine-patches whose stretch area is the flat middle, so corners stay exact at any size. Edit
+  the colours there and rerun the script, which needs numpy and Pillow.
+- **Press effect without code.** Each module is a `state_pressed` selector, so the cap swaps to the
+  pressed render. The printed content moves down with it through a state-list animator
+  (`res/animator/hw_press.xml`) and springs back on release. There's no scaling, just travel. The
+  framework runs this only while a finger is down, so nothing animates or wakes the app at rest.
 - **Re-apply safety.** Launchers may re-apply new RemoteViews onto the views already on screen. The
   renderer clears the tile container and sets every root property explicitly, so tiles are replaced,
   never stacked.
@@ -170,8 +171,8 @@ app/src/main/kotlin/com/aidock/
 ### Adding a provider (e.g. Perplexity, DeepSeek, Copilot)
 
 1. Add a `ProviderSpec` to `ProviderRegistry.all`.
-2. Add its icon as `res/drawable/ic_provider_<id>.xml`. For the Gel style, add its colours to
-   `tools/generate_gel_tiles.py`, run the script and add a `gel_tile_<id>.xml` selector.
+2. Add its icon as `res/drawable/ic_provider_<id>.xml`. For the Hardware style, add its LED colour to
+   `tools/generate_hw_tiles.py`, run the script and add an `hw_button_<id>.xml` selector.
 3. Add its package to `<queries>` in `AndroidManifest.xml`.
 
 Persistence, ordering, the companion UI and the widget pick it up automatically. Existing users get
@@ -189,9 +190,9 @@ The suite has 26 JVM and Robolectric tests:
 - **`WidgetRendererTest`:** inflates the real RemoteViews the way a launcher does. It checks the
   2×2 order, the compact row, the company line where it fits, disabled providers, renames, hidden
   labels, the empty state, theme colours, the transparent background, and size-mapped construction.
-  For the Gel style it also checks each provider's skin, the press wiring (face swap, squash, sinking
-  content) and the embossed logo, and it confirms that re-applying a different layout or style
-  replaces the tiles.
+  For the Hardware style it also checks each module's art, the press wiring (cap swap, travelling
+  print), the printed logo and the plate inset, and it confirms that re-applying a different layout
+  or style replaces the tiles.
 - **`LauncherTest`:** installed app, web fallback, Play Store fallback, web only, the trampoline, and
   DataStore persistence and reset.
 

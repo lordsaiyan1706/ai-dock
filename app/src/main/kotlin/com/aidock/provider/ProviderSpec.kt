@@ -18,8 +18,11 @@ data class ProviderSpec(
     @DrawableRes val icon: Int,
     /** How the brand mark is coloured when the "Brand" icon style is selected. */
     val brandColoring: BrandColoring,
-    /** Gel style: the provider's glossy button (selector of normal/pressed nine-patches). */
-    @DrawableRes val gelTile: Int,
+    /**
+     * Hardware style: the provider's push-button module (selector of released/pressed
+     * nine-patches). Caps are identical silver; the module's indicator LED carries the colour.
+     */
+    @DrawableRes val hwButton: Int,
 )
 
 enum class BrandColoring {

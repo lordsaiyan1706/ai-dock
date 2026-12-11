@@ -52,14 +52,24 @@ object WidgetRenderer {
         root.removeAllViews(R.id.widget_container)
         root.setViewVisibility(R.id.widget_empty, View.GONE)
 
-        // Widget background.
+        // Widget background: the screwed mounting plate (Hardware) or a tinted shape (Minimal).
+        val hardware = settings.style == WidgetStyle.HARDWARE
+        val inset = context.resources.getDimensionPixelSize(
+            if (hardware) R.dimen.hw_plate_padding else R.dimen.widget_container_padding,
+        )
+        root.setViewPadding(R.id.widget_container, inset, inset, inset, inset)
         if (settings.background == WidgetBackground.NONE) {
             root.setViewVisibility(R.id.widget_bg, View.GONE)
         } else {
             root.setViewVisibility(R.id.widget_bg, View.VISIBLE)
-            root.setImageViewResource(R.id.widget_bg, shapeFor(settings.corners.outerDp))
             root.setInt(R.id.widget_bg, "setImageAlpha", settings.background.backgroundAlpha)
-            colors.apply(root, R.id.widget_bg, "setColorFilter") { it.background }
+            if (hardware) {
+                root.setImageViewResource(R.id.widget_bg, R.drawable.hw_plate)
+                root.setInt(R.id.widget_bg, "setColorFilter", Color.TRANSPARENT) // no tint
+            } else {
+                root.setImageViewResource(R.id.widget_bg, shapeFor(settings.corners.outerDp))
+                colors.apply(root, R.id.widget_bg, "setColorFilter") { it.background }
+            }
         }
 
         val providers = settings.enabledProviders
@@ -87,7 +97,7 @@ object WidgetRenderer {
         colors: Colors,
     ): RemoteViews {
         val cell = when (settings.style) {
-            WidgetStyle.GEL -> gelCell(context, settings, layout, provider)
+            WidgetStyle.HARDWARE -> hardwareCell(context, settings, layout, provider)
             WidgetStyle.MINIMAL -> minimalCell(context, settings, layout, provider, colors)
         }
         cell.setContentDescription(R.id.cell_touch, context.getString(R.string.widget_open, provider.name))
@@ -134,32 +144,29 @@ object WidgetRenderer {
     }
 
     /**
-     * Glossy gel button. Its look is fixed per provider (shaded nine-patch with its own shadow,
-     * white embossed glyph), so it reads the same on any wallpaper and in either theme. The press
-     * (face compresses and sinks, highlights dim, content sinks and squashes, spring-back on
-     * release) is declared in XML and driven by the framework's pressed state, so no app code or
-     * animation runs at rest.
+     * Hardware push button: a silver cap in a recessed well with an indicator LED, the logo and
+     * labels printed on the cap in charcoal. Its look is fixed, so it reads the same on any
+     * wallpaper and theme. The press (cap travels into the well, side and shadow vanish, top edge
+     * dims, LED lights, print moves with the cap, spring-back on release) is declared in XML and
+     * driven by the framework's pressed state, so no app code or animation runs at rest.
      */
-    private fun gelCell(
+    private fun hardwareCell(
         context: Context,
         settings: DockSettings,
         layout: WidgetLayout,
         provider: Provider,
     ): RemoteViews {
-        val cell = RemoteViews(context.packageName, gelLayout(layout))
-        cell.setImageViewResource(R.id.cell_bg, provider.spec.gelTile)
+        val cell = RemoteViews(context.packageName, hardwareLayout(layout))
+        cell.setImageViewResource(R.id.cell_bg, provider.spec.hwButton)
 
         cell.setImageViewResource(R.id.cell_icon, provider.icon)
-        cell.setInt(R.id.cell_icon, "setColorFilter", Color.WHITE)
-        cell.setImageViewResource(R.id.cell_icon_shadow, provider.icon)
-        cell.setInt(R.id.cell_icon_shadow, "setColorFilter", Color.BLACK)
-        cell.setInt(R.id.cell_icon_shadow, "setImageAlpha", GEL_EMBOSS_ALPHA)
-        padIcon(context, cell, settings, gelIconBox(layout), R.id.cell_icon, R.id.cell_icon_shadow)
+        cell.setInt(R.id.cell_icon, "setColorFilter", HW_INK)
+        padIcon(context, cell, settings, hardwareIconBox(layout), R.id.cell_icon)
 
         if (layout != WidgetLayout.COMPACT) {
             if (settings.showLabels) {
                 cell.setTextViewText(R.id.cell_label, provider.name)
-                // The company line only where the tile has room for it.
+                // The brand tag only where the cap has room for it.
                 if (layout == WidgetLayout.STANDARD) {
                     cell.setViewVisibility(R.id.cell_publisher, View.GONE)
                 } else {
@@ -202,11 +209,11 @@ object WidgetRenderer {
     }
 
     @LayoutRes
-    private fun gelLayout(layout: WidgetLayout) = when (layout) {
-        WidgetLayout.COMPACT -> R.layout.widget_cell_gel_compact
-        WidgetLayout.STANDARD -> R.layout.widget_cell_gel_short
-        WidgetLayout.TALL -> R.layout.widget_cell_gel_standard
-        WidgetLayout.LARGE -> R.layout.widget_cell_gel_large
+    private fun hardwareLayout(layout: WidgetLayout) = when (layout) {
+        WidgetLayout.COMPACT -> R.layout.widget_cell_hw_compact
+        WidgetLayout.STANDARD -> R.layout.widget_cell_hw_short
+        WidgetLayout.TALL -> R.layout.widget_cell_hw_standard
+        WidgetLayout.LARGE -> R.layout.widget_cell_hw_large
     }
 
     @DimenRes
@@ -217,14 +224,15 @@ object WidgetRenderer {
     }
 
     @DimenRes
-    private fun gelIconBox(layout: WidgetLayout) = when (layout) {
-        WidgetLayout.COMPACT -> R.dimen.gel_icon_box_compact
-        WidgetLayout.STANDARD -> R.dimen.gel_icon_box_short
-        WidgetLayout.TALL -> R.dimen.gel_icon_box_standard
-        WidgetLayout.LARGE -> R.dimen.gel_icon_box_large
+    private fun hardwareIconBox(layout: WidgetLayout) = when (layout) {
+        WidgetLayout.COMPACT -> R.dimen.hw_icon_box_compact
+        WidgetLayout.STANDARD -> R.dimen.hw_icon_box_short
+        WidgetLayout.TALL -> R.dimen.hw_icon_box_standard
+        WidgetLayout.LARGE -> R.dimen.hw_icon_box_large
     }
 
-    private const val GEL_EMBOSS_ALPHA = 90
+    /** Charcoal print on the silver caps (matches the label colour in the hw layouts). */
+    private const val HW_INK = 0xFF1E1F22.toInt()
 
     @DrawableRes
     private fun shapeFor(radiusDp: Int) = when (radiusDp) {

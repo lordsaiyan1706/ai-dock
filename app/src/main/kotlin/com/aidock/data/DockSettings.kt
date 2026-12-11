@@ -18,8 +18,8 @@ enum class IconStyle { BRAND, MONOCHROME }
 
 /** Overall look of the widget. */
 enum class WidgetStyle {
-    /** Glossy, inflated 3D buttons in each assistant's colour (default). */
-    GEL,
+    /** A four-button hardware module: silver push buttons in a screwed charcoal plate (default). */
+    HARDWARE,
 
     /** Quiet tiles following the light/dark palette. */
     MINIMAL,
@@ -59,7 +59,7 @@ data class ProviderConfig(
 
 data class DockSettings(
     val providerConfigs: List<ProviderConfig>,
-    val style: WidgetStyle = WidgetStyle.GEL,
+    val style: WidgetStyle = WidgetStyle.HARDWARE,
     val theme: ThemeMode = ThemeMode.SYSTEM,
     val background: WidgetBackground = WidgetBackground.SOLID,
     val corners: CornerStyle = CornerStyle.MEDIUM,
