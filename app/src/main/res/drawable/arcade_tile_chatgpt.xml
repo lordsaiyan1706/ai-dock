@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arcade button: pressed state drops the face onto its edge and flashes (see tools/generate_arcade_tiles.py). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:exitFadeDuration="160">
+    <item android:drawable="@drawable/arcade_face_chatgpt_pressed" android:state_pressed="true" />
+    <item android:drawable="@drawable/arcade_face_chatgpt" />
+</selector>

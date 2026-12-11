@@ -13,6 +13,7 @@ import com.aidock.data.LaunchMode
 import com.aidock.data.SettingsRepository
 import com.aidock.data.ThemeMode
 import com.aidock.data.WidgetBackground
+import com.aidock.data.WidgetStyle
 import com.aidock.launch.ProviderLauncher
 import com.aidock.provider.ProviderRegistry
 import com.aidock.widget.AiDockWidgetProvider
@@ -54,6 +55,7 @@ class MainViewModel(private val app: Application) : AndroidViewModel(app) {
             ?.requestPinAppWidget(ComponentName(app, AiDockWidgetProvider::class.java), null, null)
     }
 
+    fun setStyle(v: WidgetStyle) = write { setStyle(v) }
     fun setTheme(v: ThemeMode) = write { setTheme(v) }
     fun setBackground(v: WidgetBackground) = write { setBackground(v) }
     fun setCorners(v: CornerStyle) = write { setCorners(v) }

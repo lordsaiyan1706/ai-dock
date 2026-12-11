@@ -54,11 +54,11 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.isSystemInDarkTheme
 import com.aidock.data.DockSettings
 import com.aidock.data.IconStyle
 import com.aidock.data.LaunchMode
 import com.aidock.data.SettingsRepository
+import com.aidock.data.WidgetStyle
 import com.aidock.provider.BrandColoring
 import com.aidock.provider.Provider
 import com.aidock.ui.MainViewModel
@@ -112,6 +112,7 @@ fun HomeScreen(
                 onToggleExpanded = { expanded = if (expanded == provider.id) null else provider.id },
                 canMoveUp = index > 0,
                 canMoveDown = index < providers.lastIndex,
+                showIconStyle = settings.style == WidgetStyle.MINIMAL,
                 vm = vm,
                 modifier = Modifier.padding(bottom = 10.dp),
             )
@@ -131,8 +132,7 @@ fun HomeScreen(
 
 @Composable
 private fun PreviewSection(settings: DockSettings, placedWidgets: Int, showPin: Boolean, onPin: () -> Unit) {
-    var layout by rememberSaveable { mutableStateOf(WidgetLayout.STANDARD) }
-    val dark = isSystemInDarkTheme()
+    var layout by rememberSaveable { mutableStateOf(WidgetLayout.TALL) }
     Column(Modifier.padding(top = 24.dp)) {
         Box(
             Modifier
@@ -142,13 +142,13 @@ private fun PreviewSection(settings: DockSettings, placedWidgets: Int, showPin: 
                 .background(MaterialTheme.colorScheme.surfaceContainerHighest),
             contentAlignment = Alignment.Center,
         ) {
-            WidgetPreview(settings, layout, systemDark = dark)
+            WidgetPreview(settings, layout)
         }
         Row(
             Modifier.fillMaxWidth().padding(top = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
         ) {
-            listOf(WidgetLayout.COMPACT to "2×1", WidgetLayout.STANDARD to "2×2", WidgetLayout.LARGE to "4×2").forEach { (l, label) ->
+            listOf(WidgetLayout.COMPACT to "2×1", WidgetLayout.TALL to "2×2", WidgetLayout.LARGE to "4×2").forEach { (l, label) ->
                 FilterChip(
                     selected = layout == l,
                     onClick = { layout = l },
@@ -191,6 +191,7 @@ private fun ProviderCard(
     onToggleExpanded: () -> Unit,
     canMoveUp: Boolean,
     canMoveDown: Boolean,
+    showIconStyle: Boolean,
     vm: MainViewModel,
     modifier: Modifier = Modifier,
 ) {
@@ -251,7 +252,7 @@ private fun ProviderCard(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    ChoiceRow(
+                    if (showIconStyle) ChoiceRow(
                         label = "Icon",
                         options = IconStyle.entries,
                         selected = provider.iconStyle,

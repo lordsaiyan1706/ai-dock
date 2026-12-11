@@ -36,6 +36,7 @@ class SettingsRepository private constructor(private val context: Context) {
 
     suspend fun current(): DockSettings = settings.first()
 
+    suspend fun setStyle(value: WidgetStyle) = write { it[Keys.STYLE] = value.name }
     suspend fun setTheme(value: ThemeMode) = write { it[Keys.THEME] = value.name }
     suspend fun setBackground(value: WidgetBackground) = write { it[Keys.BACKGROUND] = value.name }
     suspend fun setCorners(value: CornerStyle) = write { it[Keys.CORNERS] = value.name }
@@ -77,6 +78,7 @@ class SettingsRepository private constructor(private val context: Context) {
         }
         return DockSettings(
             providerConfigs = configs,
+            style = enumOr(p[Keys.STYLE], WidgetStyle.ARCADE),
             theme = enumOr(p[Keys.THEME], ThemeMode.SYSTEM),
             background = enumOr(p[Keys.BACKGROUND], WidgetBackground.SOLID),
             corners = enumOr(p[Keys.CORNERS], CornerStyle.MEDIUM),
@@ -94,6 +96,7 @@ class SettingsRepository private constructor(private val context: Context) {
         raw?.let { runCatching { enumValueOf<T>(it) }.getOrNull() } ?: default
 
     private object Keys {
+        val STYLE = stringPreferencesKey("widget_style")
         val THEME = stringPreferencesKey("theme")
         val BACKGROUND = stringPreferencesKey("widget_background")
         val CORNERS = stringPreferencesKey("corner_style")

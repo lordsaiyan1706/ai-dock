@@ -6,4 +6,13 @@
     <dimen name="widget_icon_box_compact">34dp</dimen>
     <dimen name="widget_icon_box_standard">42dp</dimen>
     <dimen name="widget_icon_box_large">44dp</dimen>
+    <!-- Arcade style: must match EDGE in tools/generate_arcade_tiles.py. -->
+    <dimen name="arcade_edge">4dp</dimen>
+    <!-- Face is centred above the edge: outline (2dp) + edge (4dp) + separator (2dp). -->
+    <dimen name="arcade_content_bottom">8dp</dimen>
+    <dimen name="arcade_icon_box_compact">30dp</dimen>
+    <dimen name="arcade_icon_box_standard">36dp</dimen>
+    <!-- Short 2x2 tiles (widget_cell_arcade_short): smaller icon so the name clears the edge. -->
+    <dimen name="arcade_icon_box_short">28dp</dimen>
+    <dimen name="arcade_icon_box_large">40dp</dimen>
 </resources>

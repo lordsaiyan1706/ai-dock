@@ -2,13 +2,13 @@
 <!-- Static preview shown in the launcher's widget picker (Android 12+). Not interactive. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    tools:ignore="HardcodedText,NestedWeights"
     android:id="@android:id/background"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/widget_preview_bg"
     android:orientation="vertical"
-    android:padding="@dimen/widget_container_padding">
+    android:padding="@dimen/widget_container_padding"
+    tools:ignore="HardcodedText,NestedWeights,UseAppTint,UseCompoundDrawables">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -16,55 +16,88 @@
         android:layout_weight="1"
         android:baselineAligned="false"
         android:orientation="horizontal">
-            <LinearLayout
+            <FrameLayout
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_margin="@dimen/widget_cell_margin"
-                android:layout_weight="1"
-                android:background="@drawable/widget_preview_cell"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_weight="1">
 
                 <ImageView
-                    android:layout_width="34dp"
-                    android:layout_height="34dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
                     android:importantForAccessibility="no"
-                    android:src="@drawable/ic_provider_chatgpt"
-                    android:tint="@color/widget_preview_text" />
+                    android:scaleType="fitXY"
+                    android:src="@drawable/arcade_face_chatgpt" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:fontFamily="sans-serif-medium"
-                    android:text="ChatGPT"
-                    android:textColor="@color/widget_preview_text"
-                    android:textSize="13sp" />
-            </LinearLayout>
-            <LinearLayout
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingBottom="@dimen/arcade_content_bottom">
+
+                    <ImageView
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_provider_chatgpt"
+                        android:tint="#FFFFFFFF" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:fontFamily="sans-serif"
+                        android:shadowColor="#66000000"
+                        android:shadowDy="4"
+                        android:shadowRadius="0.01"
+                        android:text="ChatGPT"
+                        android:textColor="#FFFFFFFF"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </FrameLayout>
+            <FrameLayout
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_margin="@dimen/widget_cell_margin"
-                android:layout_weight="1"
-                android:background="@drawable/widget_preview_cell"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_weight="1">
 
                 <ImageView
-                    android:layout_width="34dp"
-                    android:layout_height="34dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
                     android:importantForAccessibility="no"
-                    android:src="@drawable/ic_provider_claude" />
+                    android:scaleType="fitXY"
+                    android:src="@drawable/arcade_face_claude" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:fontFamily="sans-serif-medium"
-                    android:text="Claude"
-                    android:textColor="@color/widget_preview_text"
-                    android:textSize="13sp" />
-            </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingBottom="@dimen/arcade_content_bottom">
+
+                    <ImageView
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_provider_claude"
+                        android:tint="#FFFFFFFF" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:fontFamily="sans-serif"
+                        android:shadowColor="#66000000"
+                        android:shadowDy="4"
+                        android:shadowRadius="0.01"
+                        android:text="Claude"
+                        android:textColor="#FFFFFFFF"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </FrameLayout>
     </LinearLayout>
 
     <LinearLayout
@@ -73,54 +106,87 @@
         android:layout_weight="1"
         android:baselineAligned="false"
         android:orientation="horizontal">
-            <LinearLayout
+            <FrameLayout
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_margin="@dimen/widget_cell_margin"
-                android:layout_weight="1"
-                android:background="@drawable/widget_preview_cell"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_weight="1">
 
                 <ImageView
-                    android:layout_width="34dp"
-                    android:layout_height="34dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
                     android:importantForAccessibility="no"
-                    android:src="@drawable/ic_provider_gemini" />
+                    android:scaleType="fitXY"
+                    android:src="@drawable/arcade_face_gemini" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:fontFamily="sans-serif-medium"
-                    android:text="Gemini"
-                    android:textColor="@color/widget_preview_text"
-                    android:textSize="13sp" />
-            </LinearLayout>
-            <LinearLayout
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingBottom="@dimen/arcade_content_bottom">
+
+                    <ImageView
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_provider_gemini"
+                        android:tint="#FFFFFFFF" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:fontFamily="sans-serif"
+                        android:shadowColor="#66000000"
+                        android:shadowDy="4"
+                        android:shadowRadius="0.01"
+                        android:text="Gemini"
+                        android:textColor="#FFFFFFFF"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </FrameLayout>
+            <FrameLayout
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_margin="@dimen/widget_cell_margin"
-                android:layout_weight="1"
-                android:background="@drawable/widget_preview_cell"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_weight="1">
 
                 <ImageView
-                    android:layout_width="34dp"
-                    android:layout_height="34dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
                     android:importantForAccessibility="no"
-                    android:src="@drawable/ic_provider_grok"
-                    android:tint="@color/widget_preview_text" />
+                    android:scaleType="fitXY"
+                    android:src="@drawable/arcade_face_grok" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:fontFamily="sans-serif-medium"
-                    android:text="Grok"
-                    android:textColor="@color/widget_preview_text"
-                    android:textSize="13sp" />
-            </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingBottom="@dimen/arcade_content_bottom">
+
+                    <ImageView
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_provider_grok"
+                        android:tint="#FFFFFFFF" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:fontFamily="sans-serif"
+                        android:shadowColor="#66000000"
+                        android:shadowDy="4"
+                        android:shadowRadius="0.01"
+                        android:text="Grok"
+                        android:textColor="#FFFFFFFF"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </FrameLayout>
     </LinearLayout>
 </LinearLayout>

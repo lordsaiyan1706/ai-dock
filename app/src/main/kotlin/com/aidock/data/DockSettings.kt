@@ -16,6 +16,15 @@ enum class LaunchMode {
 
 enum class IconStyle { BRAND, MONOCHROME }
 
+/** Overall look of the widget. */
+enum class WidgetStyle {
+    /** Colourful pixel-art arcade buttons (default). */
+    ARCADE,
+
+    /** Quiet tiles following the light/dark palette. */
+    MINIMAL,
+}
+
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
 enum class WidgetBackground(val backgroundAlpha: Int, val cellAlpha: Int) {
@@ -50,6 +59,7 @@ data class ProviderConfig(
 
 data class DockSettings(
     val providerConfigs: List<ProviderConfig>,
+    val style: WidgetStyle = WidgetStyle.ARCADE,
     val theme: ThemeMode = ThemeMode.SYSTEM,
     val background: WidgetBackground = WidgetBackground.SOLID,
     val corners: CornerStyle = CornerStyle.MEDIUM,

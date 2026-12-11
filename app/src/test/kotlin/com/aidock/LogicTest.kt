@@ -35,13 +35,15 @@ class LogicTest {
         assertEquals(WidgetLayout.COMPACT, WidgetLayout.forSize(180f, 90f))   // 2x1
         assertEquals(WidgetLayout.COMPACT, WidgetLayout.forSize(190f, 130f))  // One UI 2x1 (tall rows)
         assertEquals(WidgetLayout.COMPACT, WidgetLayout.forSize(380f, 100f))  // 4x1
-        assertEquals(WidgetLayout.STANDARD, WidgetLayout.forSize(190f, 260f)) // 2x2
+        assertEquals(WidgetLayout.STANDARD, WidgetLayout.forSize(190f, 170f)) // short 2x2
+        assertEquals(WidgetLayout.TALL, WidgetLayout.forSize(190f, 260f))     // 2x2
         assertEquals(WidgetLayout.LARGE, WidgetLayout.forSize(380f, 260f))    // 4x2
     }
 
     @Test fun rowSplit() {
         assertEquals(listOf(4), WidgetLayout.rowsFor(WidgetLayout.COMPACT, 4))
         assertEquals(listOf(2, 2), WidgetLayout.rowsFor(WidgetLayout.STANDARD, 4))
+        assertEquals(listOf(2, 2), WidgetLayout.rowsFor(WidgetLayout.TALL, 4))
         assertEquals(listOf(2, 1), WidgetLayout.rowsFor(WidgetLayout.STANDARD, 3))
         assertEquals(listOf(2), WidgetLayout.rowsFor(WidgetLayout.LARGE, 2))
         assertEquals(listOf(1), WidgetLayout.rowsFor(WidgetLayout.STANDARD, 1))

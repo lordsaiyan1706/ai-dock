@@ -18,6 +18,8 @@ object ProviderRegistry {
         packageName = "com.openai.chatgpt",
         fallbackUrl = "https://chatgpt.com/",
         icon = R.drawable.ic_provider_chatgpt,
+        arcadeTile = R.drawable.arcade_tile_chatgpt,
+        arcadeSparkle = R.drawable.arcade_sparkle_white,
         brandColoring = BrandColoring.FOREGROUND,
     )
 
@@ -28,6 +30,8 @@ object ProviderRegistry {
         packageName = "com.anthropic.claude",
         fallbackUrl = "https://claude.ai/",
         icon = R.drawable.ic_provider_claude,
+        arcadeTile = R.drawable.arcade_tile_claude,
+        arcadeSparkle = R.drawable.arcade_sparkle_white,
         brandColoring = BrandColoring.OWN_COLORS,
     )
 
@@ -38,6 +42,8 @@ object ProviderRegistry {
         packageName = "com.google.android.apps.bard",
         fallbackUrl = "https://gemini.google.com/",
         icon = R.drawable.ic_provider_gemini,
+        arcadeTile = R.drawable.arcade_tile_gemini,
+        arcadeSparkle = R.drawable.arcade_sparkle_gold,
         brandColoring = BrandColoring.OWN_COLORS,
     )
 
@@ -48,8 +54,13 @@ object ProviderRegistry {
         packageName = "ai.x.grok",
         fallbackUrl = "https://grok.com/",
         icon = R.drawable.ic_provider_grok,
+        arcadeTile = R.drawable.arcade_tile_grok,
+        arcadeSparkle = R.drawable.arcade_sparkle_white,
         brandColoring = BrandColoring.FOREGROUND,
     )
+
+    // Arcade colours (see tools/generate_arcade_tiles.py): ChatGPT mint/emerald, Claude coral/burnt
+    // orange, Gemini blue-purple-pink with gold sparkle, Grok icy cyan/navy.
 
     /** Default order: top-left, top-right, bottom-left, bottom-right. */
     val all: List<ProviderSpec> = listOf(CHATGPT, CLAUDE, GEMINI, GROK)

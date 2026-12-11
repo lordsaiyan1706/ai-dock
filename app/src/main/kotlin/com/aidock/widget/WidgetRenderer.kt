@@ -3,10 +3,12 @@ package com.aidock.widget
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
 import android.os.Build
 import android.view.Gravity
 import android.view.View
 import android.widget.RemoteViews
+import androidx.annotation.DimenRes
 import androidx.annotation.DrawableRes
 import androidx.annotation.IdRes
 import androidx.annotation.LayoutRes
@@ -15,6 +17,7 @@ import com.aidock.data.CornerStyle
 import com.aidock.data.DockSettings
 import com.aidock.data.ThemeMode
 import com.aidock.data.WidgetBackground
+import com.aidock.data.WidgetStyle
 import com.aidock.design.DockPalette
 import com.aidock.launch.LaunchActivity
 import com.aidock.provider.Provider
@@ -83,8 +86,23 @@ object WidgetRenderer {
         provider: Provider,
         colors: Colors,
     ): RemoteViews {
-        val res = context.resources
-        val cell = RemoteViews(context.packageName, cellLayout(layout))
+        val cell = when (settings.style) {
+            WidgetStyle.ARCADE -> arcadeCell(context, settings, layout, provider)
+            WidgetStyle.MINIMAL -> minimalCell(context, settings, layout, provider, colors)
+        }
+        cell.setContentDescription(R.id.cell_touch, context.getString(R.string.widget_open, provider.name))
+        cell.setOnClickPendingIntent(R.id.cell_touch, launchIntent(context, provider))
+        return cell
+    }
+
+    private fun minimalCell(
+        context: Context,
+        settings: DockSettings,
+        layout: WidgetLayout,
+        provider: Provider,
+        colors: Colors,
+    ): RemoteViews {
+        val cell = RemoteViews(context.packageName, minimalLayout(layout))
 
         // Tile surface.
         cell.setImageViewResource(R.id.cell_bg, shapeFor(settings.corners.innerDp))
@@ -96,14 +114,11 @@ object WidgetRenderer {
         // Icon: the box size is fixed per layout; the icon-size setting is expressed as padding.
         cell.setImageViewResource(R.id.cell_icon, provider.icon)
         if (provider.tintIcon) colors.apply(cell, R.id.cell_icon, "setColorFilter") { it.text }
-        val box = res.getDimension(iconBox(layout))
-        val pad = (box * settings.iconSize.paddingFraction).roundToInt()
-        cell.setViewPadding(R.id.cell_icon, pad, pad, pad, pad)
+        padIcon(context, cell, settings, minimalIconBox(layout), R.id.cell_icon)
 
         // Labels.
-        val showLabels = settings.showLabels && layout != WidgetLayout.COMPACT
         if (layout != WidgetLayout.COMPACT) {
-            if (showLabels) {
+            if (settings.showLabels) {
                 cell.setTextViewText(R.id.cell_label, provider.name)
                 colors.apply(cell, R.id.cell_label, "setTextColor") { it.text }
                 if (layout == WidgetLayout.LARGE) {
@@ -115,10 +130,52 @@ object WidgetRenderer {
                 if (layout == WidgetLayout.LARGE) cell.setInt(R.id.cell_touch, "setGravity", Gravity.CENTER)
             }
         }
-
-        cell.setContentDescription(R.id.cell_touch, context.getString(R.string.widget_open, provider.name))
-        cell.setOnClickPendingIntent(R.id.cell_touch, launchIntent(context, provider))
         return cell
+    }
+
+    /**
+     * Arcade button. Its look is fixed per provider (brand-coloured nine-patch, white glyph with a
+     * hard pixel shadow), so it reads the same on any wallpaper and in either theme. The press
+     * effect (face drops onto its edge, content sinks, sparkle bursts) is declared in XML and
+     * driven by the framework's pressed state, so no app code or animation runs at rest.
+     */
+    private fun arcadeCell(
+        context: Context,
+        settings: DockSettings,
+        layout: WidgetLayout,
+        provider: Provider,
+    ): RemoteViews {
+        val cell = RemoteViews(context.packageName, arcadeLayout(layout))
+        cell.setImageViewResource(R.id.cell_bg, provider.spec.arcadeTile)
+
+        cell.setImageViewResource(R.id.cell_icon, provider.icon)
+        cell.setInt(R.id.cell_icon, "setColorFilter", Color.WHITE)
+        cell.setImageViewResource(R.id.cell_icon_shadow, provider.icon)
+        cell.setInt(R.id.cell_icon_shadow, "setColorFilter", Color.BLACK)
+        cell.setInt(R.id.cell_icon_shadow, "setImageAlpha", ARCADE_SHADOW_ALPHA)
+        padIcon(context, cell, settings, arcadeIconBox(layout), R.id.cell_icon, R.id.cell_icon_shadow)
+
+        if (layout != WidgetLayout.COMPACT) {
+            cell.setImageViewResource(R.id.cell_sparkle, provider.spec.arcadeSparkle)
+            if (settings.showLabels) {
+                cell.setTextViewText(R.id.cell_label, provider.name)
+                // The company line only where the tile has room for it.
+                if (layout == WidgetLayout.STANDARD) {
+                    cell.setViewVisibility(R.id.cell_publisher, View.GONE)
+                } else {
+                    cell.setTextViewText(R.id.cell_publisher, provider.spec.publisher)
+                }
+            } else {
+                cell.setViewVisibility(R.id.cell_text, View.GONE)
+                if (layout == WidgetLayout.LARGE) cell.setInt(R.id.cell_content, "setGravity", Gravity.CENTER)
+            }
+        }
+        return cell
+    }
+
+    private fun padIcon(context: Context, cell: RemoteViews, settings: DockSettings, @DimenRes box: Int, vararg ids: Int) {
+        val pad = (context.resources.getDimension(box) * settings.iconSize.paddingFraction).roundToInt()
+        for (id in ids) cell.setViewPadding(id, pad, pad, pad, pad)
     }
 
     private fun launchIntent(context: Context, provider: Provider): PendingIntent =
@@ -138,17 +195,36 @@ object WidgetRenderer {
         )
 
     @LayoutRes
-    private fun cellLayout(layout: WidgetLayout) = when (layout) {
+    private fun minimalLayout(layout: WidgetLayout) = when (layout) {
         WidgetLayout.COMPACT -> R.layout.widget_cell_compact
-        WidgetLayout.STANDARD -> R.layout.widget_cell_standard
+        WidgetLayout.STANDARD, WidgetLayout.TALL -> R.layout.widget_cell_standard
         WidgetLayout.LARGE -> R.layout.widget_cell_large
     }
 
-    private fun iconBox(layout: WidgetLayout) = when (layout) {
+    @LayoutRes
+    private fun arcadeLayout(layout: WidgetLayout) = when (layout) {
+        WidgetLayout.COMPACT -> R.layout.widget_cell_arcade_compact
+        WidgetLayout.STANDARD -> R.layout.widget_cell_arcade_short
+        WidgetLayout.TALL -> R.layout.widget_cell_arcade_standard
+        WidgetLayout.LARGE -> R.layout.widget_cell_arcade_large
+    }
+
+    @DimenRes
+    private fun minimalIconBox(layout: WidgetLayout) = when (layout) {
         WidgetLayout.COMPACT -> R.dimen.widget_icon_box_compact
-        WidgetLayout.STANDARD -> R.dimen.widget_icon_box_standard
+        WidgetLayout.STANDARD, WidgetLayout.TALL -> R.dimen.widget_icon_box_standard
         WidgetLayout.LARGE -> R.dimen.widget_icon_box_large
     }
+
+    @DimenRes
+    private fun arcadeIconBox(layout: WidgetLayout) = when (layout) {
+        WidgetLayout.COMPACT -> R.dimen.arcade_icon_box_compact
+        WidgetLayout.STANDARD -> R.dimen.arcade_icon_box_short
+        WidgetLayout.TALL -> R.dimen.arcade_icon_box_standard
+        WidgetLayout.LARGE -> R.dimen.arcade_icon_box_large
+    }
+
+    private const val ARCADE_SHADOW_ALPHA = 80
 
     @DrawableRes
     private fun shapeFor(radiusDp: Int) = when (radiusDp) {

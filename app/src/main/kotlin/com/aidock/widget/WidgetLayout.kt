@@ -13,8 +13,11 @@ enum class WidgetLayout(val minWidthDp: Float, val minHeightDp: Float) {
     /** 2×1 / 4×1: one row of icons. */
     COMPACT(0f, 0f),
 
-    /** 2×2: grid of tiles, icon over name. */
+    /** Short 2×2: grid of tiles, icon over name. */
     STANDARD(100f, 150f),
+
+    /** Roomy 2×2: as STANDARD, with room for the company line in the arcade style. */
+    TALL(100f, 200f),
 
     /** 4×2 and wider: grid of tiles, icon beside name and publisher. */
     LARGE(280f, 150f);

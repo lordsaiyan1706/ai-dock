@@ -37,6 +37,7 @@ import com.aidock.data.DockSettings
 import com.aidock.data.IconSize
 import com.aidock.data.ThemeMode
 import com.aidock.data.WidgetBackground
+import com.aidock.data.WidgetStyle
 import com.aidock.ui.MainViewModel
 import com.aidock.ui.components.ChoiceRow
 import com.aidock.ui.components.ProviderIcon
@@ -74,8 +75,12 @@ fun SettingsScreen(settings: DockSettings, vm: MainViewModel, onBack: () -> Unit
         item {
             SectionHeader("Widget")
             Group {
+                ChoiceRow("Style", WidgetStyle.entries, settings.style, { it.label() }, vm::setStyle)
                 ChoiceRow("Background", WidgetBackground.entries, settings.background, { it.label() }, vm::setBackground)
-                ChoiceRow("Corners", CornerStyle.entries, settings.corners, { it.label() }, vm::setCorners)
+                // Arcade buttons have fixed pixel corners.
+                if (settings.style == WidgetStyle.MINIMAL) {
+                    ChoiceRow("Corners", CornerStyle.entries, settings.corners, { it.label() }, vm::setCorners)
+                }
                 ChoiceRow("Icon size", IconSize.entries, settings.iconSize, { it.label() }, vm::setIconSize)
                 SettingRow(title = "Show labels", subtitle = "Names under or beside each icon") {
                     Switch(checked = settings.showLabels, onCheckedChange = vm::setShowLabels)
@@ -156,6 +161,11 @@ private fun Group(spacing: androidx.compose.ui.unit.Dp = 20.dp, content: @Compos
             verticalArrangement = Arrangement.spacedBy(spacing),
         ) { content() }
     }
+}
+
+private fun WidgetStyle.label() = when (this) {
+    WidgetStyle.ARCADE -> "Arcade"
+    WidgetStyle.MINIMAL -> "Minimal"
 }
 
 private fun ThemeMode.label() = when (this) {

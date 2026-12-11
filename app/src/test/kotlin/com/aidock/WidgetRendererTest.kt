@@ -4,16 +4,20 @@ import android.content.Context
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.test.core.app.ApplicationProvider
 import com.aidock.data.DockSettings
 import com.aidock.data.ProviderConfig
 import com.aidock.data.ThemeMode
 import com.aidock.data.WidgetBackground
+import com.aidock.data.WidgetStyle
 import com.aidock.design.DockPalette
 import com.aidock.widget.WidgetLayout
 import com.aidock.widget.WidgetRenderer
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -35,8 +39,23 @@ class WidgetRendererTest {
 
     private fun View.cells() = all().filter { it.id == R.id.cell_touch }
 
-    private fun View.labels() = all().filter { it.id == R.id.cell_label && it.visibility == View.VISIBLE }
+    /** Visible within the inflated tree (View.isShown needs a window, so walk the parents). */
+    private fun View.visibleInTree(): Boolean {
+        var v: View? = this
+        while (v != null) {
+            if (v.visibility != View.VISIBLE) return false
+            v = v.parent as? View
+        }
+        return true
+    }
+
+    private fun View.labels() = all().filter { it.id == R.id.cell_label && it.visibleInTree() }
         .map { (it as TextView).text.toString() }
+
+    private fun View.publishers() = all().filter { it.id == R.id.cell_publisher && it.visibleInTree() }
+        .map { (it as TextView).text.toString() }
+
+    private val minimal = DockSettings.DEFAULT.copy(style = WidgetStyle.MINIMAL)
 
     @Test fun standardIsTwoByTwoInSpecOrder() {
         val root = inflate(DockSettings.DEFAULT, WidgetLayout.STANDARD)
@@ -56,9 +75,39 @@ class WidgetRendererTest {
     }
 
     @Test fun largeShowsPublisher() {
-        val root = inflate(DockSettings.DEFAULT, WidgetLayout.LARGE)
-        val publishers = root.all().filter { it.id == R.id.cell_publisher }.map { (it as TextView).text.toString() }
-        assertEquals(listOf("OpenAI", "Anthropic", "Google", "xAI"), publishers)
+        for (s in listOf(DockSettings.DEFAULT, minimal)) {
+            assertEquals(listOf("OpenAI", "Anthropic", "Google", "xAI"), inflate(s, WidgetLayout.LARGE).publishers())
+        }
+    }
+
+    @Test fun arcadeShowsPublisherOnlyWhereThereIsRoom() {
+        assertEquals(listOf("OpenAI", "Anthropic", "Google", "xAI"), inflate(DockSettings.DEFAULT, WidgetLayout.TALL).publishers())
+        assertTrue(inflate(DockSettings.DEFAULT, WidgetLayout.STANDARD).publishers().isEmpty())
+        assertEquals(listOf("ChatGPT", "Claude", "Gemini", "Grok"), inflate(DockSettings.DEFAULT, WidgetLayout.STANDARD).labels())
+    }
+
+    @Test fun arcadeTilesCarryProviderSkinAndPressBehaviour() {
+        val root = inflate(DockSettings.DEFAULT, WidgetLayout.TALL)
+        val tiles = root.all().filter { it.id == R.id.cell_bg }.map { it as ImageView }
+        assertEquals(4, tiles.size)
+        // Each tile is a pressed/normal selector; pressing a cell switches its face.
+        val cell = root.cells().first()
+        val face = tiles.first()
+        val normal = face.drawable.current
+        cell.isPressed = true
+        assertTrue(face.isPressed)
+        assertNotSame(normal, face.drawable.current)
+        // Content and sparkle follow the press; content sinks via its state-list animator.
+        val content = cell.findViewById<View>(R.id.cell_content)
+        assertTrue(content.isPressed)
+        assertNotNull(content.stateListAnimator)
+        assertTrue(cell.findViewById<View>(R.id.cell_sparkle).isPressed)
+    }
+
+    @Test fun minimalStyleStillRenders() {
+        val root = inflate(minimal, WidgetLayout.STANDARD)
+        assertEquals(listOf("ChatGPT", "Claude", "Gemini", "Grok"), root.labels())
+        assertTrue(root.all().none { it.id == R.id.cell_sparkle })
     }
 
     @Test fun disabledProvidersAreOmittedAndRenamesApply() {
@@ -75,9 +124,12 @@ class WidgetRendererTest {
     }
 
     @Test fun labelsCanBeHidden() {
-        val root = inflate(DockSettings.DEFAULT.copy(showLabels = false), WidgetLayout.STANDARD)
-        assertTrue(root.labels().isEmpty())
-        assertEquals(4, root.cells().size)
+        for (s in listOf(DockSettings.DEFAULT, minimal)) for (l in WidgetLayout.entries) {
+            val root = inflate(s.copy(showLabels = false), l)
+            assertTrue("${s.style} $l", root.labels().isEmpty())
+            assertTrue("${s.style} $l", root.publishers().isEmpty())
+            assertEquals(4, root.cells().size)
+        }
     }
 
     @Test fun emptyStateWhenNothingEnabled() {
@@ -90,10 +142,10 @@ class WidgetRendererTest {
     }
 
     @Test fun forcedDarkThemeColoursLabels() {
-        val root = inflate(DockSettings.DEFAULT.copy(theme = ThemeMode.DARK), WidgetLayout.STANDARD)
+        val root = inflate(minimal.copy(theme = ThemeMode.DARK), WidgetLayout.STANDARD)
         val label = root.all().first { it.id == R.id.cell_label } as TextView
         assertEquals(DockPalette.Dark.text, label.currentTextColor)
-        val lightRoot = inflate(DockSettings.DEFAULT.copy(theme = ThemeMode.LIGHT), WidgetLayout.STANDARD)
+        val lightRoot = inflate(minimal.copy(theme = ThemeMode.LIGHT), WidgetLayout.STANDARD)
         assertEquals(DockPalette.Light.text, (lightRoot.all().first { it.id == R.id.cell_label } as TextView).currentTextColor)
     }
 
@@ -108,6 +160,12 @@ class WidgetRendererTest {
      * appended to the previous ones.
      */
     @Test fun reapplyReplacesTilesInsteadOfAppending() {
+        // Same root layout across styles too, so switching style must also replace tiles.
+        val switched = inflate(minimal, WidgetLayout.STANDARD)
+        WidgetRenderer.build(context, DockSettings.DEFAULT, WidgetLayout.STANDARD).reapply(context, switched)
+        assertEquals(4, switched.cells().size)
+        assertEquals(4, switched.all().count { it.id == R.id.cell_sparkle })
+
         val root = inflate(DockSettings.DEFAULT, WidgetLayout.STANDARD)
         WidgetRenderer.build(context, DockSettings.DEFAULT, WidgetLayout.LARGE).reapply(context, root)
         assertEquals(4, root.cells().size)
