@@ -17,6 +17,50 @@
         android:scaleType="fitXY"
         android:src="@drawable/widget_shape_r20" />
 
+    <!-- Corner screws (Hardware style). -->
+    <FrameLayout
+        android:id="@+id/device_screws"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+        <ImageView
+            android:layout_width="@dimen/dev_screw_size"
+            android:layout_height="@dimen/dev_screw_size"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="@dimen/dev_screw_inset"
+            android:layout_marginTop="@dimen/dev_screw_inset"
+            android:importantForAccessibility="no"
+            android:rotation="0"
+            android:src="@drawable/dev_screw" />
+        <ImageView
+            android:layout_width="@dimen/dev_screw_size"
+            android:layout_height="@dimen/dev_screw_size"
+            android:layout_gravity="top|end"
+            android:layout_marginEnd="@dimen/dev_screw_inset"
+            android:layout_marginTop="@dimen/dev_screw_inset"
+            android:importantForAccessibility="no"
+            android:rotation="68"
+            android:src="@drawable/dev_screw" />
+        <ImageView
+            android:layout_width="@dimen/dev_screw_size"
+            android:layout_height="@dimen/dev_screw_size"
+            android:layout_gravity="bottom|start"
+            android:layout_marginStart="@dimen/dev_screw_inset"
+            android:layout_marginBottom="@dimen/dev_screw_inset_bottom"
+            android:importantForAccessibility="no"
+            android:rotation="34"
+            android:src="@drawable/dev_screw" />
+        <ImageView
+            android:layout_width="@dimen/dev_screw_size"
+            android:layout_height="@dimen/dev_screw_size"
+            android:layout_gravity="bottom|end"
+            android:layout_marginEnd="@dimen/dev_screw_inset"
+            android:layout_marginBottom="@dimen/dev_screw_inset_bottom"
+            android:importantForAccessibility="no"
+            android:rotation="112"
+            android:src="@drawable/dev_screw" />
+    </FrameLayout>
+
     <LinearLayout
         android:id="@+id/widget_frame"
         android:layout_width="match_parent"
@@ -49,16 +93,16 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="sans-serif"
+                        android:fontFamily="sans-serif-condensed-medium"
                         android:includeFontPadding="false"
-                        android:letterSpacing="-0.02"
+                        android:letterSpacing="0"
                         android:text="@string/device_model"
                         android:textColor="@color/dev_ink"
                         android:textSize="22sp" />
 
                     <ImageView
-                        android:layout_width="16dp"
-                        android:layout_height="11dp"
+                        android:layout_width="15dp"
+                        android:layout_height="10dp"
                         android:layout_marginStart="6dp"
                         android:importantForAccessibility="no"
                         android:src="@drawable/dev_ff" />
@@ -67,15 +111,24 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:fontFamily="monospace"
+                    android:layout_marginTop="3dp"
+                    android:fontFamily="sans-serif-condensed-medium"
                     android:includeFontPadding="false"
-                    android:letterSpacing="0.06"
+                    android:letterSpacing="0.22"
                     android:text="@string/device_subtitle"
+                    android:textAllCaps="true"
                     android:textColor="@color/dev_ink_soft"
-                    android:textSize="9sp"
+                    android:textSize="7.5sp"
                     tools:ignore="SmallSp" />
             </LinearLayout>
+
+            <ImageView
+                android:id="@+id/device_separator"
+                android:layout_width="2dp"
+                android:layout_height="30dp"
+                android:layout_marginStart="12dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/dev_separator" />
 
             <!-- LCD (4x2 only). -->
             <FrameLayout
@@ -194,10 +247,11 @@
                 android:autoSizeMaxTextSize="10sp"
                 android:autoSizeMinTextSize="6sp"
                 android:autoSizeTextType="uniform"
-                android:fontFamily="monospace"
+                android:fontFamily="sans-serif-condensed-medium"
                 android:gravity="end|center_vertical"
                 android:includeFontPadding="false"
-                android:letterSpacing="0.04"
+                android:letterSpacing="0.18"
+                android:textAllCaps="true"
                 android:maxLines="1"
                 android:text="@string/device_modes"
                 android:textColor="@color/dev_ink_soft"

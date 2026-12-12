@@ -44,9 +44,9 @@
             android:duplicateParentState="true"
             android:gravity="center"
             android:orientation="vertical"
-            android:paddingStart="4dp"
+            android:paddingStart="5dp"
             android:paddingTop="@dimen/dev_cap_pad_top"
-            android:paddingEnd="4dp"
+            android:paddingEnd="5dp"
             android:paddingBottom="@dimen/dev_cap_pad_bottom"
             android:stateListAnimator="@animator/dev_press">
 
@@ -69,13 +69,12 @@
                 android:autoSizeMinTextSize="8sp"
                 android:autoSizeTextType="uniform"
                 android:ellipsize="end"
-                android:fontFamily="monospace"
+                android:fontFamily="sans-serif-condensed-medium"
                 android:gravity="center"
                 android:includeFontPadding="false"
-                android:letterSpacing="0.04"
+                android:letterSpacing="0.08"
                 android:maxLines="1"
                 android:textAllCaps="true"
-                android:textStyle="bold"
                 android:textColor="@color/dev_ink"
                 android:textSize="12sp"
                 tools:ignore="SmallSp" />

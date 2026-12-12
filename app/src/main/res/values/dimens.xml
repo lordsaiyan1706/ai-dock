@@ -9,6 +9,11 @@
     <!-- Hardware (AI-4 device) style. Must match tools/generate_device_art.py. -->
     <dimen name="dev_plate_inset_h">14dp</dimen>
     <dimen name="dev_plate_inset_v">11dp</dimen>
+    <!-- The chassis drawable keeps its bottom 6dp for the cast shadow. -->
+    <dimen name="dev_plate_inset_bottom">17dp</dimen>
+    <dimen name="dev_screw_size">8dp</dimen>
+    <dimen name="dev_screw_inset">9dp</dimen>
+    <dimen name="dev_screw_inset_bottom">15dp</dimen>
     <!-- Without header and footer the panel spans the plate, so it is inset past the corner screws. -->
     <dimen name="dev_plate_inset_h_bare">21dp</dimen>
     <dimen name="dev_header_height">42dp</dimen>
@@ -18,9 +23,9 @@
     <dimen name="dev_panel_padding_h">7dp</dimen>
     <dimen name="dev_panel_padding_v">5dp</dimen>
     <dimen name="dev_cell_margin">3dp</dimen>
-    <!-- Key cap face: 1dp below the top, 7.5dp above the bottom (side + shadow). -->
+    <!-- Key cap face (G-01 key): 2dp below the top, 4.5dp above the bottom (skirt). -->
     <dimen name="dev_cap_pad_top">2dp</dimen>
-    <dimen name="dev_cap_pad_bottom">8dp</dimen>
+    <dimen name="dev_cap_pad_bottom">5dp</dimen>
     <dimen name="dev_press_depth">2dp</dimen>
     <dimen name="dev_led_size">12dp</dimen>
     <dimen name="dev_icon_box_compact">22dp</dimen>

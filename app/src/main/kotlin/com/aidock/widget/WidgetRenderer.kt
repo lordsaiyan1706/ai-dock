@@ -59,7 +59,7 @@ object WidgetRenderer {
         val chrome = hardware && (layout == WidgetLayout.TALL || layout == WidgetLayout.LARGE)
         if (hardware) {
             val side = px(if (chrome) R.dimen.dev_plate_inset_h else R.dimen.dev_plate_inset_h_bare)
-            root.setViewPadding(R.id.widget_frame, side, px(R.dimen.dev_plate_inset_v), side, px(R.dimen.dev_plate_inset_v))
+            root.setViewPadding(R.id.widget_frame, side, px(R.dimen.dev_plate_inset_v), side, px(R.dimen.dev_plate_inset_bottom))
             root.setViewPadding(R.id.widget_container, px(R.dimen.dev_panel_padding_h), px(R.dimen.dev_panel_padding_v), px(R.dimen.dev_panel_padding_h), px(R.dimen.dev_panel_padding_v))
         } else {
             val inset = px(R.dimen.widget_container_padding)
@@ -68,10 +68,12 @@ object WidgetRenderer {
         }
         val lcd = hardware && layout == WidgetLayout.LARGE
         root.setViewVisibility(R.id.device_panel, if (hardware) View.VISIBLE else View.GONE)
+        root.setViewVisibility(R.id.device_screws, if (hardware && settings.background != WidgetBackground.NONE) View.VISIBLE else View.GONE)
         root.setViewVisibility(R.id.device_header, if (chrome) View.VISIBLE else View.GONE)
         root.setViewVisibility(R.id.device_footer, if (chrome) View.VISIBLE else View.GONE)
         root.setViewVisibility(R.id.device_lcd, if (lcd) View.VISIBLE else View.GONE)
         root.setViewVisibility(R.id.device_header_space, if (lcd) View.GONE else View.VISIBLE)
+        root.setViewVisibility(R.id.device_separator, if (lcd) View.VISIBLE else View.GONE)
         root.setViewVisibility(R.id.device_fader, if (lcd) View.VISIBLE else View.GONE)
         if (settings.background == WidgetBackground.NONE) {
             root.setViewVisibility(R.id.widget_bg, View.GONE)

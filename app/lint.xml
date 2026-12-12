@@ -10,4 +10,6 @@
     <issue id="VectorPath" severity="ignore" />
     <!-- Holds the application context only. -->
     <issue id="StaticFieldLeak" severity="ignore" />
+    <!-- The brushed-grain overlay ships at xxhdpi only and is scaled, as in G-01. -->
+    <issue id="IconMissingDensityFolder" severity="ignore" />
 </lint>

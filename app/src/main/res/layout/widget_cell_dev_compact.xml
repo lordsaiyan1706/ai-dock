@@ -44,9 +44,9 @@
             android:duplicateParentState="true"
             android:gravity="center"
             android:orientation="vertical"
-            android:paddingStart="4dp"
+            android:paddingStart="5dp"
             android:paddingTop="@dimen/dev_cap_pad_top"
-            android:paddingEnd="4dp"
+            android:paddingEnd="5dp"
             android:paddingBottom="@dimen/dev_cap_pad_bottom"
             android:stateListAnimator="@animator/dev_press">
 

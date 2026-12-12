@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material shared with the G-01 search widget. -->
+<!-- Engraved hairline: shadowed groove plus lit lower edge. Use at 2dp wide. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:right="1dp"><shape><solid android:color="@color/dev_engrave_dark" /></shape></item>
+    <item android:left="1dp"><shape><solid android:color="@color/dev_engrave_light" /></shape></item>
+</layer-list>

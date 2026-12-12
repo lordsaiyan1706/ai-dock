@@ -1,17 +1,71 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Static preview shown in the launcher's widget picker (Android 12+): the 4x2 AI-4 device. -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Static preview shown in the launcher's widget picker (Android 12+): the 4x2 AI-4 device.
+     Header and footer are copied from widget_root.xml. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@android:id/background"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/dev_plate"
-    android:orientation="vertical"
-    android:paddingStart="@dimen/dev_plate_inset_h"
-    android:paddingTop="@dimen/dev_plate_inset_v"
-    android:paddingEnd="@dimen/dev_plate_inset_h"
-    android:paddingBottom="@dimen/dev_plate_inset_v"
-    tools:ignore="HardcodedText,NestedWeights,UseAppTint,UseCompoundDrawables,Overdraw,UselessLeaf">
+    tools:ignore="HardcodedText,NestedWeights,UseAppTint,UseCompoundDrawables,UselessLeaf,UselessParent">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:src="@drawable/dev_plate" />
+    <!-- Corner screws (Hardware style). -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="visible">
+        <ImageView
+            android:layout_width="@dimen/dev_screw_size"
+            android:layout_height="@dimen/dev_screw_size"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="@dimen/dev_screw_inset"
+            android:layout_marginTop="@dimen/dev_screw_inset"
+            android:importantForAccessibility="no"
+            android:rotation="0"
+            android:src="@drawable/dev_screw" />
+        <ImageView
+            android:layout_width="@dimen/dev_screw_size"
+            android:layout_height="@dimen/dev_screw_size"
+            android:layout_gravity="top|end"
+            android:layout_marginEnd="@dimen/dev_screw_inset"
+            android:layout_marginTop="@dimen/dev_screw_inset"
+            android:importantForAccessibility="no"
+            android:rotation="68"
+            android:src="@drawable/dev_screw" />
+        <ImageView
+            android:layout_width="@dimen/dev_screw_size"
+            android:layout_height="@dimen/dev_screw_size"
+            android:layout_gravity="bottom|start"
+            android:layout_marginStart="@dimen/dev_screw_inset"
+            android:layout_marginBottom="@dimen/dev_screw_inset_bottom"
+            android:importantForAccessibility="no"
+            android:rotation="34"
+            android:src="@drawable/dev_screw" />
+        <ImageView
+            android:layout_width="@dimen/dev_screw_size"
+            android:layout_height="@dimen/dev_screw_size"
+            android:layout_gravity="bottom|end"
+            android:layout_marginEnd="@dimen/dev_screw_inset"
+            android:layout_marginBottom="@dimen/dev_screw_inset_bottom"
+            android:importantForAccessibility="no"
+            android:rotation="112"
+            android:src="@drawable/dev_screw" />
+    </FrameLayout>
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/dev_plate_inset_h"
+        android:paddingTop="@dimen/dev_plate_inset_v"
+        android:paddingEnd="@dimen/dev_plate_inset_h"
+        android:paddingBottom="@dimen/dev_plate_inset_bottom">
 
         <!-- Device header: AI-4 logo, LCD, speaker grille. -->
         <LinearLayout
@@ -38,16 +92,16 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="sans-serif"
+                        android:fontFamily="sans-serif-condensed-medium"
                         android:includeFontPadding="false"
-                        android:letterSpacing="-0.02"
+                        android:letterSpacing="0"
                         android:text="@string/device_model"
                         android:textColor="@color/dev_ink"
-                        android:textSize="19sp" />
+                        android:textSize="22sp" />
 
                     <ImageView
-                        android:layout_width="13dp"
-                        android:layout_height="9dp"
+                        android:layout_width="15dp"
+                        android:layout_height="10dp"
                         android:layout_marginStart="6dp"
                         android:importantForAccessibility="no"
                         android:src="@drawable/dev_ff" />
@@ -56,15 +110,23 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:fontFamily="monospace"
+                    android:layout_marginTop="3dp"
+                    android:fontFamily="sans-serif-condensed-medium"
                     android:includeFontPadding="false"
-                    android:letterSpacing="0.06"
+                    android:letterSpacing="0.22"
                     android:text="@string/device_subtitle"
+                    android:textAllCaps="true"
                     android:textColor="@color/dev_ink_soft"
-                    android:textSize="8sp"
+                    android:textSize="7.5sp"
                     tools:ignore="SmallSp" />
             </LinearLayout>
+
+            <ImageView
+                android:layout_width="2dp"
+                android:layout_height="30dp"
+                android:layout_marginStart="12dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/dev_separator" />
 
             <!-- LCD (4x2 only). -->
             <FrameLayout
@@ -77,25 +139,38 @@
                 android:layout_weight="1"
                 android:background="@drawable/dev_lcd_bg">
 
-                <ImageView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="start|center_vertical"
-                    android:layout_marginStart="9dp"
-                    android:adjustViewBounds="true"
-                    android:importantForAccessibility="no"
-                    android:maxWidth="88dp"
-                    android:src="@drawable/dev_lcd_text" />
+                <!-- Legend shrinks to fit (up to its full size) so it never runs into the bars. -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="9dp"
+                    android:paddingEnd="8dp">
 
-                <ImageView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="end|center_vertical"
-                    android:layout_marginEnd="8dp"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/dev_lcd_eq" />
+                    <FrameLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:layout_weight="1">
+
+                        <ImageView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:adjustViewBounds="true"
+                            android:importantForAccessibility="no"
+                            android:maxWidth="124dp"
+                            android:scaleType="fitStart"
+                            android:src="@drawable/dev_lcd_text" />
+                    </FrameLayout>
+
+                    <ImageView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/dev_lcd_eq" />
+                </LinearLayout>
             </FrameLayout>
-
 
             <ImageView
                 android:layout_width="wrap_content"
@@ -140,7 +215,7 @@
                             android:layout_height="match_parent"
                             android:importantForAccessibility="no"
                             android:scaleType="fitXY"
-                            android:src="@drawable/dev_cap_light_face" />
+                            android:src="@drawable/dev_cap_light_up" />
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -151,21 +226,22 @@
                             android:paddingBottom="@dimen/dev_cap_pad_bottom">
 
                             <ImageView
-                                android:layout_width="26dp"
-                                android:layout_height="26dp"
+                                android:layout_width="30dp"
+                                android:layout_height="30dp"
                                 android:importantForAccessibility="no"
                                 android:src="@drawable/ic_provider_chatgpt"
-                                android:tint="#FF1F1F1F" />
+                                android:tint="@color/dev_ink" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="6dp"
-                                android:fontFamily="monospace"
+                                android:fontFamily="sans-serif-condensed-medium"
+                                android:letterSpacing="0.08"
                                 android:text="ChatGPT"
                                 android:textAllCaps="true"
                                 android:textColor="@color/dev_ink"
-                                android:textSize="11sp" />
+                                android:textSize="12sp" />
                         </LinearLayout>
                     </FrameLayout>
                 </LinearLayout>
@@ -194,7 +270,7 @@
                             android:layout_height="match_parent"
                             android:importantForAccessibility="no"
                             android:scaleType="fitXY"
-                            android:src="@drawable/dev_cap_light_face" />
+                            android:src="@drawable/dev_cap_light_up" />
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -205,8 +281,8 @@
                             android:paddingBottom="@dimen/dev_cap_pad_bottom">
 
                             <ImageView
-                                android:layout_width="26dp"
-                                android:layout_height="26dp"
+                                android:layout_width="30dp"
+                                android:layout_height="30dp"
                                 android:importantForAccessibility="no"
                                 android:src="@drawable/ic_provider_claude"
                                 android:tint="#FFEB5E28" />
@@ -215,11 +291,12 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="6dp"
-                                android:fontFamily="monospace"
+                                android:fontFamily="sans-serif-condensed-medium"
+                                android:letterSpacing="0.08"
                                 android:text="Claude"
                                 android:textAllCaps="true"
                                 android:textColor="@color/dev_ink"
-                                android:textSize="11sp" />
+                                android:textSize="12sp" />
                         </LinearLayout>
                     </FrameLayout>
                 </LinearLayout>
@@ -248,7 +325,7 @@
                             android:layout_height="match_parent"
                             android:importantForAccessibility="no"
                             android:scaleType="fitXY"
-                            android:src="@drawable/dev_cap_light_face" />
+                            android:src="@drawable/dev_cap_light_up" />
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -259,8 +336,8 @@
                             android:paddingBottom="@dimen/dev_cap_pad_bottom">
 
                             <ImageView
-                                android:layout_width="26dp"
-                                android:layout_height="26dp"
+                                android:layout_width="30dp"
+                                android:layout_height="30dp"
                                 android:importantForAccessibility="no"
                                 android:src="@drawable/ic_provider_gemini"
                                 android:tint="#FF3D6FE8" />
@@ -269,11 +346,12 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="6dp"
-                                android:fontFamily="monospace"
+                                android:fontFamily="sans-serif-condensed-medium"
+                                android:letterSpacing="0.08"
                                 android:text="Gemini"
                                 android:textAllCaps="true"
                                 android:textColor="@color/dev_ink"
-                                android:textSize="11sp" />
+                                android:textSize="12sp" />
                         </LinearLayout>
                     </FrameLayout>
                 </LinearLayout>
@@ -290,7 +368,7 @@
                         android:layout_height="@dimen/dev_led_size"
                         android:layout_marginBottom="1dp"
                         android:importantForAccessibility="no"
-                        android:src="@drawable/dev_led_dark_idle" />
+                        android:src="@drawable/dev_led_darkorange_idle" />
 
                     <FrameLayout
                         android:layout_width="match_parent"
@@ -302,7 +380,7 @@
                             android:layout_height="match_parent"
                             android:importantForAccessibility="no"
                             android:scaleType="fitXY"
-                            android:src="@drawable/dev_cap_orange_face" />
+                            android:src="@drawable/dev_cap_orange_up" />
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -313,21 +391,22 @@
                             android:paddingBottom="@dimen/dev_cap_pad_bottom">
 
                             <ImageView
-                                android:layout_width="26dp"
-                                android:layout_height="26dp"
+                                android:layout_width="30dp"
+                                android:layout_height="30dp"
                                 android:importantForAccessibility="no"
                                 android:src="@drawable/ic_provider_grok"
-                                android:tint="#FF1F1F1F" />
+                                android:tint="@color/dev_ink" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="6dp"
-                                android:fontFamily="monospace"
+                                android:fontFamily="sans-serif-condensed-medium"
+                                android:letterSpacing="0.08"
                                 android:text="Grok"
                                 android:textAllCaps="true"
                                 android:textColor="@color/dev_ink"
-                                android:textSize="11sp" />
+                                android:textSize="12sp" />
                         </LinearLayout>
                     </FrameLayout>
                 </LinearLayout>
@@ -350,28 +429,32 @@
                 android:importantForAccessibility="no"
                 android:src="@drawable/dev_fader" />
 
-            <FrameLayout
-                android:layout_width="0dp"
-                android:layout_height="1dp"
-                android:layout_weight="1" />
-
             <ImageView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
                 android:importantForAccessibility="no"
                 android:src="@drawable/dev_indicator" />
 
+            <!-- Legend takes the remaining width and shrinks to fit rather than clipping. -->
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="0dp"
+                android:layout_height="14dp"
                 android:layout_marginStart="10dp"
-                android:fontFamily="monospace"
+                android:layout_weight="1"
+                android:autoSizeMaxTextSize="10sp"
+                android:autoSizeMinTextSize="6sp"
+                android:autoSizeTextType="uniform"
+                android:fontFamily="sans-serif-condensed-medium"
+                android:gravity="end|center_vertical"
                 android:includeFontPadding="false"
-                android:letterSpacing="0.04"
+                android:letterSpacing="0.18"
+                android:textAllCaps="true"
                 android:maxLines="1"
                 android:text="@string/device_modes"
                 android:textColor="@color/dev_ink_soft"
-                android:textSize="9sp"
+                android:textSize="10sp"
                 tools:ignore="SmallSp" />
         </LinearLayout>
-</LinearLayout>
+    </LinearLayout>
+</FrameLayout>

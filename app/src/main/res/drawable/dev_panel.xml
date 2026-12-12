@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Recessed key panel: shaded upper lip, lit lower lip, a face a shade deeper than the chassis
+     and a soft inner shadow under the top edge. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <corners android:radius="14dp" />
+            <gradient android:angle="270" android:startColor="@color/dev_display_lip_top"
+                android:endColor="@color/dev_display_lip_bottom" />
+        </shape>
+    </item>
+    <item android:left="1.5dp" android:top="1.5dp" android:right="1.5dp" android:bottom="1.5dp">
+        <shape>
+            <corners android:radius="12.5dp" />
+            <gradient android:angle="270" android:startColor="#FFE0DCD4" android:endColor="#FFD9D5CC" />
+        </shape>
+    </item>
+    <item android:left="1.5dp" android:top="1.5dp" android:right="1.5dp" android:bottom="1.5dp">
+        <shape>
+            <corners android:radius="12.5dp" />
+            <gradient android:angle="270" android:startColor="#2E000000" android:centerColor="#00000000"
+                android:centerY="0.06" android:endColor="#00000000" />
+        </shape>
+    </item>
+</layer-list>

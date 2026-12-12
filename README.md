@@ -28,8 +28,10 @@ the app isn't installed.
 ## Features
 
 - **Two widget styles:**
-  - **Hardware (default), the "AI-4":** a small piece of hardware. It has a light grey aluminium plate
-    with corner screws and, across the top, an AI-4 logo with an orange ▶▶ mark, an "AI SAMPLER"
+  - **Hardware (default), the "AI-4":** a small piece of hardware, made in the same material as the
+    [G-01 search widget](https://github.com/lordsaiyan1706/g-01) so the two sit together as a set.
+    It has a warm off-white powder-coat chassis with brushed grain, a machined edge, a bevel, a cast
+    shadow and corner screws. Across the top, an AI-4 logo with an orange ▶▶ mark, an "AI SAMPLER"
     tag, a black dot-matrix LCD reading "AI LAUNCHER" with level bars, and a speaker grille. Below
     sits a recessed key panel. Each key has an indicator LED above it (dark, orange, blue, dark), a
     logo printed in charcoal, orange or blue, and a monospace name. The keys are light grey, with
@@ -153,13 +155,15 @@ app/src/main/kotlin/com/aidock/
 - **Runtime customisation (Minimal).** Each surface is a white shape `ImageView` tinted with
   `setColorFilter`, so colour, opacity and corner radius can all change without a separate layout per
   combination.
-- **Device art.** `tools/generate_device_art.py` shades the plate (screws included), the recessed
-  key panel and the light and orange key caps, each with a pressed variant. It uses signed-distance
-  models with one light from above, and saves them as nine-patches whose stretch area is the flat
-  middle, so corners stay exact at any size. It also writes the crisp vector details: the
-  dot-matrix LCD legend (an original 5×7 dot font), the level bars, grille, ▶▶ mark, fader,
-  indicator and LEDs. Rerun the script after editing it; it needs numpy and Pillow. The header,
-  panel and footer are ordinary widget views, shown or hidden per size.
+- **Device art, shared with G-01.** The chassis, key panel, LCD window and keys are XML layer-lists
+  of gradients using G-01's palette (`dev_*` colours). The chassis has a cast shadow, edge, bevel,
+  face and grain. Each key is a socket and skirt with a rimmed cap on top; the pressed stack moves the
+  cap 2dp down over the skirt. The screw, ▶▶ mark and engraved separator are taken from G-01.
+  `tools/generate_device_art.py` (Pillow) writes the rest: the brushed-grain nine-patch (G-01's
+  recipe, shaped for a rounded rectangle), the dot-matrix LCD legend and level bars (an original 5×7
+  dot font with round dots), the engraved grille, fader, indicator and LEDs. Labels use G-01's
+  condensed-medium uppercase type. The header, panel and footer are ordinary widget views, shown or
+  hidden per size.
 - **Press effect without code.** Each key is a `state_pressed` selector, so the cap swaps to its
   pressed render and the LED to its lit state. The printed content moves down with the cap through a
   state-list animator (`res/animator/dev_press.xml`) and springs back on release. The framework runs

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material shared with the G-01 search widget. -->
+<!-- Countersunk slotted screw head. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="8dp" android:height="8dp"
+    android:viewportWidth="16" android:viewportHeight="16">
+    <path android:pathData="M8,0.5a7.5,7.5 0 1,0 0,15a7.5,7.5 0 1,0 0,-15z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="8" android:startY="0.5"
+                android:endX="8" android:endY="15.5"
+                android:startColor="#FF8E897F" android:endColor="#FFF7F5F0" />
+        </aapt:attr>
+    </path>
+    <path android:pathData="M8,2.1a5.9,5.9 0 1,0 0,11.8a5.9,5.9 0 1,0 0,-11.8z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="5" android:startY="2"
+                android:endX="11" android:endY="14"
+                android:startColor="#FFF5F3EE" android:endColor="#FFAFAAA0" />
+        </aapt:attr>
+    </path>
+    <path android:strokeColor="#B3FFFFFF" android:strokeWidth="0.8" android:strokeLineCap="round"
+        android:pathData="M4.9,11.9L11.9,4.9" />
+    <path android:strokeColor="#FF4D4943" android:strokeWidth="1.5" android:strokeLineCap="round"
+        android:pathData="M4.4,11.3L11.3,4.4" />
+</vector>

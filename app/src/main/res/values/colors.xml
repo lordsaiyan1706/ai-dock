@@ -5,6 +5,33 @@
     <color name="launcher_foreground">#FFF2F1EE</color>
     <color name="splash_background">#FFEDECE8</color>
     <!-- AI-4 device print. -->
-    <color name="dev_ink">#FF232323</color>
-    <color name="dev_ink_soft">#FF4A4946</color>
+    <color name="dev_ink">#FF24231F</color>
+    <color name="dev_ink_soft">#FF4F4C46</color>
+    <!-- AI-4 device: the G-01 search widget's palette (github.com/lordsaiyan1706/g-01). -->
+    <color name="dev_chassis_edge">#FF9E998F</color>
+    <color name="dev_chassis_bevel_hi">#FFFFFFFF</color>
+    <color name="dev_chassis_bevel_lo">#FFB9B4AA</color>
+    <color name="dev_chassis_face_top">#FFEDEAE4</color>
+    <color name="dev_chassis_face_bottom">#FFDDD9D1</color>
+    <color name="dev_engrave_dark">#FFA9A49A</color>
+    <color name="dev_engrave_light">#CCFFFFFF</color>
+    <color name="dev_key_light_face_top">#FFF6F4EF</color>
+    <color name="dev_key_light_face_bottom">#FFE3DFD7</color>
+    <color name="dev_key_light_face_top_down">#FFE4E1DA</color>
+    <color name="dev_key_light_face_bottom_down">#FFD2CEC5</color>
+    <color name="dev_key_light_side">#FF8F8A81</color>
+    <color name="dev_key_light_rim">#99FFFFFF</color>
+    <color name="dev_key_orange_face_top">#FFFF7A3D</color>
+    <color name="dev_key_orange_face_bottom">#FFEC5A1E</color>
+    <color name="dev_key_orange_face_top_down">#FFEB6528</color>
+    <color name="dev_key_orange_face_bottom_down">#FFD24E17</color>
+    <color name="dev_key_orange_side">#FFA5380C</color>
+    <color name="dev_key_orange_rim">#80FFC09F</color>
+    <color name="dev_socket_top">#FF8A857C</color>
+    <color name="dev_socket_bottom">#FFC9C5BC</color>
+    <color name="dev_display_lip_top">#FF8C877E</color>
+    <color name="dev_display_lip_bottom">#FFFBFAF6</color>
+    <color name="dev_display_black">#FF0D0D0C</color>
+    <color name="dev_display_black_deep">#FF000000</color>
+    <color name="dev_te_orange">#FFF2622A</color>
 </resources>
