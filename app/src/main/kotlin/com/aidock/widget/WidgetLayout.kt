@@ -29,10 +29,13 @@ enum class WidgetLayout(val minWidthDp: Float, val minHeightDp: Float) {
         fun forSize(widthDp: Float, heightDp: Float): WidgetLayout =
             entries.lastOrNull { widthDp >= it.minWidthDp && heightDp >= it.minHeightDp } ?: COMPACT
 
-        /** How many tiles go in each row for [count] providers. */
-        fun rowsFor(layout: WidgetLayout, count: Int): List<Int> = when {
+        /**
+         * How many tiles go in each row for [count] providers. [wideRow]: lay the large layout out
+         * as one row of keys (the AI-4 device) instead of a grid.
+         */
+        fun rowsFor(layout: WidgetLayout, count: Int, wideRow: Boolean = false): List<Int> = when {
             count <= 0 -> emptyList()
-            layout == COMPACT || count <= 2 -> listOf(count)
+            layout == COMPACT || count <= 2 || (wideRow && layout == LARGE) -> listOf(count)
             else -> {
                 val top = (count + 1) / 2
                 listOf(top, count - top)

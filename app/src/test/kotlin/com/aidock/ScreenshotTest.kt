@@ -56,7 +56,7 @@ class ScreenshotTest {
             cell.jumpDrawablesToCurrentState()
             // Animators don't advance in a still render; apply the press offset directly.
             cell.findViewById<View>(R.id.cell_content)?.apply {
-                translationY = context.resources.getDimension(R.dimen.hw_press_depth)
+                translationY = context.resources.getDimension(R.dimen.dev_press_depth)
             }
         }
         val bmp = Bitmap.createBitmap(w + 2 * pad, h + 2 * pad, Bitmap.Config.ARGB_8888)
@@ -74,6 +74,7 @@ class ScreenshotTest {
         val hw = DockSettings.DEFAULT.copy(theme = ThemeMode.DARK)
         shoot("hw_2x2", hw, WidgetLayout.TALL, 190, 230, black)
         shoot("hw_2x2_pressed", hw, WidgetLayout.TALL, 190, 230, black, pressIndex = 1)
+        shoot("hw_4x2_pressed", hw, WidgetLayout.LARGE, 336, 185, black, pressIndex = 1)
         shoot("hw_2x2_short", hw, WidgetLayout.STANDARD, 190, 160, black)
         shoot("hw_4x2", hw, WidgetLayout.LARGE, 336, 185, black)
         shoot("hw_4x2_light", hw.copy(theme = ThemeMode.LIGHT), WidgetLayout.LARGE, 336, 185, wpLight)

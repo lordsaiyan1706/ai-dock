@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AI-4 key (short 2x2). cell_touch is the clickable key: its LED and cap mirror its pressed
+     state, so the LED lights, the cap swaps to its pressed render and the print travels with it,
+     all without app code. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cell_touch"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_margin="@dimen/dev_cell_margin"
+    android:layout_weight="1"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_horizontal"
+    android:orientation="vertical">
+
+    <ImageView
+        android:id="@+id/cell_led"
+        android:layout_width="@dimen/dev_led_size"
+        android:layout_height="@dimen/dev_led_size"
+        android:layout_marginBottom="1dp"
+        android:duplicateParentState="true"
+        android:importantForAccessibility="no" />
+
+    <FrameLayout
+        android:id="@+id/cell_cap"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:duplicateParentState="true">
+
+        <ImageView
+            android:id="@+id/cell_bg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:duplicateParentState="true"
+            android:importantForAccessibility="no"
+            android:scaleType="fitXY" />
+
+        <LinearLayout
+            android:id="@+id/cell_content"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:duplicateParentState="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingStart="4dp"
+            android:paddingTop="@dimen/dev_cap_pad_top"
+            android:paddingEnd="4dp"
+            android:paddingBottom="@dimen/dev_cap_pad_bottom"
+            android:stateListAnimator="@animator/dev_press">
+
+            <ImageView
+                android:id="@+id/cell_icon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:adjustViewBounds="true"
+                android:importantForAccessibility="no"
+                android:maxWidth="@dimen/dev_icon_box_short"
+                android:maxHeight="@dimen/dev_icon_box_short"
+                android:scaleType="fitCenter" />
+
+            <TextView
+                android:id="@+id/cell_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:autoSizeMaxTextSize="10sp"
+                android:autoSizeMinTextSize="8sp"
+                android:autoSizeTextType="uniform"
+                android:ellipsize="end"
+                android:fontFamily="monospace"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:letterSpacing="0.04"
+                android:maxLines="1"
+                android:textAllCaps="true"
+                android:textColor="@color/dev_ink"
+                android:textSize="10sp"
+                tools:ignore="SmallSp" />
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

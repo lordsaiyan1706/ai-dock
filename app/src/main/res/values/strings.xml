@@ -6,4 +6,7 @@
     <string name="widget_open">Open %1$s</string>
     <string name="widget_empty">No assistants enabled.\nTap to choose.</string>
     <string name="launch_failed">Couldn\'t open %1$s</string>
+    <string name="device_model" translatable="false">AI-4</string>
+    <string name="device_subtitle" translatable="false">AI SAMPLER</string>
+    <string name="device_modes" translatable="false">AI / TOOLS / MODE</string>
 </resources>

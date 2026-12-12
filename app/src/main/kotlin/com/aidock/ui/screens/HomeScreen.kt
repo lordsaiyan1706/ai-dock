@@ -132,7 +132,7 @@ fun HomeScreen(
 
 @Composable
 private fun PreviewSection(settings: DockSettings, placedWidgets: Int, showPin: Boolean, onPin: () -> Unit) {
-    var layout by rememberSaveable { mutableStateOf(WidgetLayout.TALL) }
+    var layout by rememberSaveable { mutableStateOf(WidgetLayout.LARGE) }
     Column(Modifier.padding(top = 24.dp)) {
         Box(
             Modifier

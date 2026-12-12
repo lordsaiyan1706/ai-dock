@@ -77,39 +77,57 @@ class WidgetRendererTest {
         assertTrue(root.labels().isEmpty())
     }
 
-    @Test fun largeShowsPublisher() {
-        for (s in listOf(DockSettings.DEFAULT, minimal)) {
-            assertEquals(listOf("OpenAI", "Anthropic", "Google", "xAI"), inflate(s, WidgetLayout.LARGE).publishers())
+    @Test fun minimalLargeShowsPublisher() {
+        assertEquals(listOf("OpenAI", "Anthropic", "Google", "xAI"), inflate(minimal, WidgetLayout.LARGE).publishers())
+    }
+
+    @Test fun deviceChromeFitsEachSize() {
+        fun shown(root: View, id: Int) = root.findViewById<View>(id).visibleInTree()
+        val large = inflate(DockSettings.DEFAULT, WidgetLayout.LARGE)
+        // The 4x2 AI-4: header with LCD, one row of four keys, footer with fader.
+        listOf(R.id.device_header, R.id.device_lcd, R.id.device_footer, R.id.device_fader, R.id.device_panel)
+            .forEach { assertTrue(shown(large, it)) }
+        assertEquals(1, large.all().count { it.id == R.id.widget_row })
+        assertEquals(listOf("ChatGPT", "Claude", "Gemini", "Grok"), large.labels())
+        // 2x2: header and footer without the LCD and fader, keys in a grid.
+        val tall = inflate(DockSettings.DEFAULT, WidgetLayout.TALL)
+        assertTrue(shown(tall, R.id.device_header) && shown(tall, R.id.device_footer))
+        assertFalse(shown(tall, R.id.device_lcd) || shown(tall, R.id.device_fader))
+        assertEquals(2, tall.all().count { it.id == R.id.widget_row })
+        // Short 2x2 and the compact row: just the keys in their panel.
+        for (l in listOf(WidgetLayout.STANDARD, WidgetLayout.COMPACT)) {
+            val r = inflate(DockSettings.DEFAULT, l)
+            assertFalse(shown(r, R.id.device_header) || shown(r, R.id.device_footer))
+            assertTrue(shown(r, R.id.device_panel))
         }
+        // Keys carry names only (no company line) in every size.
+        assertTrue(WidgetLayout.entries.all { inflate(DockSettings.DEFAULT, it).publishers().isEmpty() })
+        // Minimal has none of the device chrome, and the 4x2 stays a 2x2 grid.
+        val plain = inflate(minimal, WidgetLayout.LARGE)
+        listOf(R.id.device_header, R.id.device_footer, R.id.device_panel).forEach { assertFalse(shown(plain, it)) }
+        assertEquals(2, plain.all().count { it.id == R.id.widget_row })
     }
 
-    @Test fun hardwareShowsPublisherOnlyWhereThereIsRoom() {
-        assertEquals(listOf("OpenAI", "Anthropic", "Google", "xAI"), inflate(DockSettings.DEFAULT, WidgetLayout.TALL).publishers())
-        assertTrue(inflate(DockSettings.DEFAULT, WidgetLayout.STANDARD).publishers().isEmpty())
-        assertEquals(listOf("ChatGPT", "Claude", "Gemini", "Grok"), inflate(DockSettings.DEFAULT, WidgetLayout.STANDARD).labels())
-    }
-
-    @Test fun hardwareButtonsCarryModuleArtAndPressBehaviour() {
-        val root = inflate(DockSettings.DEFAULT, WidgetLayout.TALL)
-        val tiles = root.all().filter { it.id == R.id.cell_bg }.map { it as ImageView }
-        assertEquals(4, tiles.size)
-        // Each tile is a pressed/normal selector; pressing a cell switches its face.
+    @Test fun deviceKeysPressLikeHardware() {
+        val root = inflate(DockSettings.DEFAULT, WidgetLayout.LARGE)
         val cell = root.cells().first()
-        val face = tiles.first()
-        val normal = face.drawable.current
+        val cap = cell.findViewById<ImageView>(R.id.cell_bg)
+        val led = cell.findViewById<ImageView>(R.id.cell_led)
+        val capUp = cap.drawable.current
+        val ledIdle = led.drawable.current
         cell.isPressed = true
-        assertTrue(face.isPressed)
-        assertNotSame(normal, face.drawable.current)
-        // The printed content travels with the cap via a state-list animator driven by the press.
+        // The cap swaps to its pressed render and the LED lights.
+        assertNotSame(capUp, cap.drawable.current)
+        assertNotSame(ledIdle, led.drawable.current)
+        // The print travels with the cap via a state-list animator driven by the press.
         val content = cell.findViewById<View>(R.id.cell_content)
         assertTrue(content.isPressed)
         assertNotNull(content.stateListAnimator)
-        // Logos are printed in charcoal on the silver caps.
         assertNotNull(cell.findViewById<ImageView>(R.id.cell_icon).colorFilter)
-
-        // The mounting plate sits behind the buttons, inset clear of its corner screws.
-        val plateInset = context.resources.getDimensionPixelSize(R.dimen.hw_plate_padding)
-        assertEquals(plateInset, root.findViewById<View>(R.id.widget_container).paddingTop)
+        assertEquals(4, root.all().count { it.id == R.id.cell_bg })
+        // The plate sits behind everything.
+        val inset = context.resources.getDimensionPixelSize(R.dimen.dev_plate_inset_v)
+        assertEquals(inset, root.findViewById<View>(R.id.widget_frame).paddingTop)
         assertEquals(View.VISIBLE, root.findViewById<View>(R.id.widget_bg).visibility)
     }
 
@@ -146,6 +164,7 @@ class WidgetRendererTest {
         val root = inflate(minimal, WidgetLayout.STANDARD)
         assertEquals(listOf("ChatGPT", "Claude", "Gemini", "Grok"), root.labels())
         assertTrue(root.all().none { it.id == R.id.cell_content })
+        assertEquals(0, root.findViewById<View>(R.id.widget_frame).paddingTop)
         val minimalInset = context.resources.getDimensionPixelSize(R.dimen.widget_container_padding)
         assertEquals(minimalInset, root.findViewById<View>(R.id.widget_container).paddingTop)
     }
@@ -208,6 +227,9 @@ class WidgetRendererTest {
 
         val root = inflate(DockSettings.DEFAULT, WidgetLayout.STANDARD)
         WidgetRenderer.build(context, DockSettings.DEFAULT, WidgetLayout.LARGE).reapply(context, root)
+        assertEquals(4, root.cells().size)
+        assertEquals(1, root.all().count { it.id == R.id.widget_row }) // the AI-4 row of keys
+        WidgetRenderer.build(context, DockSettings.DEFAULT, WidgetLayout.TALL).reapply(context, root)
         assertEquals(4, root.cells().size)
         assertEquals(2, root.all().count { it.id == R.id.widget_row })
         WidgetRenderer.build(context, DockSettings.DEFAULT, WidgetLayout.COMPACT).reapply(context, root)

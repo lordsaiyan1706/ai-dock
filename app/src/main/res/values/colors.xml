@@ -4,4 +4,7 @@
     <color name="launcher_background">#FF0B0B0C</color>
     <color name="launcher_foreground">#FFF2F1EE</color>
     <color name="splash_background">#FFEDECE8</color>
+    <!-- AI-4 device print. -->
+    <color name="dev_ink">#FF232323</color>
+    <color name="dev_ink_soft">#FF4A4946</color>
 </resources>

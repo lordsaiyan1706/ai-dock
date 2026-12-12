@@ -147,38 +147,80 @@ class Timeline:
             self._push("ic")
 
 
-def route(w, h, logo_left=False):
-    """The spider's loop for a 2-row panel of size w x h dp (plate padding 10dp).
+OFF = -14.0   # fully above the widget: where the spider enters and leaves
+RIM = 4.5     # walking line along the plate's top edge
 
-    logo_left: caps show their logo on the left (4x2), so the spider perches on a cap's empty
-    top-right corner instead of its top-left one.
-    """
-    rim = 4.5
+
+def route_grid(w, h, gap_y, perch_x, perch_y):
+    """2x2 keys: drop between the columns to the gap between the rows, perch on a key."""
     t = Timeline()
     xr, xg, xl = w - 26, w / 2, 5.0
-    t.place(xr, -9, DOWN)
-    t.walk(xr, rim)                                   # climb in over the top edge
-    t.walk(xr - 34, rim)                              # along the rim...
+    t.place(xr, OFF, DOWN)
+    t.walk(xr, RIM)                                   # climb in over the top edge
+    t.walk(xr - 34, RIM)                              # along the rim...
     t.look_around(0.75)                               # ...hesitate
     t.turn(RIGHT, 0.4)                                # double back for a moment
-    t.walk(xr - 26, rim, speed=26)
+    t.walk(xr - 26, RIM, speed=26)
     t.turn(LEFT, 0.3)
-    t.walk(xg, rim)                                   # on to the gap between the columns
+    t.walk(xg, RIM)                                   # on to the gap between the columns
     t.turn(DOWN, 0.2)
     t.look_around(1.5)                                # pause and look around
-    t.descend(rim, h / 2)                             # drop on a web thread between the buttons
-    t.swing(rim, 2.4)                                 # dangle and swing
+    t.descend(RIM, gap_y)                             # drop on a web thread between the keys
+    t.swing(RIM, 2.4)                                 # dangle and swing
     t.turn(LEFT, 0.2)
-    cap_w = w / 2 - 12                                # bottom-left button, clear of its logo
-    perch_x = (w / 2 - 22) if logo_left else (10 + cap_w * 0.18)
-    t.walk(perch_x, h / 2)                            # along the gap between the rows
-    t.walk(perch_x, h / 2 + 14)                       # over the edge onto the button
-    t.look_around(1.6)                                # sit on the button
-    t.walk(xl, h / 2 + 14)                            # off the button to the plate edge
-    t.walk(xl, -9, speed=24)                          # up the side and away over the top
+    t.walk(perch_x, gap_y)                            # along the gap between the rows
+    t.walk(perch_x, perch_y)                          # over the edge onto a key
+    t.look_around(1.6)                                # sit on the key
+    t.walk(xl, perch_y)                               # off the key to the plate edge
+    t.walk(xl, OFF, speed=24)                         # up the side and away over the top
     t.hide(3.5)
     return t.ticks
 
+
+def route_row(w, h):
+    """The 4x2 AI-4 device: one row of keys under the header, footer below."""
+    panel_bottom = h - 10 - 22 - 3                    # strip between the key panel and the footer
+    keys_mid = 46 + (panel_bottom - 46) * 0.55
+    cell = (w - 24 - 14) / 4
+    gap1 = 12 + 7 + cell                              # between ChatGPT and Claude
+    cap_top = 46 + 5 + 3 + 13 + 6
+    t = Timeline()
+    xr, xg = w - 48, w / 2
+    t.place(xr, OFF, DOWN)
+    t.walk(xr, RIM)                                   # climb in over the top edge
+    t.walk(xg + 40, RIM)                              # along the rim, past the grille
+    t.look_around(0.75)
+    t.turn(RIGHT, 0.4)                                # double back for a moment
+    t.walk(xg + 50, RIM, speed=26)
+    t.turn(LEFT, 0.3)
+    t.walk(xg, RIM)                                   # above the gap between Claude and Gemini
+    t.turn(DOWN, 0.2)
+    t.look_around(1.5)
+    t.descend(RIM, keys_mid)                          # down the web, past the LCD, between the keys
+    t.swing(RIM, 2.4)
+    t.descend(RIM, panel_bottom)                      # all the way to the panel's lower edge
+    t.turn(LEFT, 0.2)
+    t.walk(gap1, panel_bottom)                        # along the panel edge
+    t.walk(gap1, cap_top)                             # up the gap beside ChatGPT
+    t.turn(LEFT, 0.2)
+    t.walk(gap1 - 11, cap_top)                        # onto the ChatGPT key's corner
+    t.look_around(1.6)
+    t.walk(gap1 - 11, cap_top - 12)                   # up to the LED row
+    t.walk(5.0, cap_top - 12)                         # along it to the plate edge
+    t.walk(5.0, OFF, speed=24)                        # and away over the top
+    t.hide(3.5)
+    return t.ticks
+
+
+def route(w, h):
+    if w / h > 1.5:
+        return route_row(w, h)
+    if h >= 200:                                      # 2x2 with the device header and footer
+        gap_y = 46 + (h - 10 - 22 - 46) / 2
+    else:                                             # short 2x2: keys only
+        gap_y = h / 2
+    perch_x = 12 + 7 + 3 + 9                          # a key's top-left corner, clear of its logo
+    return route_grid(w, h, gap_y, perch_x, gap_y + 3 + 13 + 8)
 
 # ---- AVD emission ---------------------------------------------------------------------------
 def stepped(values, n):
@@ -226,7 +268,7 @@ def target(name, animators):
 
 
 def build(w, h):
-    ticks = route(w, h, logo_left=(w / h > 1.5))
+    ticks = route(w, h)
     n = len(ticks)
     duration = round(n * 1000 / FPS)
     anchor_x, anchor_y = w / 2, 4.5

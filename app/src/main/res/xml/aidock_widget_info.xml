@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Default size 2x2 (targetCell* on Android 12+, minWidth/minHeight = 70n-30 on older launchers).
-  Resizable from 2x1 upwards. updatePeriodMillis=0: the widget never polls.
+  Default size 4x2, the AI-4 device (targetCell* on Android 12+, minWidth/minHeight = 70n-30 on
+  older launchers). Resizable down to 2x1. updatePeriodMillis=0: the widget never polls.
 -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
@@ -9,14 +9,14 @@
     android:configure="com.aidock.ui.WidgetConfigureActivity"
     android:description="@string/widget_description"
     android:initialLayout="@layout/widget_loading"
-    android:minWidth="110dp"
+    android:minWidth="250dp"
     android:minHeight="110dp"
     android:minResizeWidth="110dp"
     android:minResizeHeight="40dp"
     android:previewImage="@drawable/widget_preview_image"
     android:previewLayout="@layout/widget_preview"
     android:resizeMode="horizontal|vertical"
-    android:targetCellWidth="2"
+    android:targetCellWidth="4"
     android:targetCellHeight="2"
     android:updatePeriodMillis="0"
     android:widgetCategory="home_screen"

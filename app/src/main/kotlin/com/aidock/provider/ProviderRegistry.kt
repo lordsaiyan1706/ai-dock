@@ -18,7 +18,7 @@ object ProviderRegistry {
         packageName = "com.openai.chatgpt",
         fallbackUrl = "https://chatgpt.com/",
         icon = R.drawable.ic_provider_chatgpt,
-        hwButton = R.drawable.hw_button_chatgpt,
+        key = DeviceKey(R.drawable.dev_cap_light, R.drawable.dev_led_dark, 0xFF1F1F1F.toInt()),
         brandColoring = BrandColoring.FOREGROUND,
     )
 
@@ -29,7 +29,7 @@ object ProviderRegistry {
         packageName = "com.anthropic.claude",
         fallbackUrl = "https://claude.ai/",
         icon = R.drawable.ic_provider_claude,
-        hwButton = R.drawable.hw_button_claude,
+        key = DeviceKey(R.drawable.dev_cap_light, R.drawable.dev_led_orange, 0xFFEB5E28.toInt()),
         brandColoring = BrandColoring.OWN_COLORS,
     )
 
@@ -40,7 +40,7 @@ object ProviderRegistry {
         packageName = "com.google.android.apps.bard",
         fallbackUrl = "https://gemini.google.com/",
         icon = R.drawable.ic_provider_gemini,
-        hwButton = R.drawable.hw_button_gemini,
+        key = DeviceKey(R.drawable.dev_cap_light, R.drawable.dev_led_blue, 0xFF3D6FE8.toInt()),
         brandColoring = BrandColoring.OWN_COLORS,
     )
 
@@ -51,12 +51,12 @@ object ProviderRegistry {
         packageName = "ai.x.grok",
         fallbackUrl = "https://grok.com/",
         icon = R.drawable.ic_provider_grok,
-        hwButton = R.drawable.hw_button_grok,
+        key = DeviceKey(R.drawable.dev_cap_orange, R.drawable.dev_led_darkorange, 0xFF1F1F1F.toInt()),
         brandColoring = BrandColoring.FOREGROUND,
     )
 
-    // Hardware LEDs (see tools/generate_hw_tiles.py): ChatGPT lime, Claude orange,
-    // Gemini magenta, Grok cyan. The caps themselves are all silver.
+    // AI-4 keys (see tools/generate_device_art.py): light grey caps with Grok as the orange accent
+    // key; LEDs dark / orange / blue / dark; logos printed in charcoal, orange and blue.
 
     /** Default order: top-left, top-right, bottom-left, bottom-right. */
     val all: List<ProviderSpec> = listOf(CHATGPT, CLAUDE, GEMINI, GROK)

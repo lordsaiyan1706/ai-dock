@@ -7,13 +7,15 @@ It isn't a chatbot or an aggregator. It opens the provider's own app, or the pro
 the app isn't installed.
 
 <p>
-  <img src="docs/screenshots/hw_2x2.png" width="200" alt="Hardware 2×2 widget">
-  <img src="docs/screenshots/hw_2x2_pressed.png" width="200" alt="Hardware widget, Claude pressed">
-  <img src="docs/screenshots/hw_4x2.png" width="350" alt="Hardware 4×2 widget">
+  <img src="docs/screenshots/hw_4x2.png" width="380" alt="AI-4 device widget, 4×2">
+  <img src="docs/screenshots/hw_4x2_pressed.png" width="380" alt="AI-4 widget with the Claude key pressed">
 </p>
 <p>
-  <img src="docs/screenshots/hw_spider_web.png" width="200" alt="Pixel spider hanging on its web">
-  <img src="docs/screenshots/hw_spider_perch.png" width="200" alt="Pixel spider perched on a button">
+  <img src="docs/screenshots/hw_2x2.png" width="200" alt="AI-4 widget, 2×2">
+</p>
+<p>
+  <img src="docs/screenshots/hw_spider_web.png" width="380" alt="Pixel spider hanging on its web">
+  <img src="docs/screenshots/hw_spider_perch.png" width="380" alt="Pixel spider perched on a key">
 </p>
 <p>
   <img src="docs/screenshots/hw_4x1.png" width="380" alt="Hardware compact widget">
@@ -26,13 +28,16 @@ the app isn't installed.
 ## Features
 
 - **Two widget styles:**
-  - **Hardware (default):** a four-button control module, inspired by compact synth hardware. Four
-    identical matte silver push buttons sit in recessed wells in a charcoal mounting plate with
-    corner screws. Logos, condensed names and small monospace brand tags are printed on the caps
-    in charcoal. The only colour is a tiny indicator LED above each button: lime for ChatGPT,
-    orange for Claude, magenta for Gemini, cyan for Grok. A press works like a real switch. The
-    cap travels 2.5dp into its well, its side and shadow disappear, its top edge falls into the
-    well's shadow, and the LED lights. On release it springs back in about 140ms.
+  - **Hardware (default), the "AI-4":** a small piece of hardware. It has a light grey aluminium plate
+    with corner screws and, across the top, an AI-4 logo with an orange ▶▶ mark, an "AI SAMPLER"
+    tag, a black dot-matrix LCD reading "AI LAUNCHER" with level bars, and a speaker grille. Below
+    sits a recessed key panel. Each key has an indicator LED above it (dark, orange, blue, dark), a
+    logo printed in charcoal, orange or blue, and a monospace name. The keys are light grey, with
+    Grok as the orange accent key. A decorative fader, a four-square status indicator and an
+    "AI / TOOLS / MODE" legend run along the bottom. A press moves the key 2dp into the panel: its
+    side and shadow disappear, its top edge darkens and its LED lights. On release it springs back.
+    At 4×2 the keys sit in one row like the original design. At 2×2 they form a grid under a slimmer
+    header with no LCD or fader. The compact row shows just the keys.
   - **Minimal:** quiet tiles that follow the light or dark palette.
 - **Pixel spider:** a tiny original 8-bit red and blue spider roams the 2×2 and 4×2 widget.
   It climbs in over the top edge and walks the rim, hesitating and turning back. It stops to look
@@ -43,8 +48,9 @@ the app isn't installed.
 - **Real home-screen widget** (`AppWidgetProvider` + RemoteViews) with four responsive layouts:
   - **Compact (2×1, 4×1):** one row of buttons, icons only.
   - **Standard (short 2×2):** 2×2 grid, icon over name.
-  - **Tall (2×2):** as Standard, plus the brand tag in the Hardware style.
-  - **Large (4×2 and wider):** 2×2 grid, icon beside name and company.
+  - **Tall (2×2):** as Standard. The Hardware style adds the device header and footer.
+  - **Large (4×2 and wider, the default):** the full AI-4 device with one row of four keys
+    (Minimal: a 2×2 grid, icon beside name and company).
 - Each tile launches its own provider. AI Dock checks whether the app is installed **at tap time**, so
   installing or removing an app later is picked up without refreshing the widget.
 - **Launch behaviour per provider:** *App, then web* (default), *App, then Play Store*, or *Web only*.
@@ -109,7 +115,7 @@ succeed but produce unsigned artifacts. Play App Signing can sign the AAB.
 
 1. Long-press the home screen, then choose **Widgets** and **AI Dock**. You can also tap **Add widget
    to home screen** in the app.
-2. Drop it on the home screen. The default size is 2×2. Long-press it and drag the handles to resize.
+2. Drop it on the home screen. The default size is 4×2. Long-press it and drag the handles to resize.
 3. To configure it, open the AI Dock app or long-press the widget and choose **Settings**. Changes reach
    the widget straight away.
 
@@ -144,16 +150,17 @@ app/src/main/kotlin/com/aidock/
 - **Runtime customisation (Minimal).** Each surface is a white shape `ImageView` tinted with
   `setColorFilter`, so colour, opacity and corner radius can all change without a separate layout per
   combination.
-- **Hardware art.** `tools/generate_hw_tiles.py` shades the mounting plate (bevel, grain, screws)
-  and each push-button module from signed-distance models with one light from the upper left. A
-  module has the LED, a recessed well with ambient occlusion, a cap shadow, the cap side, a rolled
-  cap edge, a barely raised centre and matte grain. The script also renders a pressed variant. All
-  are nine-patches whose stretch area is the flat middle, so corners stay exact at any size. Edit
-  the colours there and rerun the script, which needs numpy and Pillow.
-- **Press effect without code.** Each module is a `state_pressed` selector, so the cap swaps to the
-  pressed render. The printed content moves down with it through a state-list animator
-  (`res/animator/hw_press.xml`) and springs back on release. There's no scaling, just travel. The
-  framework runs this only while a finger is down, so nothing animates or wakes the app at rest.
+- **Device art.** `tools/generate_device_art.py` shades the plate (screws included), the recessed
+  key panel and the light and orange key caps, each with a pressed variant. It uses signed-distance
+  models with one light from above, and saves them as nine-patches whose stretch area is the flat
+  middle, so corners stay exact at any size. It also writes the crisp vector details: the
+  dot-matrix LCD legend (an original 5×7 dot font), the level bars, grille, ▶▶ mark, fader,
+  indicator and LEDs. Rerun the script after editing it; it needs numpy and Pillow. The header,
+  panel and footer are ordinary widget views, shown or hidden per size.
+- **Press effect without code.** Each key is a `state_pressed` selector, so the cap swaps to its
+  pressed render and the LED to its lit state. The printed content moves down with the cap through a
+  state-list animator (`res/animator/dev_press.xml`) and springs back on release. The framework runs
+  this only while a finger is down, so nothing animates or wakes the app at rest.
 - **The spider.** `tools/generate_spider.py` defines the 15×13 sprite (walk, look-around and
   hanging frames) and the crawl route. It emits one `AnimatedVectorDrawable` per layout geometry
   (`res/drawable/spider_*.xml`), with frame-stepped keyframes for position, facing, frame visibility,
@@ -191,8 +198,8 @@ app/src/main/kotlin/com/aidock/
 ### Adding a provider (e.g. Perplexity, DeepSeek, Copilot)
 
 1. Add a `ProviderSpec` to `ProviderRegistry.all`.
-2. Add its icon as `res/drawable/ic_provider_<id>.xml`. For the Hardware style, add its LED colour to
-   `tools/generate_hw_tiles.py`, run the script and add an `hw_button_<id>.xml` selector.
+2. Add its icon as `res/drawable/ic_provider_<id>.xml`. For the Hardware style, give it a `DeviceKey`
+   (cap, LED and ink colour). Caps and LEDs come from `tools/generate_device_art.py`.
 3. Add its package to `<queries>` in `AndroidManifest.xml`.
 
 Persistence, ordering, the companion UI and the widget pick it up automatically. Existing users get
@@ -210,9 +217,10 @@ The suite has 27 JVM and Robolectric tests:
 - **`WidgetRendererTest`:** inflates the real RemoteViews the way a launcher does. It checks the
   2×2 order, the compact row, the company line where it fits, disabled providers, renames, hidden
   labels, the empty state, theme colours, the transparent background, and size-mapped construction.
-  For the Hardware style it also checks each module's art, the press wiring (cap swap, travelling
-  print), the printed logo and the plate inset, and it confirms that re-applying a different layout
-  or style replaces the tiles. A spider test confirms that only one spider shows per layout, drawn
+  For the Hardware style it checks which parts of the device show at each size (header, LCD, footer,
+  fader, panel), the single row of keys at 4×2, and names-only labels. It also checks the press
+  wiring (cap swap, LED lighting up, travelling print) and the plate, and it confirms that
+  re-applying a different layout or style replaces the tiles. A spider test confirms that only one spider shows per layout, drawn
   above the buttons and never clickable or focusable, that it's an animated vector, and that it
   hides when switched off.
 - **`LauncherTest`:** installed app, web fallback, Play Store fallback, web only, the trampoline, and
@@ -233,7 +241,7 @@ to PNGs in `app/build/screenshots/`, using Robolectric native graphics.
 
 The automated tests cover rendering and launch logic. Check these by hand on a device:
 
-- [ ] The widget appears under **Widgets → AI Dock** with a preview, and the default size is 2×2.
+- [ ] The widget appears under **Widgets → AI Dock** with a preview, and the default size is 4×2.
 - [ ] Each tile opens its app when installed and the website when not. Install or remove an app and
       tap again without reopening AI Dock.
 - [ ] Resize to 2×1, 4×1, 2×2 and 4×2. The layout switches with no clipping.

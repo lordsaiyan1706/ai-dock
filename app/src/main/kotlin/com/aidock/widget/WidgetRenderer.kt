@@ -52,19 +52,33 @@ object WidgetRenderer {
         root.removeAllViews(R.id.widget_container)
         root.setViewVisibility(R.id.widget_empty, View.GONE)
 
-        // Widget background: the screwed mounting plate (Hardware) or a tinted shape (Minimal).
+        // Device chrome (Hardware): plate, header, recessed key panel and footer, sized to fit.
         val hardware = settings.style == WidgetStyle.HARDWARE
-        val inset = context.resources.getDimensionPixelSize(
-            if (hardware) R.dimen.hw_plate_padding else R.dimen.widget_container_padding,
-        )
-        root.setViewPadding(R.id.widget_container, inset, inset, inset, inset)
+        val res = context.resources
+        fun px(id: Int) = res.getDimensionPixelSize(id)
+        if (hardware) {
+            root.setViewPadding(R.id.widget_frame, px(R.dimen.dev_plate_inset_h), px(R.dimen.dev_plate_inset_v), px(R.dimen.dev_plate_inset_h), px(R.dimen.dev_plate_inset_v))
+            root.setViewPadding(R.id.widget_container, px(R.dimen.dev_panel_padding_h), px(R.dimen.dev_panel_padding_v), px(R.dimen.dev_panel_padding_h), px(R.dimen.dev_panel_padding_v))
+        } else {
+            val inset = px(R.dimen.widget_container_padding)
+            root.setViewPadding(R.id.widget_frame, 0, 0, 0, 0)
+            root.setViewPadding(R.id.widget_container, inset, inset, inset, inset)
+        }
+        val chrome = hardware && (layout == WidgetLayout.TALL || layout == WidgetLayout.LARGE)
+        val lcd = hardware && layout == WidgetLayout.LARGE
+        root.setViewVisibility(R.id.device_panel, if (hardware) View.VISIBLE else View.GONE)
+        root.setViewVisibility(R.id.device_header, if (chrome) View.VISIBLE else View.GONE)
+        root.setViewVisibility(R.id.device_footer, if (chrome) View.VISIBLE else View.GONE)
+        root.setViewVisibility(R.id.device_lcd, if (lcd) View.VISIBLE else View.GONE)
+        root.setViewVisibility(R.id.device_header_space, if (lcd) View.GONE else View.VISIBLE)
+        root.setViewVisibility(R.id.device_fader, if (lcd) View.VISIBLE else View.GONE)
         if (settings.background == WidgetBackground.NONE) {
             root.setViewVisibility(R.id.widget_bg, View.GONE)
         } else {
             root.setViewVisibility(R.id.widget_bg, View.VISIBLE)
             root.setInt(R.id.widget_bg, "setImageAlpha", settings.background.backgroundAlpha)
             if (hardware) {
-                root.setImageViewResource(R.id.widget_bg, R.drawable.hw_plate)
+                root.setImageViewResource(R.id.widget_bg, R.drawable.dev_plate)
                 root.setInt(R.id.widget_bg, "setColorFilter", Color.TRANSPARENT) // no tint
             } else {
                 root.setImageViewResource(R.id.widget_bg, shapeFor(settings.corners.outerDp))
@@ -86,7 +100,7 @@ object WidgetRenderer {
         }
 
         var index = 0
-        for (rowSize in WidgetLayout.rowsFor(layout, providers.size)) {
+        for (rowSize in WidgetLayout.rowsFor(layout, providers.size, wideRow = hardware)) {
             val row = RemoteViews(context.packageName, R.layout.widget_row)
             repeat(rowSize) { row.addView(R.id.widget_row, cell(context, settings, layout, providers[index++], colors)) }
             root.addView(R.id.widget_container, row)
@@ -149,11 +163,11 @@ object WidgetRenderer {
     }
 
     /**
-     * Hardware push button: a silver cap in a recessed well with an indicator LED, the logo and
-     * labels printed on the cap in charcoal. Its look is fixed, so it reads the same on any
-     * wallpaper and theme. The press (cap travels into the well, side and shadow vanish, top edge
-     * dims, LED lights, print moves with the cap, spring-back on release) is declared in XML and
-     * driven by the framework's pressed state, so no app code or animation runs at rest.
+     * AI-4 key: a cap (light grey, or orange for the accent key) with an indicator LED above it,
+     * the logo printed in the key's ink colour and the name in monospace capitals. The press (cap
+     * travels into the panel, loses its side and shadow, LED lights, print moves with the cap,
+     * spring-back on release) is declared in XML and driven by the framework's pressed state, so
+     * no app code or animation runs at rest.
      */
     private fun hardwareCell(
         context: Context,
@@ -161,26 +175,16 @@ object WidgetRenderer {
         layout: WidgetLayout,
         provider: Provider,
     ): RemoteViews {
+        val key = provider.spec.key
         val cell = RemoteViews(context.packageName, hardwareLayout(layout))
-        cell.setImageViewResource(R.id.cell_bg, provider.spec.hwButton)
-
+        cell.setImageViewResource(R.id.cell_bg, key.cap)
+        cell.setImageViewResource(R.id.cell_led, key.led)
         cell.setImageViewResource(R.id.cell_icon, provider.icon)
-        cell.setInt(R.id.cell_icon, "setColorFilter", HW_INK)
+        cell.setInt(R.id.cell_icon, "setColorFilter", key.ink)
         padIcon(context, cell, settings, hardwareIconBox(layout), R.id.cell_icon)
-
         if (layout != WidgetLayout.COMPACT) {
-            if (settings.showLabels) {
-                cell.setTextViewText(R.id.cell_label, provider.name)
-                // The brand tag only where the cap has room for it.
-                if (layout == WidgetLayout.STANDARD) {
-                    cell.setViewVisibility(R.id.cell_publisher, View.GONE)
-                } else {
-                    cell.setTextViewText(R.id.cell_publisher, provider.spec.publisher)
-                }
-            } else {
-                cell.setViewVisibility(R.id.cell_text, View.GONE)
-                if (layout == WidgetLayout.LARGE) cell.setInt(R.id.cell_content, "setGravity", Gravity.CENTER)
-            }
+            if (settings.showLabels) cell.setTextViewText(R.id.cell_label, provider.name)
+            else cell.setViewVisibility(R.id.cell_label, View.GONE)
         }
         return cell
     }
@@ -215,10 +219,9 @@ object WidgetRenderer {
 
     @LayoutRes
     private fun hardwareLayout(layout: WidgetLayout) = when (layout) {
-        WidgetLayout.COMPACT -> R.layout.widget_cell_hw_compact
-        WidgetLayout.STANDARD -> R.layout.widget_cell_hw_short
-        WidgetLayout.TALL -> R.layout.widget_cell_hw_standard
-        WidgetLayout.LARGE -> R.layout.widget_cell_hw_large
+        WidgetLayout.COMPACT -> R.layout.widget_cell_dev_compact
+        WidgetLayout.STANDARD -> R.layout.widget_cell_dev_short
+        WidgetLayout.TALL, WidgetLayout.LARGE -> R.layout.widget_cell_dev_standard
     }
 
     @DimenRes
@@ -230,10 +233,10 @@ object WidgetRenderer {
 
     @DimenRes
     private fun hardwareIconBox(layout: WidgetLayout) = when (layout) {
-        WidgetLayout.COMPACT -> R.dimen.hw_icon_box_compact
-        WidgetLayout.STANDARD -> R.dimen.hw_icon_box_short
-        WidgetLayout.TALL -> R.dimen.hw_icon_box_standard
-        WidgetLayout.LARGE -> R.dimen.hw_icon_box_large
+        WidgetLayout.COMPACT -> R.dimen.dev_icon_box_compact
+        WidgetLayout.STANDARD -> R.dimen.dev_icon_box_short
+        WidgetLayout.TALL -> R.dimen.dev_icon_box_standard
+        WidgetLayout.LARGE -> R.dimen.dev_icon_box_large
     }
 
     private val SPIDERS = intArrayOf(R.id.spider_standard, R.id.spider_tall, R.id.spider_large)
@@ -246,8 +249,6 @@ object WidgetRenderer {
         WidgetLayout.LARGE -> R.id.spider_large
     }
 
-    /** Charcoal print on the silver caps (matches the label colour in the hw layouts). */
-    private const val HW_INK = 0xFF1E1F22.toInt()
 
     @DrawableRes
     private fun shapeFor(radiusDp: Int) = when (radiusDp) {

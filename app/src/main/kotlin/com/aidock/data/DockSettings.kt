@@ -18,7 +18,7 @@ enum class IconStyle { BRAND, MONOCHROME }
 
 /** Overall look of the widget. */
 enum class WidgetStyle {
-    /** A four-button hardware module: silver push buttons in a screwed charcoal plate (default). */
+    /** The "AI-4" device: four keys on a light grey plate with an LCD, LEDs and a fader (default). */
     HARDWARE,
 
     /** Quiet tiles following the light/dark palette. */

@@ -1,184 +1,377 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Static preview shown in the launcher's widget picker (Android 12+). Not interactive. -->
+<!-- Static preview shown in the launcher's widget picker (Android 12+): the 4x2 AI-4 device. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@android:id/background"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/hw_plate"
+    android:background="@drawable/dev_plate"
     android:orientation="vertical"
-    android:padding="@dimen/hw_plate_padding"
-    tools:ignore="HardcodedText,NestedWeights,UseAppTint,UseCompoundDrawables,Overdraw">
+    android:paddingStart="@dimen/dev_plate_inset_h"
+    android:paddingTop="@dimen/dev_plate_inset_v"
+    android:paddingEnd="@dimen/dev_plate_inset_h"
+    android:paddingBottom="@dimen/dev_plate_inset_v"
+    tools:ignore="HardcodedText,NestedWeights,UseAppTint,UseCompoundDrawables,Overdraw,UselessLeaf">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:baselineAligned="false"
-        android:orientation="horizontal">
-            <FrameLayout
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_margin="@dimen/hw_cell_margin"
-                android:layout_weight="1">
+        <!-- Device header: AI-4 logo, LCD, speaker grille. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dev_header_height"
+            android:baselineAligned="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/dev_header_inset"
+            android:paddingEnd="@dimen/dev_header_inset"
+            android:visibility="visible">
 
-                <ImageView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:importantForAccessibility="no"
-                    android:scaleType="fitXY"
-                    android:src="@drawable/hw_module_chatgpt" />
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
 
                 <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:paddingTop="@dimen/hw_pad_top"
-                    android:paddingBottom="@dimen/hw_pad_bottom">
-
-                    <ImageView
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/ic_provider_chatgpt"
-                        android:tint="#FF1E1F22" />
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:fontFamily="sans-serif-condensed"
-                        android:text="ChatGPT"
-                        android:textColor="#FF1E1F22"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
+                        android:fontFamily="sans-serif"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="-0.02"
+                        android:text="@string/device_model"
+                        android:textColor="@color/dev_ink"
+                        android:textSize="19sp" />
+
+                    <ImageView
+                        android:layout_width="13dp"
+                        android:layout_height="9dp"
+                        android:layout_marginStart="6dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/dev_ff" />
                 </LinearLayout>
-            </FrameLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="monospace"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="0.06"
+                    android:text="@string/device_subtitle"
+                    android:textColor="@color/dev_ink_soft"
+                    android:textSize="8sp"
+                    tools:ignore="SmallSp" />
+            </LinearLayout>
+
+            <!-- LCD (4x2 only). -->
             <FrameLayout
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_margin="@dimen/hw_cell_margin"
-                android:layout_weight="1">
+                android:layout_marginStart="12dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="12dp"
+                android:layout_marginBottom="5dp"
+                android:layout_weight="1"
+                android:background="@drawable/dev_lcd_bg">
 
                 <ImageView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="9dp"
+                    android:adjustViewBounds="true"
                     android:importantForAccessibility="no"
-                    android:scaleType="fitXY"
-                    android:src="@drawable/hw_module_claude" />
+                    android:maxWidth="88dp"
+                    android:src="@drawable/dev_lcd_text" />
 
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end|center_vertical"
+                    android:layout_marginEnd="8dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/dev_lcd_eq" />
+            </FrameLayout>
+
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                android:src="@drawable/dev_grille" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@drawable/dev_panel"
+            android:baselineAligned="false"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/dev_panel_padding_h"
+            android:paddingTop="@dimen/dev_panel_padding_v"
+            android:paddingEnd="@dimen/dev_panel_padding_h"
+            android:paddingBottom="@dimen/dev_panel_padding_v">
                 <LinearLayout
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:paddingTop="@dimen/hw_pad_top"
-                    android:paddingBottom="@dimen/hw_pad_bottom">
+                    android:layout_margin="@dimen/dev_cell_margin"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
 
                     <ImageView
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
+                        android:layout_width="@dimen/dev_led_size"
+                        android:layout_height="@dimen/dev_led_size"
+                        android:layout_marginBottom="1dp"
                         android:importantForAccessibility="no"
-                        android:src="@drawable/ic_provider_claude"
-                        android:tint="#FF1E1F22" />
+                        android:src="@drawable/dev_led_dark_idle" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:fontFamily="sans-serif-condensed"
-                        android:text="Claude"
-                        android:textColor="#FF1E1F22"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:importantForAccessibility="no"
+                            android:scaleType="fitXY"
+                            android:src="@drawable/dev_cap_light_face" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingTop="@dimen/dev_cap_pad_top"
+                            android:paddingBottom="@dimen/dev_cap_pad_bottom">
+
+                            <ImageView
+                                android:layout_width="26dp"
+                                android:layout_height="26dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_provider_chatgpt"
+                                android:tint="#FF1F1F1F" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:fontFamily="monospace"
+                                android:text="ChatGPT"
+                                android:textAllCaps="true"
+                                android:textColor="@color/dev_ink"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+                    </FrameLayout>
                 </LinearLayout>
-            </FrameLayout>
-    </LinearLayout>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_margin="@dimen/dev_cell_margin"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:baselineAligned="false"
-        android:orientation="horizontal">
+                    <ImageView
+                        android:layout_width="@dimen/dev_led_size"
+                        android:layout_height="@dimen/dev_led_size"
+                        android:layout_marginBottom="1dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/dev_led_orange_idle" />
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:importantForAccessibility="no"
+                            android:scaleType="fitXY"
+                            android:src="@drawable/dev_cap_light_face" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingTop="@dimen/dev_cap_pad_top"
+                            android:paddingBottom="@dimen/dev_cap_pad_bottom">
+
+                            <ImageView
+                                android:layout_width="26dp"
+                                android:layout_height="26dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_provider_claude"
+                                android:tint="#FFEB5E28" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:fontFamily="monospace"
+                                android:text="Claude"
+                                android:textAllCaps="true"
+                                android:textColor="@color/dev_ink"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+                    </FrameLayout>
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_margin="@dimen/dev_cell_margin"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:layout_width="@dimen/dev_led_size"
+                        android:layout_height="@dimen/dev_led_size"
+                        android:layout_marginBottom="1dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/dev_led_blue_idle" />
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:importantForAccessibility="no"
+                            android:scaleType="fitXY"
+                            android:src="@drawable/dev_cap_light_face" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingTop="@dimen/dev_cap_pad_top"
+                            android:paddingBottom="@dimen/dev_cap_pad_bottom">
+
+                            <ImageView
+                                android:layout_width="26dp"
+                                android:layout_height="26dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_provider_gemini"
+                                android:tint="#FF3D6FE8" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:fontFamily="monospace"
+                                android:text="Gemini"
+                                android:textAllCaps="true"
+                                android:textColor="@color/dev_ink"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+                    </FrameLayout>
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_margin="@dimen/dev_cell_margin"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:layout_width="@dimen/dev_led_size"
+                        android:layout_height="@dimen/dev_led_size"
+                        android:layout_marginBottom="1dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/dev_led_dark_idle" />
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:importantForAccessibility="no"
+                            android:scaleType="fitXY"
+                            android:src="@drawable/dev_cap_orange_face" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingTop="@dimen/dev_cap_pad_top"
+                            android:paddingBottom="@dimen/dev_cap_pad_bottom">
+
+                            <ImageView
+                                android:layout_width="26dp"
+                                android:layout_height="26dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_provider_grok"
+                                android:tint="#FF1F1F1F" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:fontFamily="monospace"
+                                android:text="Grok"
+                                android:textAllCaps="true"
+                                android:textColor="@color/dev_ink"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+                    </FrameLayout>
+                </LinearLayout>
+        </LinearLayout>
+
+        <!-- Device footer: fader, status indicator, mode legend. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dev_footer_height"
+            android:baselineAligned="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/dev_footer_inset"
+            android:paddingEnd="@dimen/dev_footer_inset"
+            android:visibility="visible">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                android:src="@drawable/dev_fader" />
+
             <FrameLayout
                 android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_margin="@dimen/hw_cell_margin"
-                android:layout_weight="1">
+                android:layout_height="1dp"
+                android:layout_weight="1" />
 
-                <ImageView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:importantForAccessibility="no"
-                    android:scaleType="fitXY"
-                    android:src="@drawable/hw_module_gemini" />
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                android:src="@drawable/dev_indicator" />
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:paddingTop="@dimen/hw_pad_top"
-                    android:paddingBottom="@dimen/hw_pad_bottom">
-
-                    <ImageView
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/ic_provider_gemini"
-                        android:tint="#FF1E1F22" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:fontFamily="sans-serif-condensed"
-                        android:text="Gemini"
-                        android:textColor="#FF1E1F22"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-            </FrameLayout>
-            <FrameLayout
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_margin="@dimen/hw_cell_margin"
-                android:layout_weight="1">
-
-                <ImageView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:importantForAccessibility="no"
-                    android:scaleType="fitXY"
-                    android:src="@drawable/hw_module_grok" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:paddingTop="@dimen/hw_pad_top"
-                    android:paddingBottom="@dimen/hw_pad_bottom">
-
-                    <ImageView
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/ic_provider_grok"
-                        android:tint="#FF1E1F22" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:fontFamily="sans-serif-condensed"
-                        android:text="Grok"
-                        android:textColor="#FF1E1F22"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-            </FrameLayout>
-    </LinearLayout>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="monospace"
+                android:includeFontPadding="false"
+                android:letterSpacing="0.04"
+                android:maxLines="1"
+                android:text="@string/device_modes"
+                android:textColor="@color/dev_ink_soft"
+                android:textSize="9sp"
+                tools:ignore="SmallSp" />
+        </LinearLayout>
 </LinearLayout>

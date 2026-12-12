@@ -6,17 +6,23 @@
     <dimen name="widget_icon_box_compact">34dp</dimen>
     <dimen name="widget_icon_box_standard">42dp</dimen>
     <dimen name="widget_icon_box_large">44dp</dimen>
-    <!-- Hardware style: must match tools/generate_hw_tiles.py. Each module image holds the LED
-         strip, the well and the cap; the cap face starts 10dp from the top and ends 6.5dp above
-         the bottom. -->
-    <dimen name="hw_press_depth">2.5dp</dimen>
-    <dimen name="hw_pad_top">10dp</dimen>
-    <dimen name="hw_pad_bottom">7dp</dimen>
-    <dimen name="hw_cell_margin">1dp</dimen>
-    <!-- Inset of the buttons from the plate edge, clear of the corner screws. -->
-    <dimen name="hw_plate_padding">10dp</dimen>
-    <dimen name="hw_icon_box_compact">28dp</dimen>
-    <dimen name="hw_icon_box_short">26dp</dimen>
-    <dimen name="hw_icon_box_standard">34dp</dimen>
-    <dimen name="hw_icon_box_large">36dp</dimen>
+    <!-- Hardware (AI-4 device) style. Must match tools/generate_device_art.py. -->
+    <dimen name="dev_plate_inset_h">12dp</dimen>
+    <dimen name="dev_plate_inset_v">10dp</dimen>
+    <dimen name="dev_header_height">36dp</dimen>
+    <dimen name="dev_header_inset">6dp</dimen>
+    <dimen name="dev_footer_height">22dp</dimen>
+    <dimen name="dev_footer_inset">4dp</dimen>
+    <dimen name="dev_panel_padding_h">7dp</dimen>
+    <dimen name="dev_panel_padding_v">5dp</dimen>
+    <dimen name="dev_cell_margin">3dp</dimen>
+    <!-- Key cap face: 1dp below the top, 7.5dp above the bottom (side + shadow). -->
+    <dimen name="dev_cap_pad_top">2dp</dimen>
+    <dimen name="dev_cap_pad_bottom">7dp</dimen>
+    <dimen name="dev_press_depth">2dp</dimen>
+    <dimen name="dev_led_size">12dp</dimen>
+    <dimen name="dev_icon_box_compact">22dp</dimen>
+    <dimen name="dev_icon_box_short">22dp</dimen>
+    <dimen name="dev_icon_box_standard">28dp</dimen>
+    <dimen name="dev_icon_box_large">30dp</dimen>
 </resources>

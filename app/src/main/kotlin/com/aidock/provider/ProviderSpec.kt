@@ -1,5 +1,6 @@
 package com.aidock.provider
 
+import androidx.annotation.ColorInt
 import androidx.annotation.DrawableRes
 
 /**
@@ -18,11 +19,15 @@ data class ProviderSpec(
     @DrawableRes val icon: Int,
     /** How the brand mark is coloured when the "Brand" icon style is selected. */
     val brandColoring: BrandColoring,
-    /**
-     * Hardware style: the provider's push-button module (selector of released/pressed
-     * nine-patches). Caps are identical silver; the module's indicator LED carries the colour.
-     */
-    @DrawableRes val hwButton: Int,
+    /** Hardware (AI-4 device) style: how this provider's key looks. */
+    val key: DeviceKey,
+)
+
+/** One key on the AI-4 device: its cap, the LED above it and the colour its logo is printed in. */
+data class DeviceKey(
+    @DrawableRes val cap: Int,
+    @DrawableRes val led: Int,
+    @ColorInt val ink: Int,
 )
 
 enum class BrandColoring {

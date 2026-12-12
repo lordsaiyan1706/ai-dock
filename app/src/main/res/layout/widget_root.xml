@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Root of every widget layout. The background is a tinted ImageView so colour, opacity and
-     corner radius can all be changed at runtime through RemoteViews on every Android version. -->
+<!-- Root of every widget layout. The background is an ImageView so the device plate (Hardware) or
+     a tinted shape (Minimal) can be set at runtime. The device header and footer are shown only
+     for the Hardware style at sizes that fit them. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@android:id/background"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    tools:ignore="UseCompoundDrawables,UselessLeaf">
 
     <ImageView
         android:id="@+id/widget_bg"
@@ -15,11 +18,177 @@
         android:src="@drawable/widget_shape_r20" />
 
     <LinearLayout
-        android:id="@+id/widget_container"
+        android:id="@+id/widget_frame"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:padding="@dimen/widget_container_padding" />
+        android:orientation="vertical">
+
+        <!-- Device header: AI-4 logo, LCD, speaker grille. -->
+        <LinearLayout
+            android:id="@+id/device_header"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dev_header_height"
+            android:baselineAligned="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/dev_header_inset"
+            android:paddingEnd="@dimen/dev_header_inset"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="-0.02"
+                        android:text="@string/device_model"
+                        android:textColor="@color/dev_ink"
+                        android:textSize="19sp" />
+
+                    <ImageView
+                        android:layout_width="13dp"
+                        android:layout_height="9dp"
+                        android:layout_marginStart="6dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/dev_ff" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="monospace"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="0.06"
+                    android:text="@string/device_subtitle"
+                    android:textColor="@color/dev_ink_soft"
+                    android:textSize="8sp"
+                    tools:ignore="SmallSp" />
+            </LinearLayout>
+
+            <!-- LCD (4x2 only). -->
+            <FrameLayout
+                android:id="@+id/device_lcd"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="12dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="12dp"
+                android:layout_marginBottom="5dp"
+                android:layout_weight="1"
+                android:background="@drawable/dev_lcd_bg">
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="9dp"
+                    android:adjustViewBounds="true"
+                    android:importantForAccessibility="no"
+                    android:maxWidth="88dp"
+                    android:src="@drawable/dev_lcd_text" />
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end|center_vertical"
+                    android:layout_marginEnd="8dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/dev_lcd_eq" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/device_header_space"
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"
+                android:visibility="gone" />
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                android:src="@drawable/dev_grille" />
+        </LinearLayout>
+
+        <!-- The key panel: recessed well (Hardware) holding the tile rows. -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <ImageView
+                android:id="@+id/device_panel"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="fitXY"
+                android:src="@drawable/dev_panel"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/widget_container"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:padding="@dimen/widget_container_padding" />
+        </FrameLayout>
+
+        <!-- Device footer: fader, status indicator, mode legend. -->
+        <LinearLayout
+            android:id="@+id/device_footer"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dev_footer_height"
+            android:baselineAligned="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/dev_footer_inset"
+            android:paddingEnd="@dimen/dev_footer_inset"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/device_fader"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                android:src="@drawable/dev_fader" />
+
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                android:src="@drawable/dev_indicator" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="monospace"
+                android:includeFontPadding="false"
+                android:letterSpacing="0.04"
+                android:maxLines="1"
+                android:text="@string/device_modes"
+                android:textColor="@color/dev_ink_soft"
+                android:textSize="9sp"
+                tools:ignore="SmallSp" />
+        </LinearLayout>
+    </LinearLayout>
 
     <TextView
         android:id="@+id/widget_empty"
