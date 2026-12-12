@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cream tile behind the AI Dock computer, lit from the top left to match the artwork. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:angle="315"
+        android:endColor="#FFDCC4AC"
+        android:startColor="#FFF2E2D1" />
+</shape>

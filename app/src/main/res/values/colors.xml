@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="widget_ripple">#29808080</color>
-    <color name="launcher_background">#FF0B0B0C</color>
-    <color name="launcher_foreground">#FFF2F1EE</color>
     <color name="splash_background">#FFEDECE8</color>
     <!-- AI-4 device print. -->
     <color name="dev_ink">#FF24231F</color>

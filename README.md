@@ -72,6 +72,14 @@ the app isn't installed.
   automatically without asking. The spider is the only animation, and it runs only while the
   widget is on screen.
 
+## App icon
+
+The launcher icon is an adaptive icon made from the artwork in `design/app_icon.png`.
+`tools/make_launcher_icon.py` crops the computer, fits it inside the 66dp safe zone and feathers it
+into a cream gradient background (`ic_launcher_background.xml`) matched to the artwork's lighting, so
+circle, squircle and rounded-square masks all show one continuous tile. A monochrome outline of the
+computer (`ic_launcher_monochrome.xml`) serves Android 13+ themed icons.
+
 ## Build
 
 Requirements: JDK 17+ and the Android SDK with platform 35. Android Studio Ladybug or newer works

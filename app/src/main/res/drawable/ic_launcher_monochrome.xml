@@ -1,9 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Themed-icon (Android 13+) silhouette of the AI Dock computer: monitor with a smiling
+     dot-matrix face, its stand and the base. 108dp canvas, drawn inside the 66dp safe zone. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#FF000000" android:pathData="M38,33H47A5,5 0 0 1 52,38V47A5,5 0 0 1 47,52H38A5,5 0 0 1 33,47V38A5,5 0 0 1 38,33Z" />
-    <path android:fillColor="#FF000000" android:fillAlpha="0.45" android:pathData="M61,33H70A5,5 0 0 1 75,38V47A5,5 0 0 1 70,52H61A5,5 0 0 1 56,47V38A5,5 0 0 1 61,33Z" />
-    <path android:fillColor="#FF000000" android:fillAlpha="0.45" android:pathData="M38,56H47A5,5 0 0 1 52,61V70A5,5 0 0 1 47,75H38A5,5 0 0 1 33,70V61A5,5 0 0 1 38,56Z" />
-    <path android:fillColor="#FF000000" android:fillAlpha="0.45" android:pathData="M61,56H70A5,5 0 0 1 75,61V70A5,5 0 0 1 70,75H61A5,5 0 0 1 56,70V61A5,5 0 0 1 61,56Z" />
+    <!-- Monitor body with the screen cut out (even-odd). -->
+    <path android:fillColor="#FF000000" android:fillType="evenOdd"
+        android:pathData="M38,26h32a8,8 0 0 1 8,8v24a8,8 0 0 1 -8,8h-32a8,8 0 0 1 -8,-8v-24a8,8 0 0 1 8,-8z
+            M41,32h26a4,4 0 0 1 4,4v20a4,4 0 0 1 -4,4h-26a4,4 0 0 1 -4,-4v-20a4,4 0 0 1 4,-4z" />
+    <!-- Face: two eyes and a smile. -->
+    <path android:fillColor="#FF000000" android:pathData="M47,40h2.6v8h-2.6z M58.4,40h2.6v8h-2.6z M48.5,50h11v2.6h-11z" />
+    <!-- Knob, stand and base. -->
+    <path android:fillColor="#FF000000" android:pathData="M78,38h2.5a1.5,1.5 0 0 1 1.5,1.5v9a1.5,1.5 0 0 1 -1.5,1.5h-2.5z" />
+    <path android:fillColor="#FF000000" android:pathData="M45,66h18v3h-18z" />
+    <path android:fillColor="#FF000000" android:fillType="evenOdd"
+        android:pathData="M31,69h46a3,3 0 0 1 3,3v7a3,3 0 0 1 -3,3h-46a3,3 0 0 1 -3,-3v-7a3,3 0 0 1 3,-3z
+            M68,72.5h6v5h-6z" />
 </vector>
