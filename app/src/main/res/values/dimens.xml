@@ -7,22 +7,24 @@
     <dimen name="widget_icon_box_standard">42dp</dimen>
     <dimen name="widget_icon_box_large">44dp</dimen>
     <!-- Hardware (AI-4 device) style. Must match tools/generate_device_art.py. -->
-    <dimen name="dev_plate_inset_h">12dp</dimen>
-    <dimen name="dev_plate_inset_v">10dp</dimen>
-    <dimen name="dev_header_height">36dp</dimen>
-    <dimen name="dev_header_inset">6dp</dimen>
-    <dimen name="dev_footer_height">22dp</dimen>
-    <dimen name="dev_footer_inset">4dp</dimen>
+    <dimen name="dev_plate_inset_h">14dp</dimen>
+    <dimen name="dev_plate_inset_v">11dp</dimen>
+    <!-- Without header and footer the panel spans the plate, so it is inset past the corner screws. -->
+    <dimen name="dev_plate_inset_h_bare">21dp</dimen>
+    <dimen name="dev_header_height">42dp</dimen>
+    <dimen name="dev_header_inset">8dp</dimen>
+    <dimen name="dev_footer_height">26dp</dimen>
+    <dimen name="dev_footer_inset">8dp</dimen>
     <dimen name="dev_panel_padding_h">7dp</dimen>
     <dimen name="dev_panel_padding_v">5dp</dimen>
     <dimen name="dev_cell_margin">3dp</dimen>
     <!-- Key cap face: 1dp below the top, 7.5dp above the bottom (side + shadow). -->
     <dimen name="dev_cap_pad_top">2dp</dimen>
-    <dimen name="dev_cap_pad_bottom">7dp</dimen>
+    <dimen name="dev_cap_pad_bottom">8dp</dimen>
     <dimen name="dev_press_depth">2dp</dimen>
     <dimen name="dev_led_size">12dp</dimen>
     <dimen name="dev_icon_box_compact">22dp</dimen>
     <dimen name="dev_icon_box_short">22dp</dimen>
-    <dimen name="dev_icon_box_standard">28dp</dimen>
-    <dimen name="dev_icon_box_large">30dp</dimen>
+    <dimen name="dev_icon_box_standard">34dp</dimen>
+    <dimen name="dev_icon_box_large">34dp</dimen>
 </resources>

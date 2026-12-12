@@ -27,6 +27,7 @@ class LaunchActivity : Activity() {
             val mode = data.getQueryParameter(PARAM_MODE)
                 ?.let { runCatching { LaunchMode.valueOf(it) }.getOrNull() }
                 ?: LaunchMode.APP_THEN_WEB
+            if (data.getQueryParameter(PARAM_HAPTIC) == "1") KeyClick.play(this)
             ProviderLauncher.launch(this, spec, mode)
         }
         finish()
@@ -36,15 +37,17 @@ class LaunchActivity : Activity() {
 
     companion object {
         private const val PARAM_MODE = "mode"
+        private const val PARAM_HAPTIC = "haptic"
         const val ACTION_LAUNCH = "com.aidock.action.LAUNCH_PROVIDER"
 
         /** A distinct data URI per provider + mode keeps every PendingIntent unique. */
-        fun intent(context: Context, providerId: String, mode: LaunchMode): Intent =
+        fun intent(context: Context, providerId: String, mode: LaunchMode, haptic: Boolean = false): Intent =
             Intent(context, LaunchActivity::class.java)
                 .setAction(ACTION_LAUNCH)
                 .setData(
                     Uri.Builder().scheme("aidock").authority("launch").appendPath(providerId)
-                        .appendQueryParameter(PARAM_MODE, mode.name).build(),
+                        .appendQueryParameter(PARAM_MODE, mode.name)
+                        .appendQueryParameter(PARAM_HAPTIC, if (haptic) "1" else "0").build(),
                 )
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
     }

@@ -65,7 +65,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:autoSizeMaxTextSize="11sp"
+                android:autoSizeMaxTextSize="12sp"
                 android:autoSizeMinTextSize="8sp"
                 android:autoSizeTextType="uniform"
                 android:ellipsize="end"
@@ -75,8 +75,9 @@
                 android:letterSpacing="0.04"
                 android:maxLines="1"
                 android:textAllCaps="true"
+                android:textStyle="bold"
                 android:textColor="@color/dev_ink"
-                android:textSize="11sp"
+                android:textSize="12sp"
                 tools:ignore="SmallSp" />
         </LinearLayout>
     </FrameLayout>

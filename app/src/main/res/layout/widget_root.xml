@@ -54,11 +54,11 @@
                         android:letterSpacing="-0.02"
                         android:text="@string/device_model"
                         android:textColor="@color/dev_ink"
-                        android:textSize="19sp" />
+                        android:textSize="22sp" />
 
                     <ImageView
-                        android:layout_width="13dp"
-                        android:layout_height="9dp"
+                        android:layout_width="16dp"
+                        android:layout_height="11dp"
                         android:layout_marginStart="6dp"
                         android:importantForAccessibility="no"
                         android:src="@drawable/dev_ff" />
@@ -73,7 +73,7 @@
                     android:letterSpacing="0.06"
                     android:text="@string/device_subtitle"
                     android:textColor="@color/dev_ink_soft"
-                    android:textSize="8sp"
+                    android:textSize="9sp"
                     tools:ignore="SmallSp" />
             </LinearLayout>
 
@@ -89,23 +89,37 @@
                 android:layout_weight="1"
                 android:background="@drawable/dev_lcd_bg">
 
-                <ImageView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="start|center_vertical"
-                    android:layout_marginStart="9dp"
-                    android:adjustViewBounds="true"
-                    android:importantForAccessibility="no"
-                    android:maxWidth="88dp"
-                    android:src="@drawable/dev_lcd_text" />
+                <!-- Legend shrinks to fit (up to its full size) so it never runs into the bars. -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="9dp"
+                    android:paddingEnd="8dp">
 
-                <ImageView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="end|center_vertical"
-                    android:layout_marginEnd="8dp"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/dev_lcd_eq" />
+                    <FrameLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:layout_weight="1">
+
+                        <ImageView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:adjustViewBounds="true"
+                            android:importantForAccessibility="no"
+                            android:maxWidth="124dp"
+                            android:scaleType="fitStart"
+                            android:src="@drawable/dev_lcd_text" />
+                    </FrameLayout>
+
+                    <ImageView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/dev_lcd_eq" />
+                </LinearLayout>
             </FrameLayout>
 
             <FrameLayout
@@ -164,28 +178,30 @@
                 android:importantForAccessibility="no"
                 android:src="@drawable/dev_fader" />
 
-            <FrameLayout
-                android:layout_width="0dp"
-                android:layout_height="1dp"
-                android:layout_weight="1" />
-
             <ImageView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
                 android:importantForAccessibility="no"
                 android:src="@drawable/dev_indicator" />
 
+            <!-- Legend takes the remaining width and shrinks to fit rather than clipping. -->
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="0dp"
+                android:layout_height="14dp"
                 android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:autoSizeMaxTextSize="10sp"
+                android:autoSizeMinTextSize="6sp"
+                android:autoSizeTextType="uniform"
                 android:fontFamily="monospace"
+                android:gravity="end|center_vertical"
                 android:includeFontPadding="false"
                 android:letterSpacing="0.04"
                 android:maxLines="1"
                 android:text="@string/device_modes"
                 android:textColor="@color/dev_ink_soft"
-                android:textSize="9sp"
+                android:textSize="10sp"
                 tools:ignore="SmallSp" />
         </LinearLayout>
     </LinearLayout>

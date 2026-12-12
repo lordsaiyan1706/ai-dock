@@ -94,7 +94,16 @@ def nine_patch(img, scale, fx0, fx1, fy0, fy1):
 
 
 # ---- Front plate -----------------------------------------------------------------------------
-PLATE_W, PLATE_H, PLATE_FIX, PLATE_R, SCREW = 64, 64, 22, 16.0, 9.0
+PLATE_W, PLATE_H, PLATE_FIX, PLATE_R, SCREW = 120, 150, 28, 20.0, 13.0  # screws clear of launcher corner clipping
+
+
+def brushed(x, y, amount):
+    """Horizontal brushed-metal streaks: per-row variation plus long, faint streak segments."""
+    rows = y[:, 0]
+    k = np.random.default_rng(5)
+    row_noise = np.interp(rows, np.linspace(0, rows.max(), 900), k.standard_normal(900))
+    streak = np.interp(x[0], np.linspace(0, x.max(), 40), k.standard_normal(40))
+    return 1 + amount * (0.8 * row_noise[:, None] + 0.35 * np.sin(rows[:, None] * 7.1 + 2 * streak[None, :]))
 
 
 def plate(scale):
@@ -102,21 +111,26 @@ def plate(scale):
     d = sdf_rrect(x, y, 0.5, 0.5, PLATE_W - 0.5, PLATE_H - 0.5, PLATE_R)
     fin = np.maximum(-d, 0)
     nx, ny = normals(d)
-    rgb = np.broadcast_to(hexc("D9D7D2"), x.shape + (3,)).copy()
-    edge = np.clip(1 - fin / 2.2, 0, 1) ** 1.3
-    rgb = rgb + (1 - rgb) * (0.55 * np.clip(-ny, 0, 1) * edge)[..., None]        # lit top edge
-    rgb = rgb * (1 - (0.30 * np.clip(ny, 0, 1) + 0.12 * np.abs(nx)) * edge)[..., None]
-    rgb = rgb * grain(x.shape, 0.008)
+    rgb = np.broadcast_to(hexc("CAC7C1"), x.shape + (3,)).copy()
+    rgb = rgb * brushed(x, y, 0.022)[..., None]                                   # brushed aluminium
+    # Slight vignette towards the edges, like light falling off across the panel.
+    vx = np.abs(x / PLATE_W - 0.5) * 2
+    vy = np.abs(y / PLATE_H - 0.5) * 2
+    rgb = rgb * (1 - 0.05 * np.clip(np.maximum(vx, vy) - 0.6, 0, 1) / 0.4)[..., None]
+    edge = np.clip(1 - fin / 2.6, 0, 1) ** 1.3
+    rgb = rgb + (1 - rgb) * (0.55 * np.clip(-ny, 0, 1) * edge)[..., None]        # lit top bevel
+    rgb = rgb * (1 - (0.38 * np.clip(ny, 0, 1) + 0.16 * np.abs(nx)) * edge)[..., None]
+    rgb = rgb * (1 - 0.35 * np.clip(1 - fin / 0.8, 0, 1))[..., None]              # dark outer rim
     over(out, np.clip(rgb, 0, 1), cov(d, px))
     for sx, sy in [(SCREW, SCREW), (PLATE_W - SCREW, SCREW), (SCREW, PLATE_H - SCREW), (PLATE_W - SCREW, PLATE_H - SCREW)]:
         r = np.hypot(x - sx, y - sy)
-        over(out, np.zeros(3), 0.30 * np.clip(1 - np.abs(r - 3.2) / 0.7, 0, 1))          # countersink
-        head = hexc("CFCDC8") * (1 + 0.10 * np.clip(-(y - sy) / 2.6, -1, 1))[..., None]
-        over(out, np.clip(head, 0, 1), cov(r - 2.8, px))
-        over(out, np.ones(3), 0.35 * np.clip(1 - np.abs(r - 2.5) / 0.35, 0, 1) * np.clip(-(y - sy), 0, 1))
+        over(out, np.zeros(3), 0.40 * np.clip(1 - np.abs(r - 4.1) / 0.8, 0, 1))          # countersink
+        head = hexc("BDBAB4") * (1 + 0.16 * np.clip(-(y - sy) / 3.4, -1, 1))[..., None]
+        over(out, np.clip(head, 0, 1), cov(r - 3.6, px))
+        over(out, np.ones(3), 0.45 * np.clip(1 - np.abs(r - 3.2) / 0.4, 0, 1) * np.clip(-(y - sy), 0, 1))
         u, v = (x - sx + y - sy) / np.sqrt(2), (x - sx - (y - sy)) / np.sqrt(2)      # diagonal slot
-        slot = (np.abs(v) < 0.35) & (np.abs(u) < 2.2)
-        over(out, hexc("8E8C87"), slot.astype(np.float64) * 0.95)
+        slot = (np.abs(v) < 0.45) & (np.abs(u) < 2.9)
+        over(out, hexc("6E6C67"), slot.astype(np.float64) * 0.95)
     return finish(out, w, h)
 
 
@@ -129,23 +143,24 @@ def panel(scale):
     d = sdf_rrect(x, y, 0.5, 0.5, PANEL_W - 0.5, PANEL_H - 0.5, PANEL_R)
     fin = np.maximum(-d, 0)
     nx, ny = normals(d)
-    rgb = np.broadcast_to(hexc("D1CFCA"), x.shape + (3,)).copy()
+    rgb = np.broadcast_to(hexc("BEBBB5"), x.shape + (3,)).copy()
+    rgb = rgb * brushed(x, y, 0.015)[..., None]
     # Recessed: the top lip casts a shadow inside, the bottom lip catches light.
     shadow = np.clip(1 - fin / 3.0, 0, 1) ** 2 * np.clip(-ny * 0.9 + 0.25, 0, 1)
-    rgb = rgb * (1 - 0.22 * shadow)[..., None]
+    rgb = rgb * (1 - 0.32 * shadow)[..., None]
     lip = np.clip(1 - np.abs(fin - 0.6) / 0.6, 0, 1) * np.clip(ny, 0, 1)
     rgb = rgb + (1 - rgb) * (0.6 * lip)[..., None]
     rgb = rgb * grain(x.shape, 0.007)
     over(out, np.clip(rgb, 0, 1), cov(d, px))
     ring = np.clip(1 - np.abs(d + 0.25) / 0.45, 0, 1)                              # parting line
-    over(out, hexc("A9A7A2"), 0.65 * ring)
+    over(out, hexc("8F8C86"), 0.85 * ring)
     return finish(out, w, h)
 
 
 # ---- Key caps ---------------------------------------------------------------------------------
 CAP_W, CAP_H = 48, 54
 CAP_FIX_X, CAP_FIX_TOP, CAP_FIX_BOTTOM = 9, 8, 14
-CAP_R, SIDE, SIDE_PRESSED, TRAVEL = 6.0, 3.5, 1.0, 2.0
+CAP_R, SIDE, SIDE_PRESSED, TRAVEL = 6.0, 4.5, 1.0, 2.0
 CAP_X0, CAP_X1, CAP_TOP, BODY_BOTTOM = 1.5, CAP_W - 1.5, 1.0, CAP_H - 4.0
 
 
@@ -157,12 +172,13 @@ def cap(face_hex, pressed, scale):
     bottom = BODY_BOTTOM - side + (TRAVEL if pressed else 0.0) * 0
     face_bottom = BODY_BOTTOM - side
     # Contact shadow under the key: soft and offset when up, almost gone when pressed.
-    off, sig, alpha = (0.6, 0.8, 0.35) if pressed else (2.2, 1.6, 0.55)
+    off, sig, alpha = (0.6, 0.8, 0.40) if pressed else (2.4, 1.6, 0.70)
     sh = cov(sdf_rrect(x, y - off, CAP_X0 + 0.5, top + 2, CAP_X1 - 0.5, BODY_BOTTOM, CAP_R), px)
     over(out, np.zeros(3), alpha * blur(sh, sig * px))
     # Side of the cap.
     sd = sdf_rrect(x, y, CAP_X0, top + side, CAP_X1, BODY_BOTTOM, CAP_R)
-    over(out, face_c * 0.70, cov(sd, px))
+    over(out, face_c * 0.62, cov(sd, px))
+    over(out, face_c * 0.40, np.clip(1 - np.abs(sd + 0.3) / 0.5, 0, 1))          # side outline
     # Face.
     fd = sdf_rrect(x, y, CAP_X0, top, CAP_X1, face_bottom, CAP_R)
     fin = np.maximum(-fd, 0)
@@ -178,6 +194,7 @@ def cap(face_hex, pressed, scale):
         rgb = rgb * (1 - 0.18 * np.clip(1 - (y - top) / 3.0, 0, 1) ** 1.5)[..., None] * 0.97
     rgb = rgb * grain(x.shape, 0.008)
     over(out, np.clip(rgb, 0, 1), cov(fd, px))
+    over(out, face_c * 0.55, 0.75 * np.clip(1 - np.abs(fd + 0.3) / 0.5, 0, 1))  # face outline
     del bottom
     return finish(out, w, h)
 
@@ -225,26 +242,26 @@ def lcd_text():
                 (lit if bit == "#" else unlit).append((i * 6 + c, r))
     cursor = [(c, 9) for c in range(0, 8, 2)]
     vw = len(text) * 6 - 1
-    vector("dev_lcd_text", vw * 1.35, 11 * 1.35, vw, 11,
-           path("FF1A1A1A", rects(unlit)) + path("FFD9D9D6", rects(lit)) + path("FFD9D9D6", rects(cursor, 0.6)),
+    vector("dev_lcd_text", vw * 1.9, 11 * 1.9, vw, 11,
+           path("FFE4E4E0", rects(lit, 0.82)) + path("FFE4E4E0", rects(cursor, 0.6)),
            "LCD dot-matrix legend.")
 
 
 def lcd_eq():
     heights = [3, 5, 4, 7, 6, 9, 5, 8, 6]
     lit = [(i * 2, 9 - k) for i, hgt in enumerate(heights) for k in range(hgt)]
-    vector("dev_lcd_eq", 17 * 1.4, 10 * 1.4, 17, 10, path("FFD9D9D6", rects(lit, 0.75)), "LCD level bars.")
+    vector("dev_lcd_eq", 17 * 1.7, 10 * 1.7, 17, 10, path("FFE4E4E0", rects(lit, 0.75)), "LCD level bars.")
 
 
 def grille():
     holes = "".join(
-        f"M{c + (0.5 if r % 2 else 0) + 0.5:g},{r + 0.5:g}m-0.33,0a0.33,0.33 0 1,0 0.66,0a0.33,0.33 0 1,0 -0.66,0z"
+        f"M{c + (0.5 if r % 2 else 0) + 0.5:g},{r + 0.5:g}m-0.36,0a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z"
         for r in range(5) for c in range(10 - (r % 2)))
-    vector("dev_grille", 10 * 3.6, 5 * 3.6, 10, 5, path("FF6F6D69", holes), "Speaker grille.")
+    vector("dev_grille", 10 * 5.2, 5 * 5.2, 10, 5, path("FF4A4845", holes), "Speaker grille.")
 
 
 def ff():
-    vector("dev_ff", 18, 12, 12, 8, path(f"FF{ORANGE}", "M0,0L6,4L0,8z M6,0L12,4L6,8z"), "Fast-forward mark.")
+    vector("dev_ff", 21, 14, 12, 8, path(f"FF{ORANGE}", "M0,0L6,4L0,8z M6,0L12,4L6,8z"), "Fast-forward mark.")
 
 
 def fader():
@@ -256,7 +273,7 @@ def fader():
             + path("FFE4E2DE", "M37,1h19a2.5,2.5 0 0 1 2.5,2.5v8a2.5,2.5 0 0 1 -2.5,2.5h-19a2.5,2.5 0 0 1 -2.5,-2.5v-8a2.5,2.5 0 0 1 2.5,-2.5z")
             + path("FFFFFFFF", "M37,1.6h19v1h-19z", 0.8)
             + path(f"FF{ORANGE}", "M45.4,1.5h2.4v12.5h-2.4z"))
-    vector("dev_fader", 120, 16, 120, 16, body, "Decorative fader.")
+    vector("dev_fader", 128, 17, 120, 16, body, "Decorative fader.")
 
 
 def indicator():
@@ -264,7 +281,7 @@ def indicator():
             + path("FFE6E4E0", "M2,1h42a1,1 0 0 1 1,1v12a1,1 0 0 1 -1,1h-42a1,1 0 0 1 -1,-1v-12a1,1 0 0 1 1,-1z")
             + path("FF151515", "M7,5.5h5v5h-5z") + path("FF6F6D72", "M16,5.5h5v5h-5z")
             + path("FF8E8C88", "M25,5.5h5v5h-5z") + path(f"FF{ORANGE}", "M34,5.5h5v5h-5z"))
-    vector("dev_indicator", 46, 16, 46, 16, body, "Four-square status indicator.")
+    vector("dev_indicator", 48, 17, 46, 16, body, "Four-square status indicator.")
 
 
 LEDS = {  # name: (idle colour, lit colour)
@@ -299,7 +316,7 @@ def main():
         d.mkdir(parents=True, exist_ok=True)
         nine_patch(plate(scale), scale, PLATE_FIX, PLATE_W - PLATE_FIX, PLATE_FIX, PLATE_H - PLATE_FIX).save(d / "dev_plate.9.png", optimize=True)
         nine_patch(panel(scale), scale, PANEL_FIX, PANEL_W - PANEL_FIX, PANEL_FIX, PANEL_H - PANEL_FIX).save(d / "dev_panel.9.png", optimize=True)
-        for name, hexv in (("light", "E2E0DC"), ("orange", ORANGE)):
+        for name, hexv in (("light", "E4E2DE"), ("orange", ORANGE)):
             for pressed in (False, True):
                 img = cap(hexv, pressed, scale)
                 fn = f"dev_cap_{name}_face{'_pressed' if pressed else ''}.9.png"

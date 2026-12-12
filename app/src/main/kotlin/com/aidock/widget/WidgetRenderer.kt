@@ -56,15 +56,16 @@ object WidgetRenderer {
         val hardware = settings.style == WidgetStyle.HARDWARE
         val res = context.resources
         fun px(id: Int) = res.getDimensionPixelSize(id)
+        val chrome = hardware && (layout == WidgetLayout.TALL || layout == WidgetLayout.LARGE)
         if (hardware) {
-            root.setViewPadding(R.id.widget_frame, px(R.dimen.dev_plate_inset_h), px(R.dimen.dev_plate_inset_v), px(R.dimen.dev_plate_inset_h), px(R.dimen.dev_plate_inset_v))
+            val side = px(if (chrome) R.dimen.dev_plate_inset_h else R.dimen.dev_plate_inset_h_bare)
+            root.setViewPadding(R.id.widget_frame, side, px(R.dimen.dev_plate_inset_v), side, px(R.dimen.dev_plate_inset_v))
             root.setViewPadding(R.id.widget_container, px(R.dimen.dev_panel_padding_h), px(R.dimen.dev_panel_padding_v), px(R.dimen.dev_panel_padding_h), px(R.dimen.dev_panel_padding_v))
         } else {
             val inset = px(R.dimen.widget_container_padding)
             root.setViewPadding(R.id.widget_frame, 0, 0, 0, 0)
             root.setViewPadding(R.id.widget_container, inset, inset, inset, inset)
         }
-        val chrome = hardware && (layout == WidgetLayout.TALL || layout == WidgetLayout.LARGE)
         val lcd = hardware && layout == WidgetLayout.LARGE
         root.setViewVisibility(R.id.device_panel, if (hardware) View.VISIBLE else View.GONE)
         root.setViewVisibility(R.id.device_header, if (chrome) View.VISIBLE else View.GONE)
@@ -120,7 +121,7 @@ object WidgetRenderer {
             WidgetStyle.MINIMAL -> minimalCell(context, settings, layout, provider, colors)
         }
         cell.setContentDescription(R.id.cell_touch, context.getString(R.string.widget_open, provider.name))
-        cell.setOnClickPendingIntent(R.id.cell_touch, launchIntent(context, provider))
+        cell.setOnClickPendingIntent(R.id.cell_touch, launchIntent(context, provider, settings.keyClick))
         return cell
     }
 
@@ -194,11 +195,11 @@ object WidgetRenderer {
         for (id in ids) cell.setViewPadding(id, pad, pad, pad, pad)
     }
 
-    private fun launchIntent(context: Context, provider: Provider): PendingIntent =
+    private fun launchIntent(context: Context, provider: Provider, haptic: Boolean): PendingIntent =
         PendingIntent.getActivity(
             context,
             provider.id.hashCode(),
-            LaunchActivity.intent(context, provider.id, provider.launchMode),
+            LaunchActivity.intent(context, provider.id, provider.launchMode, haptic),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
 
@@ -220,8 +221,9 @@ object WidgetRenderer {
     @LayoutRes
     private fun hardwareLayout(layout: WidgetLayout) = when (layout) {
         WidgetLayout.COMPACT -> R.layout.widget_cell_dev_compact
-        WidgetLayout.STANDARD -> R.layout.widget_cell_dev_short
-        WidgetLayout.TALL, WidgetLayout.LARGE -> R.layout.widget_cell_dev_standard
+        // 2x2 keys are short under the device header, so they use the compact key print.
+        WidgetLayout.STANDARD, WidgetLayout.TALL -> R.layout.widget_cell_dev_short
+        WidgetLayout.LARGE -> R.layout.widget_cell_dev_standard
     }
 
     @DimenRes
@@ -234,8 +236,7 @@ object WidgetRenderer {
     @DimenRes
     private fun hardwareIconBox(layout: WidgetLayout) = when (layout) {
         WidgetLayout.COMPACT -> R.dimen.dev_icon_box_compact
-        WidgetLayout.STANDARD -> R.dimen.dev_icon_box_short
-        WidgetLayout.TALL -> R.dimen.dev_icon_box_standard
+        WidgetLayout.STANDARD, WidgetLayout.TALL -> R.dimen.dev_icon_box_short
         WidgetLayout.LARGE -> R.dimen.dev_icon_box_large
     }
 

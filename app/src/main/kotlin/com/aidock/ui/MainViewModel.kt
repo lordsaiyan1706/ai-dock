@@ -62,6 +62,7 @@ class MainViewModel(private val app: Application) : AndroidViewModel(app) {
     fun setIconSize(v: IconSize) = write { setIconSize(v) }
     fun setShowLabels(v: Boolean) = write { setShowLabels(v) }
     fun setShowSpider(v: Boolean) = write { setShowSpider(v) }
+    fun setKeyClick(v: Boolean) = write { setKeyClick(v) }
     fun setEnabled(id: String, v: Boolean) = write { setEnabled(id, v) }
     fun setDisplayName(id: String, v: String) = write { setDisplayName(id, v) }
     fun setLaunchMode(id: String, v: LaunchMode) = write { setLaunchMode(id, v) }

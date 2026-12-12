@@ -67,6 +67,8 @@ data class DockSettings(
     val showLabels: Boolean = true,
     /** The little pixel spider that roams the widget (2×2 and 4×2 layouts). */
     val showSpider: Boolean = true,
+    /** A short vibration when a key opens an assistant. */
+    val keyClick: Boolean = true,
 ) {
     /** All registered providers, merged with their config, in the user's order. */
     val providers: List<Provider> by lazy {

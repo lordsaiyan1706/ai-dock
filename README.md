@@ -62,9 +62,12 @@ the app isn't installed.
   button where the launcher supports pinning.
 - **Settings:** widget style (Hardware or Minimal); System, Light or Dark theme; Solid, Translucent or
   no widget background; corner radius (Minimal style: Square, Small, Medium, Large); icon size; label
-  visibility; pixel spider on or off; provider order; reset to defaults.
-- **Private and light:** no permissions, no network access, no account, no analytics, no background
-  work, and `updatePeriodMillis = 0`. The spider is the only animation, and it runs only while the
+  visibility; pixel spider on or off; key click on or off; provider order; reset to defaults.
+- **Key click:** a short system "click" vibration when a key opens an assistant. It's marked as touch
+  feedback, so it follows the phone's touch-vibration setting.
+- **Private and light:** no network access, no account, no analytics, no background work, and
+  `updatePeriodMillis = 0`. The only permission is `VIBRATE` for the key click, which Android grants
+  automatically without asking. The spider is the only animation, and it runs only while the
   widget is on screen.
 
 ## Build
@@ -211,7 +214,7 @@ the new provider at the end of their order.
 ./gradlew testDebugUnitTest
 ```
 
-The suite has 27 JVM and Robolectric tests:
+The suite has 28 JVM and Robolectric tests:
 
 - **`LogicTest`:** ordering, layout breakpoints, row split, provider resolution.
 - **`WidgetRendererTest`:** inflates the real RemoteViews the way a launcher does. It checks the
@@ -223,7 +226,8 @@ The suite has 27 JVM and Robolectric tests:
   re-applying a different layout or style replaces the tiles. A spider test confirms that only one spider shows per layout, drawn
   above the buttons and never clickable or focusable, that it's an animated vector, and that it
   hides when switched off.
-- **`LauncherTest`:** installed app, web fallback, Play Store fallback, web only, the trampoline, and
+- **`LauncherTest`:** installed app, web fallback, Play Store fallback, web only, the trampoline, the
+  key click (fires only when enabled, as touch feedback, without delaying the launch), and
   DataStore persistence and reset.
 
 ```bash
@@ -249,7 +253,9 @@ The automated tests cover rendering and launch logic. Check these by hand on a d
       immediately. With the *System* theme, toggle dark mode and the widget follows.
 - [ ] Reboot. The widget keeps its configuration and still responds to taps.
 - [ ] Long-press the widget and choose **Settings** to open the configuration screen.
-- [ ] *Settings → Apps → AI Dock → Permissions* shows no permissions.
+- [ ] Each key gives a short click vibration (with Key click on and touch feedback enabled).
+- [ ] *Settings → Apps → AI Dock → Permissions* shows no permissions to grant. `VIBRATE` is granted
+      automatically and isn't listed there.
 
 ## Trademarks and icons
 

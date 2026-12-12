@@ -91,6 +91,12 @@ fun SettingsScreen(settings: DockSettings, vm: MainViewModel, onBack: () -> Unit
                 ) {
                     Switch(checked = settings.showSpider, onCheckedChange = vm::setShowSpider)
                 }
+                SettingRow(
+                    title = "Key click",
+                    subtitle = "A short vibration when a key opens an assistant. Follows your phone's touch feedback setting.",
+                ) {
+                    Switch(checked = settings.keyClick, onCheckedChange = vm::setKeyClick)
+                }
             }
         }
 

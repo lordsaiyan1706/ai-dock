@@ -5,6 +5,9 @@ import android.content.ComponentName
 import android.content.Intent
 import android.content.IntentFilter
 import android.net.Uri
+import android.os.VibrationAttributes
+import android.os.VibrationEffect
+import android.os.VibratorManager
 import androidx.test.core.app.ApplicationProvider
 import com.aidock.data.LaunchMode
 import com.aidock.data.SettingsRepository
@@ -77,6 +80,20 @@ class LauncherTest {
         val intent = LaunchActivity.intent(app, "chatgpt", LaunchMode.APP_THEN_WEB)
         val activity = Robolectric.buildActivity(LaunchActivity::class.java, intent).create().get()
         assertTrue(activity.isFinishing)
+        assertEquals("com.openai.chatgpt", shadowOf(activity).nextStartedActivity.component?.packageName)
+    }
+
+    @Test fun keyClickVibratesOnlyWhenEnabled() {
+        installApp("com.openai.chatgpt")
+        val vibrator = shadowOf(app.getSystemService(VibratorManager::class.java).defaultVibrator)
+        Robolectric.buildActivity(LaunchActivity::class.java, LaunchActivity.intent(app, "chatgpt", LaunchMode.APP_THEN_WEB, haptic = false)).create()
+        assertNull(vibrator.vibrationAttributesFromLastVibration)
+        val activity = Robolectric.buildActivity(LaunchActivity::class.java, LaunchActivity.intent(app, "chatgpt", LaunchMode.APP_THEN_WEB, haptic = true)).create().get()
+        // A system click effect, flagged as touch feedback so the phone's haptics setting applies.
+        val attrs = vibrator.vibrationAttributesFromLastVibration as VibrationAttributes
+        assertEquals(VibrationAttributes.USAGE_TOUCH, attrs.usage)
+        assertEquals(VibrationEffect.EFFECT_CLICK, vibrator.effectId)
+        // The click never gets in the way of launching.
         assertEquals("com.openai.chatgpt", shadowOf(activity).nextStartedActivity.component?.packageName)
     }
 
